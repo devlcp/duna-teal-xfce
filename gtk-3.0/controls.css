@@ -1,0 +1,290 @@
+/* Standard text actions. Leave toolbars, flat and semantic actions alone. */
+button.text-button:not(.flat):not(.image-button):not(.suggested-action):not(.destructive-action) {
+  min-height: 26px;
+  padding: 1px 10px;
+  transition: background-color 130ms ease-out, border-color 130ms ease-out, box-shadow 130ms ease-out;
+}
+
+button.text-button:not(.flat):not(.image-button):not(.suggested-action):not(.destructive-action):not(:disabled) {
+  background-image: none;
+  background-color: @button_color;
+  border-color: alpha(@text_color, 0.32);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.09);
+}
+
+button.text-button:not(.flat):not(.image-button):not(.suggested-action):not(.destructive-action):hover:not(:disabled) {
+  background-color: @button_hover;
+  border-color: @control_focus;
+  box-shadow: 0 2px 4px rgba(25,40,43,0.15);
+}
+
+button.text-button:not(.flat):not(.image-button):not(.suggested-action):not(.destructive-action):active:not(:disabled),
+button.text-button:not(.flat):not(.image-button):not(.suggested-action):not(.destructive-action):checked:not(:disabled) {
+  background-color: mix(@button_color, @control_focus, 0.22);
+  border-color: @control_focus;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.12);
+}
+
+/* A single focus edge that does not move the label or change button size. */
+button.text-button:focus {
+  outline-color: @control_focus;
+  outline-offset: -2px;
+}
+
+button.text-button:not(.flat):not(.image-button):not(.suggested-action):not(.destructive-action):focus:not(:disabled) {
+  outline: none;
+  background-color: mix(@button_color, @control_focus, 0.09);
+  border-color: @control_focus;
+  box-shadow: inset 0 0 0 1px @control_focus;
+}
+
+button.text-button:not(.flat):not(.image-button):not(.suggested-action):not(.destructive-action):focus:hover:not(:disabled) {
+  background-color: @button_hover;
+}
+
+button.text-button:not(.flat):not(.image-button):not(.suggested-action):not(.destructive-action):focus:active:not(:disabled),
+button.text-button:not(.flat):not(.image-button):not(.suggested-action):not(.destructive-action):focus:checked:not(:disabled) {
+  background-color: mix(@button_color, @control_focus, 0.22);
+}
+
+/* Only the application can identify a destructive action. */
+@define-color dialog_danger #97463f;
+
+.dialog-action-area button.text-button.destructive-action,
+.dialog-action-area button.text-button.suggested-action {
+  min-height: 26px;
+  padding: 1px 10px;
+  transition: background-color 140ms ease;
+}
+
+.dialog-action-area button.text-button.destructive-action:not(:disabled),
+.dialog-action-area button.text-button.suggested-action:not(:disabled) {
+  color: #fff;
+  background-image: none;
+  border-color: rgba(0,0,0,0.16);
+  text-shadow: none;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.09);
+}
+
+.dialog-action-area button.text-button.destructive-action:not(:disabled) {
+  background-color: @dialog_danger;
+}
+
+.dialog-action-area button.text-button.suggested-action:not(:disabled) {
+  background-color: @color_accent;
+}
+
+.dialog-action-area button.text-button.destructive-action:hover:not(:disabled),
+.dialog-action-area button.text-button.suggested-action:hover:not(:disabled) {
+  background-image: image(rgba(255,255,255,0.05));
+}
+
+.dialog-action-area button.text-button.destructive-action:active:not(:disabled),
+.dialog-action-area button.text-button.suggested-action:active:not(:disabled) {
+  background-image: image(rgba(0,0,0,0.14));
+}
+
+.dialog-action-area button.text-button.destructive-action:focus:not(:disabled),
+.dialog-action-area button.text-button.suggested-action:focus:not(:disabled) {
+  outline: none;
+  border-color: @text_color;
+  box-shadow: inset 0 0 0 1px @text_color;
+}
+
+entry:not(.flat) {
+  min-height: 28px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+entry:not(.flat):not(.error):not(.warning):not(:disabled) {
+  background-color: @theme_base_color;
+  border-color: alpha(@text_color, 0.4);
+  box-shadow: none;
+}
+
+entry:not(.flat):not(.error):not(.warning):focus:not(:disabled) {
+  border-color: @control_focus;
+  box-shadow: inset 0 0 0 1px @control_focus;
+}
+
+/* Keep the same footprint when tabs change state or become draggable. */
+notebook > header > tabs > tab,
+notebook > header > tabs > tab.reorderable-page,
+notebook > header.top > tabs > tab.reorderable-page,
+notebook > header.top > tabs > tab.reorderable-page:hover,
+notebook > header.top > tabs > tab.reorderable-page:checked,
+notebook > header.top > tabs > tab.reorderable-page:checked:hover {
+  min-height: 26px;
+  margin: 3px 2px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 5px;
+  background-image: none;
+  box-shadow: none;
+}
+
+notebook > header > tabs > tab:hover,
+notebook > header.top > tabs > tab.reorderable-page:hover {
+  background-color: alpha(@control_focus, 0.10);
+}
+
+notebook > header > tabs > tab:checked,
+notebook > header.top > tabs > tab:checked,
+notebook > header.top > tabs > tab:checked:hover,
+notebook > header > tabs > tab:checked:hover,
+notebook > header.top > tabs > tab.reorderable-page:checked,
+notebook > header.top > tabs > tab.reorderable-page:checked:hover {
+  background-image: none;
+  background-color: @color_600;
+  color: @selected_text_color;
+  text-shadow: none;
+}
+
+menu menuitem, .menu menuitem, .context-menu menuitem {
+  margin: 1px 4px;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+
+menu menuitem accelerator {
+  color: alpha(currentColor, 0.82);
+}
+
+menu menuitem:hover accelerator {
+  color: @selected_text_color;
+}
+
+menu separator {
+  margin: 4px 10px;
+  min-height: 1px;
+  background-color: alpha(@text_color, 0.18);
+}
+
+/* Keep menu surfaces opaque, including menus opened from header bars. */
+menu, .csd menu, .xfce4-panel.background menu,
+popover.background:not(.osd):not(.touch-selection):not(.magnifier) {
+  background-color: @menu_bg_solid_color;
+  background-image: none;
+  color: @text_color;
+  border: 1px solid alpha(@text_color, 0.24);
+  border-radius: 8px;
+  text-shadow: none;
+}
+
+popover.background:not(.osd):not(.touch-selection):not(.magnifier) {
+  box-shadow: 0 3px 8px rgba(25,22,19,0.16);
+}
+
+popover modelbutton.flat {
+  margin: 1px 4px;
+  padding: 2px 10px;
+  border-radius: 5px;
+}
+
+popover modelbutton.flat:hover:not(:disabled),
+popover modelbutton.flat:focus:not(:disabled) {
+  color: @selected_text_color;
+  background-color: @color_accent;
+  background-image: none;
+  outline: none;
+}
+
+popover modelbutton.flat:active:not(:disabled) {
+  background-color: shade(@color_accent, 0.90);
+}
+
+tooltip.background, tooltip.background.csd {
+  background-color: @menu_bg_solid_color;
+  background-image: none;
+  color: @text_color;
+  border: 1px solid alpha(@text_color, 0.3);
+  border-radius: 6px;
+  text-shadow: none;
+}
+
+tooltip.background label, tooltip.background image {
+  color: @text_color;
+  text-shadow: none;
+}
+
+tooltip.background label {
+  padding: 3px 8px;
+}
+
+tooltip.csd decoration {
+  box-shadow: 0 2px 5px rgba(25,22,19,0.14);
+}
+
+/* GTK 3 overlay scrollbars and symbolic check marks. */
+scrollbar.overlay-indicator:not(.dragging):not(.hovering) {
+  border-color: transparent;
+  background-color: transparent;
+  opacity: 0.85;
+}
+scrollbar.overlay-indicator:not(.dragging):not(.hovering) slider {
+  min-width: 4px;
+  min-height: 4px;
+  background-color: @disabled_text_color;
+  border-color: transparent;
+}
+scrollbar.overlay-indicator:not(.dragging):not(.hovering).horizontal slider { min-width: 40px; }
+scrollbar.overlay-indicator:not(.dragging):not(.hovering).vertical slider { min-height: 40px; }
+scrollbar.overlay-indicator.dragging, scrollbar.overlay-indicator.hovering { opacity: 1; }
+
+switch {
+  font-size: 0;
+  color: transparent;
+  background-clip: padding-box;
+}
+switch image { margin: -8px; }
+switch slider { color: transparent; }
+tooltip decoration, tooltip.background label, tooltip.background image {
+  background-color: transparent;
+}
+
+headerbar switch { margin: 8px 3px; }
+
+/* Use the same selection and disabled colors as checkboxes. */
+radiobutton > radio {
+  background-color: @theme_base_color;
+  border-color: @disabled_text_color;
+  background-image: none;
+  -gtk-icon-shadow: none;
+}
+radiobutton > radio:hover { border-color: @control_focus; }
+radiobutton > radio:checked {
+  background-color: @color_accent;
+  border-color: @control_focus;
+  color: @selected_text_color;
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/bullet-symbolic.svg")));
+  -gtk-icon-shadow: none;
+}
+radiobutton > radio:disabled {
+  background-color: @progress_track;
+  border-color: @progress_track;
+}
+radiobutton > radio:checked:disabled {
+  color: @theme_base_color;
+  background-color: @disabled_text_color;
+  border-color: @disabled_text_color;
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/bullet-symbolic.svg")));
+}
+
+/* Keep the drop-down arrow and entry geometry provided by GTK. */
+combobox button.combo {
+  background-image: none;
+  background-color: @button_color;
+  border-color: alpha(@text_color, 0.32);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.09);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+combobox button.combo:hover:not(:disabled),
+combobox button.combo:checked:not(:disabled) {
+  background-color: mix(@button_color, @control_focus, 0.12);
+  border-color: @control_focus;
+}
+combobox button.combo:disabled {
+  background-color: @insensitive_bg_color;
+  box-shadow: none;
+}
+combobox:disabled arrow { color: @disabled_text_color; }

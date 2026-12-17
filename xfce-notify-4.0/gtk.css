@@ -1,0 +1,64 @@
+/* Resolve colors through the active GTK 3 palette. */
+#XfceNotifyWindow {
+  background-color: @menu_bg_solid_color;
+  background-image: none;
+  color: @text_color;
+  border: 1px solid alpha(@text_color, 0.26);
+  border-left: 4px solid @control_focus;
+  border-radius: 8px;
+  text-shadow: none;
+}
+
+#XfceNotifyWindow.critical {
+  border-left-color: @color_destructive;
+}
+
+#XfceNotifyWindow label {
+  color: @text_color;
+  text-shadow: none;
+}
+
+#XfceNotifyWindow label#summary {
+  color: @control_focus;
+  font-weight: bold;
+}
+
+#XfceNotifyWindow button:not(:disabled) {
+  background-image: none;
+  background-color: @color_accent;
+  color: @selected_text_color;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+#XfceNotifyWindow button:not(:disabled) label {
+  color: @selected_text_color;
+}
+
+#XfceNotifyWindow button:hover:not(:disabled) {
+  background-color: shade(@color_accent, 0.92);
+}
+
+#XfceNotifyWindow button:active:not(:disabled) {
+  background-color: shade(@color_accent, 0.82);
+}
+
+#XfceNotifyWindow button:focus {
+  box-shadow: inset 0 0 0 2px @selected_text_color;
+}
+
+#XfceNotifyWindow progressbar trough,
+#XfceNotifyWindow progressbar progress {
+  min-height: 6px;
+  background-image: none;
+  background-color: alpha(@text_color, 0.16);
+  border: none;
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+#XfceNotifyWindow progressbar progress {
+  background-color: @control_focus;
+}

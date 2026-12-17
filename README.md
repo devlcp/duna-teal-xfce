@@ -1,0 +1,98 @@
+# Duna Teal for Xfce
+
+**Version 1.0.0** · [Install](#install) · [Activate](#activate-in-xfce) · [Credits and license](#credits-and-license)
+
+An independently maintained adaptation of [Desert-XFCE-4.16 Edition](https://www.xfce-look.org/p/1482698/)
+by [PaulXFCE](https://www.gnome-look.org/member/455718), the creator of
+[Desert](https://www.gnome-look.org/p/1449286/).
+
+Choose warm sand or charcoal for your Xfce desktop. Both variants use teal
+for selections and keyboard focus, with matching styles for Thunar, the
+panel, window frames and notifications.
+
+| Light | Dark |
+| :---: | :---: |
+| ![Light GTK windows with sand title bars and teal text](docs/windows-light.png) | ![Dark GTK windows with charcoal title bars and pale teal text](docs/windows-dark.png) |
+| [Download Light · tar.xz](dist/Duna-Teal-Light.tar.xz) | [Download Dark · tar.xz](dist/Duna-Teal-Dark.tar.xz) |
+
+The previews show GTK 3 windows with application-drawn title bars. Each
+archive also includes its own Xfwm4 frame. Install either variant on its
+own or keep both and switch between them.
+
+## What changed in this adaptation
+
+- Thunar keeps filenames visible through the drag-selection rectangle.
+- The panel follows the selected palette and marks the active task with a teal line.
+- Dialogs distinguish keyboard focus, suggested actions and destructive actions.
+- Light and Dark have separate GTK 2 assets, GTK 3 and GTK 4 styles, window frames and notification styles.
+
+[Panel and file selection](docs/xfce.png) · [Dialog buttons](docs/dialog-focus.png) · [Notification](docs/notification.png) · [GTK 4 controls](docs/audit-gtk4after.png)
+
+## Install
+
+Use the variant archives linked above. GitHub’s **Download ZIP** contains the development files for both variants.
+
+1. Download the **Light** or **Dark** archive above. On GitHub, use **Download raw file** if the link opens a file preview.
+2. Extract it into `~/.themes/`. Create the directory if needed. In Thunar, press **Ctrl+H** to show hidden folders.
+3. Check that `index.theme` is directly inside the theme folder, for example `~/.themes/Duna-Teal-Light/index.theme`.
+
+If that folder already exists, back up local changes before replacing it.
+The packages leave your icons, fonts, panel layout and compositor settings alone.
+
+<details>
+<summary>Verify the download and install from a terminal</summary>
+
+Save [SHA256SUMS](dist/SHA256SUMS) next to the downloaded archive.
+Run these commands in that directory. For Dark, change `Light` to `Dark` in the first line.
+
+```sh
+name=Duna-Teal-Light
+grep -F "  $name.tar.xz" SHA256SUMS | sha256sum -c - &&
+    mkdir -p "$HOME/.themes" &&
+    test ! -e "$HOME/.themes/$name" &&
+    tar -xJf "$name.tar.xz" -C "$HOME/.themes"
+```
+
+The command stops if verification fails or the destination already exists.
+
+</details>
+
+## Activate in Xfce
+
+Choose the same full theme name in all three places under **Settings**.
+
+| Component | Setting |
+| --- | --- |
+| Applications and panel | Appearance → Style |
+| Window frames | Window Manager → Style |
+| Notifications | Notifications → Appearance → Theme |
+
+If the panel stays dark with Light selected, check the dark mode override
+in Panel Preferences. Reopen applications that cache their theme.
+
+To uninstall, switch all three settings back to your previous themes, then
+move the unwanted variant out of `~/.themes/`.
+
+## Compatibility
+
+- GTK 2 applications need the Pixmap and Adwaita engines.
+- GTK 3 and GTK 4 packages keep the chosen palette even when an application requests the dark stylesheet. Applications with their own styling, including some libadwaita apps, may look different.
+- Frame shadows require compositing and frame shadows to be enabled in **Window Manager Tweaks**.
+
+## Credits and license
+
+| Contribution | Credit |
+| --- | --- |
+| Duna Teal adaptation and maintenance | devlcp |
+| Original Desert theme and Xfce edition | [PaulXFCE](https://www.gnome-look.org/member/455718) · [GTK 3 source credit](gtk-3.0/main-light.css#L3) |
+| GTK 2 foundation | Bridge by ScionicSpectre, credited in [gtkrc](gtk-2.0/gtkrc#L1) |
+| Xfwm4 decoration foundation | Pop Xfwm by Spass, credited in [themerc](xfwm4/themerc#L1) |
+
+The project includes the [GNU Library General Public License, version 2](COPYING).
+Keep the original attribution and license notices with the files they cover.
+
+## Build and contribute
+
+See the [development guide](docs/development.md) for build commands, tests
+and visual comparisons. When reporting a visual issue, include the variant,
+application, GTK version if known, and a screenshot with private details hidden.

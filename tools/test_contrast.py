@@ -1,0 +1,54 @@
+"""Check the color pairs shipped in both GTK variants."""
+
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def luminance(color):
+    channels = [int(color[i:i+2], 16) / 255 for i in (1, 3, 5)]
+    linear = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
+              for v in channels]
+    return sum(v * weight for v, weight in zip(linear, (0.2126, 0.7152, 0.0722)))
+
+
+def ratio(a, b):
+    low, high = sorted((luminance(a), luminance(b)))
+    return (high + 0.05) / (low + 0.05)
+
+
+def palette(*paths):
+    css = '\n'.join((ROOT / path).read_text() for path in paths)
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    colors = dict(re.findall(r'@define-color\s+(\w+)\s+([#@]\w+);', css))
+
+    def resolve(name):
+        value = colors[name]
+        return resolve(value[1:]) if value.startswith('@') else value
+
+    return resolve
+
+
+class Contrast(unittest.TestCase):
+    def test_gtk3(self):
+        for mode in ('light', 'dark'):
+            color = palette(f'gtk-3.0/theme-colors/colors-{mode}.css',
+                            f'gtk-3.0/main-{mode}.css')
+            for state, minimum in [('theme_selected', 4.5), ('insensitive', 3)]:
+                with self.subTest(mode=mode, state=state):
+                    self.assertGreaterEqual(ratio(color(state + '_fg_color'),
+                                                  color(state + '_bg_color')), minimum)
+
+    def test_gtk4(self):
+        for file in ('gtk.css', 'gtk-dark.css'):
+            color = palette('gtk-4.0/' + file)
+            for state in ('theme_selected', 'accent', 'success', 'warning', 'error', 'destructive'):
+                with self.subTest(file=file, state=state):
+                    self.assertGreaterEqual(ratio(color(state + '_fg_color'),
+                                                  color(state + '_bg_color')), 4.5)
+
+
+if __name__ == '__main__':
+    unittest.main()

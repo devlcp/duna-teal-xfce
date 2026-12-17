@@ -1,0 +1,104 @@
+"""Exercise XFCE style classes in GTK 3 without changing the desktop."""
+import ctypes
+import unittest
+
+from gi.repository import GObject
+
+from test_controls import Gtk
+
+
+def styled(widget, *classes):
+    for name in classes:
+        widget.get_style_context().add_class(name)
+    return widget
+
+
+class Desktop(unittest.TestCase):
+    def setUp(self):
+        Gtk.Settings.get_default().set_property("gtk-enable-animations", False)
+        self.window = Gtk.OffscreenWindow()
+        self.addCleanup(self.window.destroy)
+
+    def check_color(self, widget, name, prop="background-color", state=Gtk.StateFlags.NORMAL):
+        self.window.show_all()
+        ctx = widget.get_style_context()
+        ok, color = ctx.lookup_color(name)
+        self.assertTrue(ok)
+        self.assertEqual(ctx.get_property(prop, state).to_string(), color.to_string())
+
+    def test_panel(self):
+        panel = styled(self.window, "xfce4-panel", "background")
+        clock = styled(Gtk.Button(label="12:34"), "flat")
+        panel.add(clock)
+        self.check_color(panel, "xfce_panel_bg_color")
+        self.check_color(clock, "text_color", "color")
+        ctx = panel.get_style_context()
+        background = ctx.lookup_color("xfce_panel_bg_color")[1]
+        text = ctx.lookup_color("text_color")[1]
+        surface = ctx.lookup_color("theme_bg_color")[1]
+        self.assertEqual(background.red > 0.5, surface.red > 0.5)
+        self.assertGreater(abs(background.red - text.red), 0.5)
+        self.assertLessEqual(clock.get_preferred_height()[0], 28)
+
+    def test_task(self):
+        panel = styled(self.window, "xfce4-panel", "background")
+        tasks = styled(Gtk.Box(), "tasklist")
+        panel.add(tasks)
+        task = styled(Gtk.ToggleButton(), "flat")
+        tasks.add(task)
+        task.add(Gtk.Image.new_from_icon_name("folder", Gtk.IconSize.SMALL_TOOLBAR))
+        task.set_active(True)
+        self.check_color(task, "panel_active", state=Gtk.StateFlags.CHECKED)
+        self.assertLessEqual(task.get_preferred_height()[0], 28)
+
+    def test_sidebar(self):
+        side = styled(Gtk.Box(), "sidebar", "shortcuts-pane")
+        styled(self.window, "thunar").add(side)
+        view = Gtk.TreeView()
+        side.add(view)
+        self.check_color(view, "sidebar_bg_color")
+        self.check_color(view, "color_accent", state=Gtk.StateFlags.SELECTED | Gtk.StateFlags.PRELIGHT)
+
+    def test_path_and_files(self):
+        box = Gtk.Box()
+        styled(self.window, "thunar").add(box)
+        path = styled(Gtk.Box(), "path-bar")
+        box.add(path)
+        button = styled(Gtk.ToggleButton(label="Home"), "path-bar-button")
+        path.add(button)
+        files = styled(Gtk.Box(), "standard-view")
+        box.add(files)
+        view = Gtk.IconView()
+        files.add(view)
+        self.check_color(button, "color_accent", state=Gtk.StateFlags.CHECKED)
+        self.check_color(view, "color_accent", state=Gtk.StateFlags.SELECTED)
+
+    def test_launcher(self):
+        panel = styled(self.window, "xfce4-panel", "background")
+        launcher = styled(Gtk.ToggleButton(), "flat")
+        launcher.set_name("whiskermenu-button")
+        launcher.add(Gtk.Image.new_from_icon_name("MXLogoStartDark-THE", Gtk.IconSize.LARGE_TOOLBAR))
+        panel.add(launcher)
+        self.check_color(launcher, "panel_launcher")
+        self.check_color(launcher, "panel_launcher_hover", state=Gtk.StateFlags.PRELIGHT)
+        self.assertLessEqual(launcher.get_preferred_height()[0], 28)
+
+    def test_thunar_drag(self):
+        # Thunar uses ExoIconView, which puts rubberband on the view itself.
+        ctypes.CDLL("libexo-2.so.0").exo_icon_view_get_type()
+        view = GObject.new(GObject.type_from_name("ExoIconView"))
+        files = styled(Gtk.Box(), "standard-view")
+        styled(self.window, "thunar").add(files)
+        files.add(view)
+        self.window.show_all()
+        ctx = view.get_style_context()
+        ctx.add_class("rubberband")
+        for state in (Gtk.StateFlags.NORMAL, Gtk.StateFlags.PRELIGHT, Gtk.StateFlags.SELECTED):
+            with self.subTest(state=state):
+                fill = ctx.get_property("background-color", state)
+                self.assertGreater(fill.alpha, 0)
+                self.assertLessEqual(fill.alpha, 0.15)
+                self.assertEqual(ctx.get_property("border-radius", state), 0)
+                self.assertEqual(ctx.get_border(state).left, 1)
+        ctx.remove_class("rubberband")
+        self.check_color(view, "color_accent", state=Gtk.StateFlags.SELECTED)

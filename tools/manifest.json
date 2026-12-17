@@ -1,0 +1,37 @@
+{
+  "files": [
+    {
+      "bytes": 4120,
+      "path": "gtk-3.0/indicators.css",
+      "sha256": "e42ce098df2b7f7ce9528c31835c1ad8c0b5a8d02faa3b84f974d2e9c6afa604"
+    },
+    {
+      "bytes": 9567,
+      "path": "gtk-4.0/gtk-dark.css",
+      "sha256": "cd2285910ddd7a0a0b9d503f8af0d2acfe59d54b38b5bbfc928662aeb1088c6f"
+    },
+    {
+      "bytes": 9568,
+      "path": "gtk-4.0/gtk.css",
+      "sha256": "5b72329358dcdf88d5df2529b2cd3f673f479ef4ca858bd67e8e694b509ba75e"
+    },
+    {
+      "bytes": 5661,
+      "path": "tokens.json",
+      "sha256": "651dc4dee7cd332b5356f6d2392846185cc09b712ab90c24ec495ca922ea850f"
+    },
+    {
+      "bytes": 12691,
+      "path": "tools/build.py",
+      "sha256": "5f1c0b06d98613f35d5ba1e39d31e05c13803b38ed57090fdfeda36ed2f2a101"
+    }
+  ],
+  "generator": "tools/build.py",
+  "name": "Duna Teal",
+  "outputs": [
+    "gtk-4.0/gtk.css",
+    "gtk-4.0/gtk-dark.css"
+  ],
+  "tokens": "tokens.json",
+  "version": "1.5.0"
+}

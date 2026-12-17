@@ -1,0 +1,134 @@
+/* Thunar: keep selection solid even under the pointer. */
+.thunar .sidebar treeview.view,
+.thunar .shortcuts-pane treeview.view,
+.thunar treeview.sidebar {
+  background-color: @sidebar_bg_color;
+  background-image: none;
+  color: @sidebar_text_color;
+  -GtkTreeView-vertical-separator: 6;
+}
+
+.thunar .standard-view .view {
+  background-color: @theme_base_color;
+}
+
+.thunar .sidebar treeview.view:hover:not(:selected),
+.thunar .shortcuts-pane treeview.view:hover:not(:selected),
+.thunar .sidebar row:hover:not(:selected),
+.thunar .standard-view .view:hover:not(:selected):not(.rubberband),
+.thunar .path-bar button.path-bar-button:hover:not(:checked) {
+  background-image: none;
+  background-color: mix(@theme_bg_color, @control_focus, 0.15);
+  color: @text_color;
+}
+
+.thunar .path-bar button.path-bar-button {
+  border-radius: 5px;
+  background-image: none;
+  box-shadow: none;
+  padding: 2px 8px;
+}
+
+.thunar .sidebar treeview.view:selected,
+.thunar treeview.sidebar:selected,
+.thunar .shortcuts-pane treeview.view:selected,
+.thunar .sidebar row:selected,
+.thunar .standard-view .view:selected:not(.rubberband),
+.thunar .standard-view iconview.view:selected:hover:not(.rubberband),
+.thunar .path-bar button.path-bar-button:checked,
+.thunar .path-bar button.path-bar-button.text-button.toggle:checked:not(:disabled):not(.flat),
+.thunar .path-bar button.path-bar-button:checked:hover {
+  background-color: @color_accent;
+  background-image: none;
+  color: @selected_text_color;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  box-shadow: none;
+}
+
+.thunar .path-bar button.path-bar-button:checked label {
+  color: @selected_text_color;
+}
+
+/* Exo draws the drag rectangle with the view's own style context.
+   Square corners avoid stale arcs along the moving edges. */
+.thunar .view.rubberband,
+.thunar .standard-view .view.rubberband,
+.thunar .standard-view rubberband,
+.thunar treeview.view rubberband {
+  background-color: alpha(@control_focus, 0.10);
+  background-image: none;
+  border: 1px solid @control_focus;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  transition: none;
+}
+
+.xfce4-panel.background {
+  background-color: @xfce_panel_bg_color;
+  background-image: none;
+  color: @text_color;
+  border: none;
+  box-shadow: inset 0 -1px rgba(0,0,0,0.2);
+}
+
+.xfce4-panel.background button,
+.xfce4-panel.background button.flat {
+  min-width: 0;
+  min-height: 0;
+  color: @text_color;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  border-radius: 5px;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  padding: 0 4px;
+  margin: 1px;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.xfce4-panel.background button:hover {
+  background-color: alpha(@panel_indicator, 0.15);
+}
+
+.xfce4-panel.background button:active,
+.xfce4-panel.background button:checked {
+  background-color: @panel_active;
+}
+
+.xfce4-panel.background .tasklist button:checked,
+.xfce4-panel.background .tasklist button:checked:hover {
+  background-color: @panel_active;
+  box-shadow: inset 0 -2px @panel_indicator;
+}
+
+.xfce4-panel.background button:disabled {
+  color: alpha(@text_color, 0.62);
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.xfce4-panel.background separator {
+  background-color: alpha(@text_color, 0.18);
+}
+
+.xfce4-panel.background #pulseaudio-button image,
+.xfce4-panel.background #xfce4-power-manager-plugin image {
+  -gtk-icon-transform: scale(0.8);
+}
+
+/* Keep the dark MX launcher artwork readable on the panel. */
+.xfce4-panel.background button#whiskermenu-button {
+  background-color: @panel_launcher;
+  color: @text_color;
+  padding: 0 5px;
+  margin: 1px 3px;
+}
+
+.xfce4-panel.background button#whiskermenu-button:hover,
+.xfce4-panel.background button#whiskermenu-button:checked {
+  background-color: @panel_launcher_hover;
+}

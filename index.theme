@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=duna-teal-xfce
+Comment=Duna Teal for Xfce
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=duna-teal-xfce
+MetacityTheme=duna-teal-xfce
+IconTheme=
+CursorTheme=
+ButtonLayout=close,minimize,maximize:

@@ -1,0 +1,106 @@
+"""Check the installed GTK 3 theme with real widget style contexts."""
+import os
+import subprocess
+import sys
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+os.environ.setdefault("GTK_THEME", ROOT.name)
+
+import gi
+
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk
+
+
+class Controls(unittest.TestCase):
+    def setUp(self):
+        Gtk.Settings.get_default().set_property("gtk-enable-animations", False)
+        self.window = Gtk.OffscreenWindow()
+        self.addCleanup(self.window.destroy)
+        self.box = Gtk.Box()
+        self.window.add(self.box)
+
+    def style(self, widget, flags=Gtk.StateFlags.NORMAL):
+        self.box.add(widget)
+        self.window.show_all()
+        context = widget.get_style_context()
+        context.set_state(flags)
+        return lambda prop: context.get_property(prop, flags)
+
+    def test_button(self):
+        self.assertEqual(self.style(Gtk.Button(label="Open"))("min-height"), 26)
+
+    def test_button_states(self):
+        def color(state):
+            return self.style(Gtk.Button(label="Open"), state)("background-color").to_string()
+
+        states = (Gtk.StateFlags.NORMAL, Gtk.StateFlags.PRELIGHT, Gtk.StateFlags.ACTIVE)
+        self.assertEqual(len({color(state) for state in states}), 3)
+
+    def test_focused_text_button(self):
+        button = Gtk.Button(label="Delete")
+        style = self.style(button, Gtk.StateFlags.FOCUSED)
+        focus = button.get_style_context().lookup_color("control_focus")[1]
+        self.assertEqual(style("border-color").to_string(), focus.to_string())
+        self.assertEqual(style("outline-width"), 0)
+        self.assertEqual(style("min-height"), 26)
+
+    def test_dialog_actions(self):
+        dialog = Gtk.MessageDialog(text="Confirm")
+        self.addCleanup(dialog.destroy)
+        for role in ("destructive-action", "suggested-action"):
+            button = dialog.add_button(role, Gtk.ResponseType.OK)
+            ctx = button.get_style_context()
+            ctx.add_class(role)
+            button.show()
+            for state in (Gtk.StateFlags.NORMAL, Gtk.StateFlags.FOCUSED,
+                          Gtk.StateFlags.PRELIGHT, Gtk.StateFlags.ACTIVE):
+                with self.subTest(role=role, state=state):
+                    background = ctx.get_property("background-color", state)
+                    self.assertEqual(background.alpha, 1)
+                    self.assertEqual(ctx.get_property("min-height", state), 26)
+                    expected = "dialog_danger" if role == "destructive-action" else "color_accent"
+                    if state == Gtk.StateFlags.NORMAL:
+                        self.assertEqual(background.to_string(), ctx.lookup_color(expected)[1].to_string())
+
+    def test_entry_focus(self):
+        normal = self.style(Gtk.Entry())("border-color")
+        focused = self.style(Gtk.Entry(), Gtk.StateFlags.FOCUSED)("border-color")
+        self.assertNotEqual(normal.to_string(), focused.to_string())
+
+    def test_disabled_entry(self):
+        entry = Gtk.Entry()
+        color = self.style(entry, Gtk.StateFlags.INSENSITIVE)("color")
+        ok, expected = entry.get_style_context().lookup_color("disabled_text_color")
+        self.assertTrue(ok)
+        self.assertEqual(color.to_string(), expected.to_string())
+
+    def test_entry(self):
+        self.assertEqual(self.style(Gtk.Entry())("min-height"), 28)
+
+    def test_menu(self):
+        menu = Gtk.Menu()
+        self.addCleanup(menu.destroy)
+        item = Gtk.MenuItem(label="Open")
+        menu.append(item)
+        menu.show_all()
+        self.assertEqual(item.get_style_context().get_padding(Gtk.StateFlags.NORMAL).left, 10)
+
+    def test_tabs(self):
+        book = Gtk.Notebook()
+        self.box.add(book)
+        child = Gtk.Box()
+        label = Gtk.Label(label="Tab")
+        book.append_page(child, label)
+        book.set_tab_reorderable(child, True)
+        self.window.show_all()
+        self.assertGreaterEqual(child.get_allocation().y, 28)
+
+
+if __name__ == "__main__":
+    for variant in ("light", "dark"):
+        os.environ["GTK_THEME"] = ROOT.name + ":" + variant
+        subprocess.run([sys.executable, "-B", "-m", "unittest", "test_controls"],
+                       cwd=ROOT / "tools", check=True)

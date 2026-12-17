@@ -1,0 +1,53 @@
+# THEME_NAME
+
+Duna Teal for Xfce 1.0.0 · Maintained by devlcp
+
+An independent adaptation of [Desert-XFCE-4.16 Edition](https://www.xfce-look.org/p/1482698/)
+by [PaulXFCE](https://www.gnome-look.org/member/455718), creator of
+[Desert](https://www.gnome-look.org/p/1449286/).
+
+This standalone theme includes GTK 2, GTK 3, GTK 4, XFWM4 and XFCE notifications.
+It does not require the source theme or another variant. Its GTK dark entry
+uses the same palette so applications requesting it keep this variant.
+
+## Install for your account
+
+From the directory containing the archive, run the following commands.
+If the destination exists, move it aside first to preserve local edits.
+
+```sh
+mkdir -p "$HOME/.themes"
+test ! -e "$HOME/.themes/THEME_NAME" &&
+    tar -xJf THEME_NAME.tar.xz -C "$HOME/.themes"
+```
+
+If already extracted, copy the single THEME_NAME directory into
+`~/.themes/`. Its immediate children must include `index.theme` and `gtk-3.0/`.
+
+## Activate
+
+Select **THEME_NAME** in each of these XFCE settings.
+
+1. Appearance → Style
+2. Window Manager → Style
+3. Notifications → Appearance → Theme
+
+Reopen applications that cache their styles. If the panel forces dark mode,
+disable that override to follow the selected palette. Icons, fonts, panel layout
+and compositor settings remain under your control. Frame shadows require the
+XFWM compositor and frame shadows to be enabled in Window Manager Tweaks.
+
+Legacy GTK 2 applications need the Pixmap and Adwaita engines. GTK 4 applications
+may use their own styles, especially those based on libadwaita. This package
+does not replace global GTK configuration.
+
+## Revert
+
+Restore the previous styles in all three settings before moving the installed
+directory out of `~/.themes/`. Keep any other variant you still use.
+
+## Credits and license
+
+The GTK 2 files credit Bridge by ScionicSpectre. The Xfwm4 decoration
+is based on Pop Xfwm by Spass. See `COPYING` for the GNU
+Library General Public License, version 2. Preserve original notices.

@@ -1,0 +1,134 @@
+/* The visible thumb stays narrower than its grab area. */
+scrollbar slider {
+  margin: 0;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  background-clip: padding-box;
+  background-image: none;
+  background-color: @disabled_text_color;
+  transition: background-color 140ms ease;
+}
+scrollbar.horizontal slider { min-width: 40px; min-height: 7px; }
+scrollbar.vertical slider { min-width: 7px; min-height: 40px; }
+scrollbar slider:hover, scrollbar slider:active,
+scrollbar slider:hover:active, scrollbar.dragging slider {
+  background-color: @control_focus;
+}
+scrollbar slider:disabled { background-color: transparent; }
+
+switch {
+  min-width: 34px;
+  min-height: 16px;
+  padding: 2px;
+  margin: 3px;
+  border-radius: 16px;
+  border: 1px solid @disabled_text_color;
+  background-color: @disabled_text_color;
+  background-image: none;
+  box-shadow: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+switch:checked {
+  background-image: none;
+  background-color: @color_accent;
+  border-color: @control_focus;
+}
+switch:hover:not(:disabled) { border-color: @control_focus; }
+switch slider, switch:checked slider {
+  min-width: 16px;
+  min-height: 16px;
+  margin: 0;
+  border: none;
+  border-radius: 16px;
+  background-image: none;
+  background-color: @selected_text_color;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.22);
+  transition: background-color 150ms ease;
+}
+switch:disabled { opacity: 0.62; }
+
+checkbutton > check {
+  min-height: 14px;
+  min-width: 14px;
+  border: 1px solid @disabled_text_color;
+  border-radius: 4px;
+  background-color: @theme_base_color;
+  background-image: none;
+  box-shadow: none;
+  -gtk-icon-shadow: none;
+}
+checkbutton > check:hover { border-color: @control_focus; }
+checkbutton > check:checked, checkbutton > check:indeterminate {
+  color: @selected_text_color;
+  background-color: @color_accent;
+  border-color: @control_focus;
+  background-image: none;
+  -gtk-icon-shadow: none;
+}
+checkbutton > check:disabled {
+  background-color: @progress_track;
+  border-color: @progress_track;
+  background-image: none;
+}
+
+progressbar, progressbar text { color: @text_color; }
+progressbar trough, progressbar progress {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background-image: none;
+  box-shadow: none;
+}
+progressbar.horizontal trough, progressbar.horizontal progress { min-height: 6px; }
+progressbar.vertical trough, progressbar.vertical progress { min-width: 6px; }
+progressbar trough { background-color: @progress_track; }
+progressbar.horizontal trough progress, progressbar.vertical trough progress {
+  background-color: @control_focus;
+  margin: 0;
+}
+progressbar trough progress:disabled { background-color: @disabled_text_color; }
+progressbar trough.empty progress { background-color: transparent; }
+
+checkbutton > check:checked:disabled,
+checkbutton > check:indeterminate:disabled {
+  color: @theme_base_color;
+  background-color: @disabled_text_color;
+  border-color: @disabled_text_color;
+  background-image: none;
+}
+
+/* Align scale tracks with progress bars without changing their hit area. */
+scale.horizontal trough, scale.vertical trough {
+  background-color: @progress_track;
+  border: none;
+  border-radius: 4px;
+}
+scale.horizontal trough { min-height: 4px; }
+scale.vertical trough { min-width: 4px; }
+scale.horizontal highlight, scale.vertical highlight {
+  margin: 0;
+  border: none;
+  border-radius: 4px;
+  background-color: @control_focus;
+}
+scale slider {
+  min-height: 14px;
+  min-width: 14px;
+  border-radius: 50%;
+  background-color: @theme_base_color;
+  border: 2px solid @control_focus;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.14);
+  transition: background-color 140ms ease;
+}
+scale.horizontal slider { margin: -7px 0; }
+scale.vertical slider { margin: 0 -7px; }
+scale slider:hover, scale slider:active { background-color: @control_focus; }
+scale value { color: @text_color; }
+scale:disabled highlight { background-color: @disabled_text_color; }
+scale:disabled slider {
+  border-color: @disabled_text_color;
+  background-color: @progress_track;
+  box-shadow: none;
+}
+scale:disabled value { color: @disabled_text_color; }

@@ -1,0 +1,21 @@
+# Local design notes and the upstream GNOME Shell theme
+/cosas_por_corregir/
+/gnome-shell/
+
+# Python and editor files
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*~
+*.swp
+.DS_Store
+.env
+.env.*
+
+# Keep only the downloads and metadata linked from the project
+/dist/*
+!/dist/Duna-Teal-Light.tar.xz
+!/dist/Duna-Teal-Dark.tar.xz
+!/dist/SHA256SUMS
+!/dist/manifest.json
