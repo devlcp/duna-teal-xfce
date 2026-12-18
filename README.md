@@ -49,6 +49,12 @@ GTK 4 highlights the focused control without outlining the whole form.
 
 [Panel and file selection](docs/xfce.png) · [Dialog buttons](docs/dialog-focus.png) · [Notification](docs/notification.png) · [GTK 4 controls](docs/audit-gtk4after.png)
 
+## Wallpapers
+
+[Download the official Duna Teal wallpapers](https://www.opendesktop.org/p/2384738/)
+for Light and Dark desktops. The collection features the banner landscape in
+3840 × 2160, 3840 × 2400 and 3840 × 1600 (ultrawide).
+
 ## Install
 
 Use the variant archives linked above. GitHub’s **Download ZIP** contains the development files for both variants.
