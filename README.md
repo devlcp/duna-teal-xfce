@@ -1,6 +1,6 @@
 # Duna Teal for Xfce
 
-**Version 1.0.0** · [Install](#install) · [Activate](#activate-in-xfce) · [Credits and license](#credits-and-license)
+**Version 1.0.1** · [Install](#install) · [Activate](#activate-in-xfce) · [Credits and license](#credits-and-license)
 
 An independently maintained adaptation of [Desert-XFCE-4.16 Edition](https://www.xfce-look.org/p/1482698/)
 by [PaulXFCE](https://www.gnome-look.org/member/455718), the creator of
@@ -35,6 +35,8 @@ Use the variant archives linked above. GitHub’s **Download ZIP** contains the 
 1. Download the **Light** or **Dark** archive above. On GitHub, use **Download raw file** if the link opens a file preview.
 2. Extract it into `~/.themes/`. Create the directory if needed. In Thunar, press **Ctrl+H** to show hidden folders.
 3. Check that `index.theme` is directly inside the theme folder, for example `~/.themes/Duna-Teal-Light/index.theme`.
+
+**Upgrading Dark from 1.0.0?** Move the old theme folder outside `~/.themes/` before extracting. This keeps the old XPM frames separate from the new PNGs.
 
 If that folder already exists, back up local changes before replacing it.
 The packages leave your icons, fonts, panel layout and compositor settings alone.

@@ -57,8 +57,8 @@ class Packages(unittest.TestCase):
                 self.assertIn("xfce-notify-4.0/gtk.css", files)
                 self.assertIn("xfwm4/themerc", files)
                 for frame in (ROOT / "xfwm4").glob("*.png"):
-                    ext = ".xpm" if variant == "Dark" else ".png"
-                    self.assertIn("xfwm4/" + frame.stem + ext, files.keys())
+                    self.assertIn("xfwm4/" + frame.name, files.keys())
+                    self.assertNotIn("xfwm4/" + frame.stem + ".xpm", files)
 
     def test_documented_install_preserves_existing_theme(self):
         with tempfile.TemporaryDirectory() as scratch:

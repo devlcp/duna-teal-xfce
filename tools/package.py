@@ -46,10 +46,7 @@ def files_for(variant):
         frame = frame.replace("#193b43", "#b7d9df").replace("#433f39", "#cdc6ba")
     files["xfwm4/themerc"] = frame.encode()
     for src in (ROOT / "xfwm4").glob("*.png"):
-        if dark:
-            files["xfwm4/" + src.stem + ".xpm"] = tile(src.stem)
-        else:
-            files["xfwm4/" + src.name] = src.read_bytes()
+        files["xfwm4/" + src.name] = tile(src.stem) if dark else src.read_bytes()
     return name, files
 
 
