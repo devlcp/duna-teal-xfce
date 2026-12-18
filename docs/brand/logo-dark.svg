@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524 100" width="524" height="100" role="img" aria-labelledby="title">
+  <title id="title">Duna Teal</title>
+  <path fill="#54838c" d="M6 65V17Q6 6 17 6H46C71 6 89 21 93 43C57 37 46 67 6 65Z"/>
+  <circle cx="35" cy="33" r="13" fill="#e7b760"/>
+  <path fill="#8fb3bc" d="M6 72C47 74 60 43 94 50C94 75 74 94 46 94H17Q6 94 6 83Z"/>
+  <g transform="translate(122 21)" fill-rule="evenodd">
+    <path fill="#efece7" transform="translate(0 0)" d="M0 0H20C61 0 61 60 20 60H0ZM11 10V50H20C46 50 46 10 20 10Z"/>
+    <path fill="#efece7" transform="translate(59 0)" d="M0 16H10.5V41C10.5 56 32 55 32 40V16H42.5V60H32.5V54C25 65 0 65 0 43Z"/>
+    <path fill="#efece7" transform="translate(113 0)" d="M0 60V16H10V22C18 11 42.5 11 42.5 33V60H32V35C32 20 10.5 21 10.5 36V60Z"/>
+    <path fill="#efece7" transform="translate(165 0)" d="M35 16H45V60H35V54C23 69 0 59 0 38S23 7 35 22ZM10.5 38C10.5 56.5 35 56.5 35 38S10.5 19.5 10.5 38Z"/>
+    <path fill="#8fb3bc" transform="translate(236 0)" d="M0 0H49V10H30V60H19V10H0Z"/>
+    <path fill="#8fb3bc" transform="translate(277 0)" d="M10.5 41C12 53 26 56 35 47L41 53C28 69 0 61 0 38C0 8 46 6 43 41ZM10.5 34H33C31 20 13 20 10.5 34Z"/>
+    <path fill="#8fb3bc" transform="translate(327 0)" d="M35 16H45V60H35V54C23 69 0 59 0 38S23 7 35 22ZM10.5 38C10.5 56.5 35 56.5 35 38S10.5 19.5 10.5 38Z"/>
+    <path fill="#8fb3bc" transform="translate(384 0)" d="M0 -3H10.5V60H0Z"/>
+  </g>
+</svg>

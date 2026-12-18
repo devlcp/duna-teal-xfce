@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-labelledby="title">
+  <title id="title">Duna Teal</title>
+  <path fill="#54838c" d="M6 65V17Q6 6 17 6H46C71 6 89 21 93 43C57 37 46 67 6 65Z"/>
+  <circle cx="35" cy="33" r="13" fill="#e7b760"/>
+  <path fill="#8fb3bc" d="M6 72C47 74 60 43 94 50C94 75 74 94 46 94H17Q6 94 6 83Z"/>
+</svg>

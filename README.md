@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
+  <img src="docs/brand/logo-light.svg" alt="Duna Teal" width="340">
+</picture>
+
 # Duna Teal for Xfce
 
 **Version 1.0.1** · [Install](#install) · [Activate](#activate-in-xfce) · [Credits and license](#credits-and-license)
@@ -94,6 +99,8 @@ The project includes the [GNU Library General Public License, version 2](COPYING
 Keep the original attribution and license notices with the files they cover.
 
 ## Build and contribute
+
+[Logo files and color guide](docs/brand/README.md)
 
 See the [development guide](docs/development.md) for build commands, tests
 and visual comparisons. When reporting a visual issue, include the variant,
