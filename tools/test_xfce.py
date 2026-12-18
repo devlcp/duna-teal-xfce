@@ -83,14 +83,32 @@ class Desktop(unittest.TestCase):
         self.check_color(launcher, "panel_launcher_hover", state=Gtk.StateFlags.PRELIGHT)
         self.assertLessEqual(launcher.get_preferred_height()[0], 28)
 
-    def test_thunar_drag(self):
-        # Thunar uses ExoIconView, which puts rubberband on the view itself.
+    def thunar_icon_view(self):
         ctypes.CDLL("libexo-2.so.0").exo_icon_view_get_type()
         view = GObject.new(GObject.type_from_name("ExoIconView"))
         files = styled(Gtk.Box(), "standard-view")
         styled(self.window, "thunar").add(files)
         files.add(view)
         self.window.show_all()
+        return view
+
+    def test_thunar_icon_hover(self):
+        view = self.thunar_icon_view()
+        ctx = view.get_style_context()
+        hover = Gtk.StateFlags.PRELIGHT
+        self.assertEqual(ctx.get_property("border-radius", hover), 6)
+        self.assertEqual(ctx.get_border(hover).left, 0)
+        base = ctx.lookup_color("theme_base_color")[1]
+        focus = ctx.lookup_color("control_focus")[1]
+        fill = ctx.get_property("background-color", hover)
+        for channel in ("red", "green", "blue"):
+            expected = 0.79 * getattr(base, channel) + 0.21 * getattr(focus, channel)
+            self.assertAlmostEqual(getattr(fill, channel), expected, places=3)
+        self.check_color(view, "color_accent", state=hover | Gtk.StateFlags.SELECTED)
+
+    def test_thunar_drag(self):
+        # Thunar puts rubberband on the view itself.
+        view = self.thunar_icon_view()
         ctx = view.get_style_context()
         ctx.add_class("rubberband")
         for state in (Gtk.StateFlags.NORMAL, Gtk.StateFlags.PRELIGHT, Gtk.StateFlags.SELECTED):

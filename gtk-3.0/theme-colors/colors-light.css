@@ -6,6 +6,7 @@
 @define-color selected_text_color #e2e0db;
 @define-color selected_text_shadow_color #000000;
 /**/
+@define-color disabled_control_text #57534c;
 @define-color disabled_text_color #777168;
 @define-color disabled_text_shadow_color transparent;
 /**/

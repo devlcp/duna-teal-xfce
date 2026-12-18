@@ -102,6 +102,10 @@ entry:not(.flat):not(.error):not(.warning):not(:disabled) {
   box-shadow: none;
 }
 
+entry:not(.flat):not(.error):not(.warning):hover:not(:disabled) {
+  border-color: @control_focus;
+}
+
 entry:not(.flat):not(.error):not(.warning):focus:not(:disabled) {
   border-color: @control_focus;
   box-shadow: inset 0 0 0 1px @control_focus;
@@ -238,11 +242,22 @@ switch {
 }
 switch image { margin: -8px; }
 switch slider { color: transparent; }
+/* Use the margin to keep focus separate from the checked track. */
+switch:focus:not(:disabled) {
+  outline: none;
+  box-shadow: 0 0 0 3px @control_focus, 0 0 0 1px @theme_bg_color;
+}
 tooltip decoration, tooltip.background label, tooltip.background image {
   background-color: transparent;
 }
 
 headerbar switch { margin: 8px 3px; }
+
+/* Keep the keyboard outline inside the allocation when there is no outer padding. */
+checkbutton.text-button, radiobutton.text-button {
+  outline-offset: -2px;
+  outline-color: @control_focus;
+}
 
 /* Use the same selection and disabled colors as checkboxes. */
 radiobutton > radio {
@@ -259,9 +274,13 @@ radiobutton > radio:checked {
   -gtk-icon-source: image(-gtk-recolor(url("global-graphics/bullet-symbolic.svg")));
   -gtk-icon-shadow: none;
 }
+radiobutton:disabled, radiobutton:disabled > label {
+  color: @disabled_control_text;
+  text-shadow: none;
+}
 radiobutton > radio:disabled {
   background-color: @progress_track;
-  border-color: @progress_track;
+  border-color: @disabled_control_text;
 }
 radiobutton > radio:checked:disabled {
   color: @theme_base_color;

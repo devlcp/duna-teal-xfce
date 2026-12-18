@@ -88,6 +88,8 @@ style "default" {
   GtkMenu::double-arrows       = 0
   GtkMenuItem::arrow-scaling   = 1
   GtkMenuItem::toggle-spacing  = 10
+  # Menu indicators are unscaled 16 px overlays in both palettes.
+  GtkCheckMenuItem::indicator-size = 16
 
   GtkCheckButton::indicator_spacing = 3
   GtkOptionMenu::indicator_spacing  = {13, 13, 5, 8}
@@ -1064,6 +1066,16 @@ style "default" {
 
     image {
       function    = BOX
+      state       = INSENSITIVE
+      detail      = "trough-lower"
+      file        = "assets/scale-horz-trough.png"
+      border      = {10, 10, 0, 0}
+      stretch     = TRUE
+      orientation = HORIZONTAL
+    }
+
+    image {
+      function    = BOX
       detail      = "trough-lower"
       file        = "assets/scale-horz-trough-active.png"
       border      = {10, 10, 0, 0}
@@ -1074,6 +1086,16 @@ style "default" {
     image {
       function    = BOX
       detail      = "trough-upper"
+      file        = "assets/scale-vert-trough.png"
+      border      = {0, 0, 10, 10}
+      stretch     = TRUE
+      orientation = VERTICAL
+    }
+
+    image {
+      function    = BOX
+      state       = INSENSITIVE
+      detail      = "trough-lower"
       file        = "assets/scale-vert-trough.png"
       border      = {0, 0, 10, 10}
       stretch     = TRUE
@@ -1535,6 +1557,8 @@ style "menu" {
 }
 
 style "menu_item" {
+  fg[INSENSITIVE]   = @menu_disabled_color
+  text[INSENSITIVE] = @menu_disabled_color
 
   xthickness = 3
   ythickness = 4
@@ -1772,6 +1796,12 @@ style "separator_menu_item" {
 
 }
 
+# Qt and GTK draw disabled button and choice labels through GtkButton.
+style "disabled_button_text" {
+  fg[INSENSITIVE]   = @button_disabled_color
+  text[INSENSITIVE] = @button_disabled_color
+}
+
 style "button" {
 
   xthickness = 2
@@ -1779,6 +1809,16 @@ style "button" {
 
   # For the sake of sanity style buttons this way
   engine "pixmap" {
+    # The default underlay is painted before the regular button face.
+    # Match this detail first so its corners stay clear of fallback shadows.
+    image {
+      function = BOX
+      detail   = "buttondefault"
+      file     = "assets/button-default.png"
+      border   = {4, 4, 4, 4}
+      stretch  = TRUE
+    }
+
 
     ###########
     # Buttons #
@@ -1838,6 +1878,18 @@ style "link_button" {
     }
   }
 
+}
+
+# GtkSpinButton inherits GtkEntry. A combo also paints through its cell view.
+style "field_text" {
+  fg[INSENSITIVE]   = @field_disabled_color
+  text[INSENSITIVE] = @field_disabled_color
+}
+
+# qt6gtk2 samples this button and the window background to derive the
+# disabled edit text. Leave ordinary GTK buttons and field faces alone.
+style "field_palette" {
+  fg[NORMAL] = @field_palette_ink
 }
 
 style "entry" {
@@ -2222,6 +2274,15 @@ style "scale_horz" {
 
     image {
       function    = BOX
+      state       = INSENSITIVE
+      detail      = "trough-lower"
+      file        = "assets/scale-horz-trough.png"
+      border      = {10, 10, 0, 0}
+      stretch     = TRUE
+    }
+
+    image {
+      function    = BOX
       detail      = "trough-lower"
       file        = "assets/scale-horz-trough-active.png"
       border      = {10, 10, 0, 0}
@@ -2239,6 +2300,15 @@ style "scale_vert" {
     image {
       function    = BOX
       detail      = "trough-upper"
+      file        = "assets/scale-vert-trough.png"
+      border      = {0, 0, 10, 10}
+      stretch     = TRUE
+    }
+
+    image {
+      function    = BOX
+      state       = INSENSITIVE
+      detail      = "trough-lower"
       file        = "assets/scale-vert-trough.png"
       border      = {0, 0, 10, 10}
       stretch     = TRUE
@@ -2487,9 +2557,14 @@ class "GtkWidget" style "default"
  # Override padding, style and colour #
  ######################################
 
+widget_class "*<GtkButton>*" style "disabled_button_text"
 class "GtkButton"                                                  style "button"
 class "GtkLinkButton"                                              style "link_button"
 class "GtkEntry"                                                   style "entry"
+class "GtkEntry"                                                   style "field_text"
+class "GtkComboBox"                                                style "field_text"
+widget_class "*<GtkComboBox>*<GtkCellView>"                        style "field_text"
+widget_class "<GtkWindow>.<GtkFixed>.<GtkButton>"                  style "field_palette"
 class "GtkOldEditable"                                             style "entry"
 class "GtkNotebook"                                                style "notebook"
 class "GtkHScale"                                                  style "scale_horz"

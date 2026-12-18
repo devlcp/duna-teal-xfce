@@ -43,7 +43,7 @@
 @define-color theme_selected_bg_color #4e646a;
 @define-color theme_selected_fg_color #e2e0db;
 
-:focus-visible, entry:focus-within, spinbutton:focus-within {
+:focus:focus-visible, entry:focus-within, spinbutton:focus-within {
   outline-color: #8fb3bc;
   outline-style: solid;
   outline-width: 2px;
@@ -95,6 +95,10 @@ entry:not(.flat) {
   min-height: 28px;
   padding: 0 8px;
 }
+entry > text:focus:focus-visible, spinbutton > text:focus:focus-visible { outline: none; }
+spinbutton.horizontal { min-height: 28px; }
+spinbutton.horizontal > text { padding: 0 6px; }
+spinbutton.horizontal > button { min-width: 24px; }
 
 notebook > header > tabs > tab {
   min-height: 26px;
@@ -149,6 +153,7 @@ label:disabled, .dim-label {
 @define-color color_accent #4e646a;
 @define-color control_focus #8fb3bc;
 @define-color selected_text_color #e2e0db;
+@define-color disabled_control_text #b8b2a8;
 @define-color disabled_text_color #948c80;
 @define-color progress_track #56524c;
 /* The visible thumb stays narrower than its grab area. */
@@ -187,6 +192,9 @@ switch:checked {
   border-color: @control_focus;
 }
 switch:hover:not(:disabled) { border-color: @control_focus; }
+switch:checked:hover:not(:disabled) slider {
+  background-color: mix(@selected_text_color, @control_focus, 0.24);
+}
 switch slider, switch:checked slider {
   min-width: 16px;
   min-height: 16px;
@@ -199,6 +207,13 @@ switch slider, switch:checked slider {
   transition: background-color 150ms ease;
 }
 switch:disabled { opacity: 0.62; }
+
+/* Keep disabled text readable independently of the slider palette. */
+button.text-button:disabled, button.text-button:disabled > label,
+checkbutton:disabled, checkbutton:disabled > label {
+  color: @disabled_control_text;
+  text-shadow: none;
+}
 
 checkbutton > check {
   min-height: 14px;
@@ -220,7 +235,7 @@ checkbutton > check:checked, checkbutton > check:indeterminate {
 }
 checkbutton > check:disabled {
   background-color: @progress_track;
-  border-color: @progress_track;
+  border-color: @disabled_control_text;
   background-image: none;
 }
 
@@ -287,6 +302,17 @@ scale:disabled slider {
 scale:disabled value { color: @disabled_text_color; }
 scale { padding: 12px; }
 scale value { margin: 4px; }
+entry:not(.flat):not(.error):not(.warning):hover:not(:disabled):not(:focus-within) {
+  box-shadow: inset 0 0 0 1px @control_focus;
+}
+entry:not(.flat):disabled, spinbutton:disabled {
+  background-color: @theme_bg_color;
+  box-shadow: inset 0 0 0 1px @disabled_text_color;
+}
+entry:disabled > text, spinbutton:disabled > text, spinbutton:disabled > button {
+  color: @disabled_control_text;
+}
+switch:focus-visible { outline-offset: 1px; }
 checkbutton > radio {
   min-width: 14px;
   min-height: 14px;
@@ -299,7 +325,7 @@ checkbutton > radio:checked {
   background-color: @selected_text_color;
   box-shadow: inset 0 0 0 4px @color_accent;
 }
-checkbutton > radio:disabled { background-color: @progress_track; }
+checkbutton > radio:disabled { background-color: @progress_track; border-color: @disabled_control_text; }
 checkbutton > radio:checked:disabled {
   background-color: @theme_base_color;
   border-color: @disabled_text_color;

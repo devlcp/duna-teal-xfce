@@ -1,6 +1,6 @@
 # THEME_NAME
 
-Duna Teal for Xfce 1.0.1 · Maintained by devlcp
+Duna Teal for Xfce 1.1.0 · Maintained by devlcp
 
 An independent adaptation of [Desert-XFCE-4.16 Edition](https://www.xfce-look.org/p/1482698/)
 by [PaulXFCE](https://www.gnome-look.org/member/455718), creator of
@@ -9,6 +9,9 @@ by [PaulXFCE](https://www.gnome-look.org/member/455718), creator of
 This standalone theme includes GTK 2, GTK 3, GTK 4, XFWM4 and XFCE notifications.
 It does not require the source theme or another variant. Its GTK dark entry
 uses the same palette so applications requesting it keep this variant.
+
+Version 1.1.0 improves field and menu contrast, disabled controls, progress
+bars, sliders and keyboard focus. Both variants keep their existing names.
 
 When upgrading Dark from 1.0.0, move the old theme folder aside before
 extracting. Mixing the previous XPM files with the new PNGs can leave
@@ -41,8 +44,15 @@ disable that override to follow the selected palette. Icons, fonts, panel layout
 and compositor settings remain under your control. Frame shadows require the
 XFWM compositor and frame shadows to be enabled in Window Manager Tweaks.
 
-Legacy GTK 2 applications need the Pixmap and Adwaita engines. GTK 4 applications
-may use their own styles, especially those based on libadwaita. This package
+Legacy GTK 2 applications need the Pixmap and Adwaita engines. Dark also uses
+Murrine for button labels, menu labels and combo box text. Without Murrine,
+GTK 2 may warn and draw a white shadow behind disabled text.
+
+Qt 6 applications using qt6gtk2 can show a short filled segment at 0%.
+The style draws the same minimum width for several low values.
+
+GTK 4 applications may use their own styles, especially those based on
+libadwaita. This package
 does not replace global GTK configuration.
 
 ## Revert

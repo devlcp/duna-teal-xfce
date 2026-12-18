@@ -34,6 +34,9 @@ switch:checked {
   border-color: @control_focus;
 }
 switch:hover:not(:disabled) { border-color: @control_focus; }
+switch:checked:hover:not(:disabled) slider {
+  background-color: mix(@selected_text_color, @control_focus, 0.24);
+}
 switch slider, switch:checked slider {
   min-width: 16px;
   min-height: 16px;
@@ -46,6 +49,13 @@ switch slider, switch:checked slider {
   transition: background-color 150ms ease;
 }
 switch:disabled { opacity: 0.62; }
+
+/* Keep disabled text readable independently of the slider palette. */
+button.text-button:disabled, button.text-button:disabled > label,
+checkbutton:disabled, checkbutton:disabled > label {
+  color: @disabled_control_text;
+  text-shadow: none;
+}
 
 checkbutton > check {
   min-height: 14px;
@@ -67,7 +77,7 @@ checkbutton > check:checked, checkbutton > check:indeterminate {
 }
 checkbutton > check:disabled {
   background-color: @progress_track;
-  border-color: @progress_track;
+  border-color: @disabled_control_text;
   background-image: none;
 }
 

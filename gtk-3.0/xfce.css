@@ -15,10 +15,20 @@
 .thunar .sidebar treeview.view:hover:not(:selected),
 .thunar .shortcuts-pane treeview.view:hover:not(:selected),
 .thunar .sidebar row:hover:not(:selected),
-.thunar .standard-view .view:hover:not(:selected):not(.rubberband),
+.thunar .standard-view treeview.view:hover:not(:selected):not(.rubberband),
 .thunar .path-bar button.path-bar-button:hover:not(:checked) {
   background-image: none;
   background-color: mix(@theme_bg_color, @control_focus, 0.15);
+  color: @text_color;
+}
+
+/* ExoIconView draws the hover background behind the file name. */
+.thunar .standard-view .view:not(treeview):hover:not(:selected):not(.rubberband) {
+  background-image: none;
+  background-color: mix(@theme_base_color, @control_focus, 0.21);
+  border: none;
+  border-radius: 6px;
+  box-shadow: none;
   color: @text_color;
 }
 

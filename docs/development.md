@@ -7,7 +7,8 @@
 Run the commands from the repository root. Use Python 3 with LZMA support. The packaging
 command refreshes the GTK 4 builds, then writes both archives and their
 checksums to `dist/`. It leaves the active desktop settings unchanged.
-The design token version 1.5.0 is separate from the theme release 1.0.1.
+Release 1.1.0 uses design tokens version 1.5.0. Use a temporary checkout
+or source copy when testing changes to preserve the published archives.
 
 ```sh
 python3 -B tools/package.py
@@ -15,9 +16,9 @@ python3 -B -m unittest discover -s tools -p test_packages.py
 (cd dist && sha256sum -c SHA256SUMS)
 ```
 
-Keep both archives, checksums and manifests in sync with the sources. After
-rebuilding an unchanged checkout, `git diff --exit-code` should report no changes.
-The README links directly to the two archives in `dist/`.
+Publish the two archives and their matching `SHA256SUMS` together.
+The source manifest records GTK 4 inputs and outputs. The archive checksums
+cover the complete packages, including GTK 2 assets and installation notes.
 
 ## Development theme
 
@@ -83,6 +84,70 @@ The theme respects GTK action classes regardless of button order or language.
 and the revised style on the right. Each variant shows an unclassified
 action, a destructive action and a suggested action.
 
+## GTK 2 and Qt 6 dialog buttons
+
+The GTK 2 pixmap engine draws the default button underlay before the
+normal button face. Keep the `buttondefault` rule above the general box
+rules in `gtk-2.0/main.rc`. The 14 × 14 px underlay has a 3.25 px corner
+radius and 4 px fixed margins. Light uses `#3a6570` and Dark uses `#8fb3bc`.
+
+Run `python3 -B tools/check_qt6.py` in an X11 session with PyQt6, the
+Qt 6 GTK 2 style and the GTK 2 Pixmap engine. It renders the source
+variants in temporary home directories. It checks default and ordinary
+buttons in normal, hovered, pressed and disabled states.
+The Dark check measures rendered text against the button face, with a target
+of at least 4.5:1 for disabled text and higher contrast for enabled text.
+Dark uses Murrine for button labels, menu labels and combo box text to
+avoid the white shadow behind disabled text.
+
+### Disabled buttons, checkboxes and radio buttons
+
+Both variants target at least 4.5:1 for the labels on their default surfaces.
+GTK 2 and Qt 6 use `@button_disabled_color` and 16 px indicator PNGs.
+GTK 3 and GTK 4 use `@disabled_control_text` separately from the slider
+and progress bar palette. GTK 4 falls back to the muted text token when
+there is no control-specific override. Test empty, checked and mixed states.
+
+### Disabled fields
+
+GTK 2 entries, spin buttons and combo boxes use `@field_disabled_color`.
+The Qt 6 GTK 2 style computes disabled edit text from the window background
+and a sample button foreground. The `field_palette` rule adjusts that
+foreground. This also affects applications using Qt's window and button
+text palette. Check normal labels after changing `@field_palette_ink`.
+
+Run `python3 -B tools/check_qt6.py` to check the rendered contrast of all
+four field types. The project targets 4.5:1 for disabled Dark fields and
+the Light non-editable combo box, and 3.5:1 for disabled Light edits in Qt.
+These thresholds are specific to this theme.
+
+### Progress bars
+
+The GTK 2 progress fill uses the Light focus teal (`#3a6570`) and a
+deeper shade of the Dark selection teal (`#456068`) for text contrast.
+Keep the center color identical in the
+horizontal and vertical tiles. The Pixmap engine matches the orientation
+of the painted rectangle, so a narrow fill can use the other tile.
+
+`tools/check_qt6.py` checks determinate and indeterminate bars in both
+orientations and verifies at least 4.5:1 rendered text contrast on both
+sides of the fill boundary. In a 164 px bar, qt6gtk2 sends
+the same 4 px fill to GTK for 0%, 1% and 2%. The theme keeps that small
+fill visible so early progress remains visible. Native GTK 2 and Qt
+Fusion leave the bar empty at 0%.
+
+### Sliders and scrollbars
+
+GTK 2 scales use a 20 px circular handle inside a 26 px target. The
+horizontal track tile is 21 × 26 px and the vertical tile is 26 × 21 px.
+The 10 px caps leave one stretchable pixel along the direction of travel.
+Disabled scales use a neutral track with a muted handle outline.
+
+The active track, handle outline and dragged scrollbar use the GTK 3
+focus colors (`#3a6570` in Light and `#8fb3bc` in Dark). Run
+`python3 -B tools/check_qt6.py` to check both orientations, the endpoints,
+disabled tracks and scrollbar dragging in both layout directions.
+
 ## Window frames
 
 [Original XFWM frames](windows-before.png) · [Updated XFWM frames](windows-after.png)
@@ -97,6 +162,12 @@ opacity. These are desktop preferences. Installing an archive leaves them
 unchanged.
 
 ## Notifications, menus and tooltips
+
+GTK 2 and Qt 6 with the GTK 2 style use a 16 px menu indicator slot.
+The radio and checkbox overlays are unscaled. Keep the slot aligned with
+their PNG dimensions. The Qt check compares rendered indicator bounds
+with each tile’s visible area and checks menu text contrast in both variants.
+Disabled menu labels use `@menu_disabled_color` independently of other controls.
 
 The XFCE notification style uses the active Duna Teal GTK 3 colors.
 Select duna-teal-xfce in Notifications → Appearance when using
@@ -123,6 +194,25 @@ after editing the shared stylesheet or GTK 4 palette tokens.
 
 The GTK 3 rendering tests cover horizontal and vertical controls, empty
 and full progress bars, and the three checkbox states at normal scale.
+
+## Version 1.1.0 visual audit
+
+These controls were rendered from the extracted themes at normal
+scale. Compare the enabled and disabled rows, the selected and mixed marks,
+and the slider handle against each track. In GTK 3 and GTK 4, Preview shows
+pointer hover and Apply has keyboard focus. In Qt 6, Apply is the default
+action and the progress bars show 5% and 50%.
+
+| Toolkit | Light | Dark |
+| --- | --- | --- |
+| GTK 2 | ![Light GTK 2 controls](audit-1.1.0/light-gtk2.png) | ![Dark GTK 2 controls](audit-1.1.0/dark-gtk2.png) |
+| GTK 3 | ![Light GTK 3 controls](audit-1.1.0/light-gtk3.png) | ![Dark GTK 3 controls](audit-1.1.0/dark-gtk3.png) |
+| GTK 4 | ![Light GTK 4 controls](audit-1.1.0/light-gtk4.png) | ![Dark GTK 4 controls](audit-1.1.0/dark-gtk4.png) |
+| Qt 6 with qt6gtk2 | ![Light Qt 6 controls](audit-1.1.0/light-qt6.png) | ![Dark Qt 6 controls](audit-1.1.0/dark-qt6.png) |
+
+GTK 4 propagates `:focus-visible` to ancestors. Pair it with `:focus` to
+keep the ring on the current control. Entries and spin buttons use
+`:focus-within` so the whole field shows one outline when editing text.
 
 ## Visual consistency audit
 

@@ -44,6 +44,7 @@ class Contrast(unittest.TestCase):
     def test_gtk4(self):
         for file in ('gtk.css', 'gtk-dark.css'):
             color = palette('gtk-4.0/' + file)
+            self.assertGreaterEqual(ratio(color("disabled_control_text"), color("theme_bg_color")), 4.5)
             for state in ('theme_selected', 'accent', 'success', 'warning', 'error', 'destructive'):
                 with self.subTest(file=file, state=state):
                     self.assertGreaterEqual(ratio(color(state + '_fg_color'),

@@ -7,12 +7,22 @@ class Indicators(unittest.TestCase):
     def setUp(self):
         Gtk.Settings.get_default().set_property("gtk-enable-animations", False)
 
-    def render(self, widget, width=-1, height=-1):
+    def render(self, widget, width=-1, height=-1, keyboard_focus=False):
         window = Gtk.OffscreenWindow()
         self.addCleanup(window.destroy)
         window.add(widget)
         window.set_default_size(width, height)
         window.show_all()
+        if keyboard_focus:
+            from gi.repository import Gdk
+
+            widget.grab_focus()
+            window.set_focus_visible(True)
+            event = Gdk.Event.new(Gdk.EventType.FOCUS_CHANGE)
+            event.window = widget.get_window()
+            event.in_ = True
+            widget.send_focus_change(event)
+            self.assertTrue(widget.has_visible_focus())
         while Gtk.events_pending():
             Gtk.main_iteration()
         pix = window.get_pixbuf()
@@ -40,6 +50,38 @@ class Indicators(unittest.TestCase):
                     self.assertAlmostEqual(fill, 200 * 6 * fraction, delta=24)
                     self.assertEqual(bar.get_style_context().get_color(Gtk.StateFlags.NORMAL).to_string(),
                                      bar.get_style_context().lookup_color("text_color")[1].to_string())
+
+    def test_keyboard_focus(self):
+        for cls in (Gtk.CheckButton, Gtk.RadioButton, Gtk.Switch):
+            for hover in (False, True):
+                with self.subTest(control=cls.__name__, hover=hover):
+                    samples = []
+                    for focused in (False, True):
+                        widget = cls()
+                        widget.set_active(True)
+                        if cls != Gtk.Switch:
+                            widget.set_label("Option")
+                        if hover:
+                            widget.set_state_flags(Gtk.StateFlags.PRELIGHT, False)
+                        samples.append(self.render(widget, -1, 32, keyboard_focus=focused))
+                    accent = self.color(widget, "control_focus")
+                    self.assertEqual(len(samples[0]), len(samples[1]))
+                    self.assertGreater(samples[1].count(accent) - samples[0].count(accent), 60)
+
+    def test_field_and_switch_hover(self):
+        for cls in (Gtk.Entry, Gtk.Switch):
+            for enabled in (True, False):
+                with self.subTest(control=cls.__name__, enabled=enabled):
+                    samples = []
+                    for hover in (False, True):
+                        widget = cls(sensitive=enabled)
+                        if cls == Gtk.Switch:
+                            widget.set_active(True)
+                        if hover:
+                            widget.set_state_flags(Gtk.StateFlags.PRELIGHT, False)
+                        samples.append(self.render(widget, -1, 32))
+                    self.assertEqual(len(samples[0]), len(samples[1]))
+                    self.assertEqual(samples[0] != samples[1], enabled)
 
     def test_switch(self):
         switch = Gtk.Switch(active=True)
@@ -122,3 +164,16 @@ class Indicators(unittest.TestCase):
                                   for x, y in zip(samples[0], samples[index]))
                     self.assertGreater(changed, len(samples[0]) * 0.45)
                 self.assertNotEqual(samples[1], samples[2])
+
+    def test_disabled_control_contrast(self):
+        from test_contrast import ratio
+
+        for cls in (Gtk.Button, Gtk.CheckButton, Gtk.RadioButton):
+            with self.subTest(control=cls.__name__):
+                widget = cls(label="Choice", sensitive=False)
+                self.render(widget, 155, 32)
+                label = widget.get_child().get_style_context()
+                ink = label.get_color(label.get_state())
+                fg = bytes(round(v * 255) for v in (ink.red, ink.green, ink.blue))
+                bg = self.color(widget, "theme_bg_color")
+                self.assertGreaterEqual(ratio("#" + fg.hex(), "#" + bg.hex()), 4.5)

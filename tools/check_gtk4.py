@@ -27,7 +27,9 @@ class Controls(unittest.TestCase):
                 for node in ("scrollbar", "switch:checked", "checkbutton > check", "progressbar.horizontal"):
                     self.assertIn(node, css)
                 self.assertIn("popover > contents {", css)
-                for selector in (":focus-visible", "entry:focus-within",
+                # GTK propagates focus-visible to the focused widget's ancestors.
+                self.assertNotRegex(css, r"(?m)^:focus-visible\s*[,\{]")
+                for selector in (":focus:focus-visible", "entry:focus-within",
                                  "tab:checked", "modelbutton:hover"):
                     self.assertIn(selector, css)
 

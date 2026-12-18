@@ -2,7 +2,7 @@
 
 # Duna Teal for Xfce
 
-**Version 1.0.1** · [Gallery](docs/xfce-look/README.md) · [Install](#install) · [Activate](#activate-in-xfce) · [Credits and license](#credits-and-license)
+**Version 1.1.0** · [Gallery](docs/xfce-look/README.md) · [Install](#install) · [Activate](#activate-in-xfce) · [Credits and license](#credits-and-license)
 
 An independently maintained adaptation of [Desert-XFCE-4.16 Edition](https://www.xfce-look.org/p/1482698/)
 by [PaulXFCE](https://www.gnome-look.org/member/455718), the creator of
@@ -28,6 +28,17 @@ The previews use Papirus icons, Noto Sans and [optional wallpapers](docs/xfce-lo
 | [![Light controls and progress notification](docs/xfce-look/04-light-controls.png)](docs/xfce-look/04-light-controls.png) | [![Dark controls and progress notification](docs/xfce-look/05-dark-controls.png)](docs/xfce-look/05-dark-controls.png) |
 
 </details>
+
+## What's new in 1.1.0
+
+Thunar now shows a soft, rounded teal background behind filenames on hover.
+Selected items keep their solid fill.
+Both variants improve the readability of disabled fields, buttons and menus.
+Progress bars keep their teal fill at small values, vertical sliders have a
+continuous track, and keyboard focus stays visible over hovered controls.
+GTK 4 highlights the focused control without outlining the whole form.
+
+[Compare Light and Dark in GTK 2, GTK 3, GTK 4 and Qt 6](docs/development.md#version-110-visual-audit)
 
 ## What changed in this adaptation
 
@@ -88,6 +99,7 @@ move the unwanted variant out of `~/.themes/`.
 ## Compatibility
 
 - GTK 2 applications need the Pixmap and Adwaita engines.
+- Dark uses Murrine for GTK 2 button labels, menu labels and combo box text. Without it, GTK 2 can warn about the missing engine and draw a white shadow behind disabled text.
 - GTK 3 and GTK 4 packages keep the chosen palette even when an application requests the dark stylesheet. Applications with their own styling, including some libadwaita apps, may look different.
 - Frame shadows require compositing and frame shadows to be enabled in **Window Manager Tweaks**.
 
