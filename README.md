@@ -1,11 +1,8 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
-  <img src="docs/brand/logo-light.svg" alt="Duna Teal" width="340">
-</picture>
+![Duna Teal — Light and dark themes for Xfce](docs/xfce-look/01-duna-teal.png)
 
 # Duna Teal for Xfce
 
-**Version 1.0.1** · [Install](#install) · [Activate](#activate-in-xfce) · [Credits and license](#credits-and-license)
+**Version 1.0.1** · [Gallery](docs/xfce-look/README.md) · [Install](#install) · [Activate](#activate-in-xfce) · [Credits and license](#credits-and-license)
 
 An independently maintained adaptation of [Desert-XFCE-4.16 Edition](https://www.xfce-look.org/p/1482698/)
 by [PaulXFCE](https://www.gnome-look.org/member/455718), the creator of
@@ -17,12 +14,20 @@ panel, window frames and notifications.
 
 | Light | Dark |
 | :---: | :---: |
-| ![Light GTK windows with sand title bars and teal text](docs/windows-light.png) | ![Dark GTK windows with charcoal title bars and pale teal text](docs/windows-dark.png) |
+| [![Thunar and Appearance in Light](docs/xfce-look/02-light.png)](docs/xfce-look/02-light.png) | [![Thunar and Appearance in Dark](docs/xfce-look/03-dark.png)](docs/xfce-look/03-dark.png) |
 | [Download Light · tar.xz](dist/Duna-Teal-Light.tar.xz) | [Download Dark · tar.xz](dist/Duna-Teal-Dark.tar.xz) |
 
-The previews show GTK 3 windows with application-drawn title bars. Each
-archive also includes its own Xfwm4 frame. Install either variant on its
-own or keep both and switch between them.
+Install either variant on its own or keep both and switch between them.
+The previews use Papirus icons, Noto Sans and [optional wallpapers](docs/xfce-look/README.md#artwork-and-desktop-setup). These are separate from the theme packages.
+
+<details>
+<summary>Compare window controls, sliders and notifications</summary>
+
+| Light | Dark |
+| :---: | :---: |
+| [![Light controls and progress notification](docs/xfce-look/04-light-controls.png)](docs/xfce-look/04-light-controls.png) | [![Dark controls and progress notification](docs/xfce-look/05-dark-controls.png)](docs/xfce-look/05-dark-controls.png) |
+
+</details>
 
 ## What changed in this adaptation
 
@@ -99,6 +104,11 @@ The project includes the [GNU Library General Public License, version 2](COPYING
 Keep the original attribution and license notices with the files they cover.
 
 ## Build and contribute
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
+  <img src="docs/brand/logo-light.svg" alt="Duna Teal" width="220">
+</picture>
 
 [Logo files and color guide](docs/brand/README.md)
 
