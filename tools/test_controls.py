@@ -32,6 +32,46 @@ class Controls(unittest.TestCase):
     def test_button(self):
         self.assertEqual(self.style(Gtk.Button(label="Open"))("min-height"), 26)
 
+    def test_linked_hover_separator(self):
+        self.check_hover_separator("linked")
+
+    def test_panel_preferences_hover_separator(self):
+        self.check_hover_separator("inline-toolbar")
+
+    def test_vertical_hover_separator(self):
+        for style_class in ("linked", "inline-toolbar"):
+            with self.subTest(style=style_class):
+                self.check_hover_separator(style_class, Gtk.Orientation.VERTICAL)
+
+    def check_hover_separator(self, style_class, orientation=Gtk.Orientation.HORIZONTAL):
+        group = Gtk.Box(orientation=orientation)
+        vertical = orientation == Gtk.Orientation.VERTICAL
+        edge = "border-top-color" if vertical else "border-left-color"
+        group.get_style_context().add_class(style_class)
+        self.box.add(group)
+        buttons = [Gtk.Button(label="Add"), Gtk.Button(label="Remove"),
+                   Gtk.Button.new_from_icon_name("open-menu-symbolic", Gtk.IconSize.MENU),
+                   Gtk.Button.new_from_icon_name("dialog-information-symbolic", Gtk.IconSize.MENU)]
+        for button in buttons:
+            group.add(button)
+        buttons[-1].set_sensitive(False)
+        self.window.show_all()
+        size = group.get_preferred_size()
+        for button, neighbor in zip(buttons, buttons[1:]):
+            ctx = neighbor.get_style_context()
+            state = ctx.get_state()
+            original = ctx.get_property(edge, state)
+            if vertical:
+                self.assertEqual(ctx.get_border(state).top, 1)
+                self.assertEqual(ctx.get_border(state).right, 1)
+            button.set_state_flags(Gtk.StateFlags.PRELIGHT, False)
+            self.assertEqual(ctx.get_property(edge, state),
+                             ctx.lookup_color("control_focus")[1])
+            self.assertEqual(group.get_preferred_size()[0].width, size[0].width)
+            self.assertEqual(group.get_preferred_size()[0].height, size[0].height)
+            button.unset_state_flags(Gtk.StateFlags.PRELIGHT)
+            self.assertEqual(ctx.get_property(edge, state), original)
+
     def test_button_states(self):
         def color(state):
             return self.style(Gtk.Button(label="Open"), state)("background-color").to_string()

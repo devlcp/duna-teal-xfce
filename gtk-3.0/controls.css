@@ -25,6 +25,32 @@ button.text-button:not(.flat):not(.image-button):not(.suggested-action):not(.des
   box-shadow: inset 0 1px 2px rgba(0,0,0,0.12);
 }
 
+/* Vertical inline toolbars need the same outer corners as linked columns. */
+.inline-toolbar.vertical > button:not(:only-child) {
+  border-radius: 0;
+  border-style: solid solid none solid;
+}
+
+.inline-toolbar.vertical > button:first-child:not(:only-child) {
+  border-radius: 6px 6px 0 0;
+}
+
+.inline-toolbar.vertical > button:last-child:not(:only-child) {
+  border-radius: 0 0 6px 6px;
+  border-bottom-style: solid;
+}
+
+/* The next button owns the shared edge, even when it is disabled. */
+.inline-toolbar.vertical > button:hover:not(.flat):not(:disabled):not(:active):not(:checked) + button,
+.linked.vertical > button:hover:not(.flat):not(:disabled):not(:active):not(:checked) + button {
+  border-top-color: @control_focus;
+}
+
+.inline-toolbar:not(.vertical) > button:hover:not(.flat):not(:disabled):not(:active):not(:checked) + button,
+.linked:not(.vertical) > button:hover:not(.flat):not(:disabled):not(:active):not(:checked) + button {
+  border-left-color: @control_focus;
+}
+
 /* A single focus edge that does not move the label or change button size. */
 button.text-button:focus {
   outline-color: @control_focus;
