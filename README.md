@@ -2,7 +2,7 @@
 
 # Duna Teal for Xfce
 
-**Version 1.1.2** · [Gallery](docs/xfce-look/README.md) · [Install](#install) · [Activate](#activate-in-xfce) · [Credits and license](#credits-and-license)
+**Version 1.1.3** · [Gallery](docs/xfce-look/README.md) · [Install](#install) · [Activate](#activate-in-xfce) · [Credits and license](#credits-and-license)
 
 An independently maintained adaptation of [Desert-XFCE-4.16 Edition](https://www.xfce-look.org/p/1482698/)
 by [PaulXFCE](https://www.gnome-look.org/member/455718), the creator of
@@ -29,7 +29,14 @@ The previews use Papirus icons, Noto Sans and [optional wallpapers](docs/xfce-lo
 
 </details>
 
-## What's new in 1.1.2
+## What's new in 1.1.3
+
+Both Light and Dark now show a complete teal outline when you hover over
+a button in a horizontal or vertical group. GTK 3 numeric fields keep their
+rounded corners when focused. In GTK 4, grouped buttons have rounded outer
+corners, more room for icons and clearer disabled states.
+
+### Previous changes in 1.1.2
 
 In both Light and Dark, the Xfce **Window Buttons** plugin now centers each icon
 on its button when labels are hidden. The active window keeps its teal underline.
