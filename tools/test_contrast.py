@@ -52,6 +52,16 @@ class Contrast(unittest.TestCase):
                 with self.subTest(mode=mode, role=role):
                     self.assertGreaterEqual(ratio("#ffffff", hover), 4.5)
 
+    def test_validation_fields(self):
+        for mode, file in (("light", "gtk.css"), ("dark", "gtk-dark.css")):
+            gtk3 = palette(f"gtk-3.0/theme-colors/colors-{mode}.css")
+            gtk4 = palette("gtk-4.0/" + file)
+            for role in ("field_error", "field_warning"):
+                with self.subTest(mode=mode, role=role):
+                    self.assertEqual(gtk3(role), gtk4(role))
+                    for colors in (gtk3, gtk4):
+                        self.assertGreaterEqual(ratio(colors(role), colors("theme_base_color")), 4.5)
+
     def test_gtk4(self):
         for file in ('gtk.css', 'gtk-dark.css'):
             color = palette('gtk-4.0/' + file)

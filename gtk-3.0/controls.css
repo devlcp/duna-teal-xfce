@@ -108,6 +108,39 @@ entry:not(.flat):not(.error):not(.warning):focus:not(:disabled) {
   box-shadow: inset 0 0 0 1px @control_focus;
 }
 
+/* Keep validation colors local to editable fields. Disabled fields use the
+ * normal insensitive palette, and selection keeps the standard teal pair. */
+entry.error:not(:disabled),
+entry.warning:not(:disabled),
+spinbutton.horizontal.error:not(:disabled),
+spinbutton.horizontal.warning:not(:disabled) {
+  background-color: @theme_base_color;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+entry.warning:not(:disabled),
+spinbutton.horizontal.warning:not(:disabled) {
+  color: @field_warning;
+  border-color: @field_warning;
+}
+
+entry.warning:focus:not(:disabled),
+spinbutton.horizontal.warning:focus:not(:disabled) {
+  box-shadow: inset 0 0 0 1px @field_warning;
+}
+
+entry.error:not(:disabled),
+spinbutton.horizontal.error:not(:disabled) {
+  color: @field_error;
+  border-color: @field_error;
+}
+
+entry.error:focus:not(:disabled),
+spinbutton.horizontal.error:focus:not(:disabled) {
+  box-shadow: inset 0 0 0 1px @field_error;
+}
+
 /* The horizontal spin button paints its own rounded field and focus ring. */
 spinbutton.horizontal > entry:not(.flat):not(.error):not(.warning):not(:disabled) {
   background-color: transparent;

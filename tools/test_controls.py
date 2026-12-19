@@ -131,6 +131,30 @@ class Controls(unittest.TestCase):
                     if state == Gtk.StateFlags.NORMAL:
                         self.assertEqual(background.to_string(), ctx.lookup_color(expected)[1].to_string())
 
+    def test_validation_fields(self):
+        flags = Gtk.StateFlags
+        for role in ("error", "warning"):
+            for widget in (Gtk.Entry(), Gtk.SpinButton.new_with_range(0, 99, 1)):
+                ctx = widget.get_style_context()
+                ctx.add_class(role)
+                self.box.add(widget)
+                self.window.show_all()
+                size = widget.get_preferred_size()[0]
+                for state in (flags.NORMAL, flags.PRELIGHT, flags.FOCUSED,
+                              flags.FOCUSED | flags.PRELIGHT, flags.INSENSITIVE):
+                    with self.subTest(role=role, widget=type(widget).__name__, state=state):
+                        widget.set_state_flags(state, True)
+                        if state == flags.INSENSITIVE:
+                            self.assertEqual(ctx.get_color(state), ctx.lookup_color("disabled_text_color")[1])
+                        else:
+                            color = ctx.lookup_color("field_" + role)[1]
+                            self.assertEqual(ctx.get_color(state), color)
+                            self.assertEqual(ctx.get_property("border-color", state), color)
+                            self.assertEqual(ctx.get_property("background-color", state),
+                                             ctx.lookup_color("theme_base_color")[1])
+                        current = widget.get_preferred_size()[0]
+                        self.assertEqual((current.width, current.height), (size.width, size.height))
+
     def test_entry_focus(self):
         normal = self.style(Gtk.Entry())("border-color")
         focused = self.style(Gtk.Entry(), Gtk.StateFlags.FOCUSED)("border-color")

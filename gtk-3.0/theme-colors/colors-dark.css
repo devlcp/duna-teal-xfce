@@ -1,5 +1,7 @@
 /*((((((((( defining text-colors in all states )))))))))))))*/
 
+@define-color field_error #ffaca1;
+@define-color field_warning #ffce83;
 @define-color text_color #e2e0db;
 @define-color text_shadow_color #272523;
 /**/

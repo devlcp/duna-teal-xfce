@@ -106,6 +106,27 @@ def grouped_buttons(radius, text):
     ]
 
 
+def validation_fields(theme):
+    """Use an inset edge so focus never changes the field dimensions."""
+    for role in ("warning", "error"):
+        color = f"field_{role}"
+        yield define(color, theme[f"field-{role}"]["$value"])
+        yield f"entry.{role}:not(:disabled) > text,"
+        yield f"spinbutton.{role}:not(:disabled) > text {{ color: @{color}; }}"
+        yield f"entry.{role}:not(:disabled) selection,"
+        yield f"spinbutton.{role}:not(:disabled) selection {{"
+        yield "  color: @theme_selected_fg_color;"
+        yield "  background-color: @theme_selected_bg_color;"
+        yield "}"
+        for state, width in (("", 1), (":focus-within", 2)):
+            yield f"entry.{role}:not(:disabled){state},"
+            yield f"spinbutton.{role}:not(:disabled){state} {{"
+            if state:
+                yield "  outline: none;"
+            yield f"  box-shadow: inset 0 0 0 {width}px @{color};"
+            yield "}"
+
+
 def build_css(tokens, mode):
     theme = tokens["theme"][mode]
     colors = tokens["color"]
@@ -307,6 +328,7 @@ def build_css(tokens, mode):
         "entry:not(.flat):not(.error):not(.warning):hover:not(:disabled):not(:focus-within) {",
         "  box-shadow: inset 0 0 0 1px @control_focus;",
         "}",
+        *validation_fields(theme),
         "entry:not(.flat):disabled, spinbutton:disabled {",
         "  background-color: @theme_bg_color;",
         "  box-shadow: inset 0 0 0 1px @disabled_text_color;",

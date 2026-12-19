@@ -399,6 +399,40 @@ scale value { margin: 4px; }
 entry:not(.flat):not(.error):not(.warning):hover:not(:disabled):not(:focus-within) {
   box-shadow: inset 0 0 0 1px @control_focus;
 }
+@define-color field_warning #ffce83;
+entry.warning:not(:disabled) > text,
+spinbutton.warning:not(:disabled) > text { color: @field_warning; }
+entry.warning:not(:disabled) selection,
+spinbutton.warning:not(:disabled) selection {
+  color: @theme_selected_fg_color;
+  background-color: @theme_selected_bg_color;
+}
+entry.warning:not(:disabled),
+spinbutton.warning:not(:disabled) {
+  box-shadow: inset 0 0 0 1px @field_warning;
+}
+entry.warning:not(:disabled):focus-within,
+spinbutton.warning:not(:disabled):focus-within {
+  outline: none;
+  box-shadow: inset 0 0 0 2px @field_warning;
+}
+@define-color field_error #ffaca1;
+entry.error:not(:disabled) > text,
+spinbutton.error:not(:disabled) > text { color: @field_error; }
+entry.error:not(:disabled) selection,
+spinbutton.error:not(:disabled) selection {
+  color: @theme_selected_fg_color;
+  background-color: @theme_selected_bg_color;
+}
+entry.error:not(:disabled),
+spinbutton.error:not(:disabled) {
+  box-shadow: inset 0 0 0 1px @field_error;
+}
+entry.error:not(:disabled):focus-within,
+spinbutton.error:not(:disabled):focus-within {
+  outline: none;
+  box-shadow: inset 0 0 0 2px @field_error;
+}
 entry:not(.flat):disabled, spinbutton:disabled {
   background-color: @theme_bg_color;
   box-shadow: inset 0 0 0 1px @disabled_text_color;

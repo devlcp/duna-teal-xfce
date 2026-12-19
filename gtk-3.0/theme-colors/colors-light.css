@@ -1,5 +1,7 @@
 /*((((((((( defining text-colors in all states )))))))))))))*/
 
+@define-color field_error #913b36;
+@define-color field_warning #805008;
 @define-color text_color #3d372f;
 @define-color text_shadow_color transparent;
 /**/

@@ -22,6 +22,13 @@ class Controls(unittest.TestCase):
                 self.assertNotIn("* {", css)
                 self.assertIn("tooltip {", css)
                 self.assertIn("background-color: @button_hover;", css)
+                for role in ("error", "warning"):
+                    for widget in ("entry", "spinbutton"):
+                        field = f"{widget}.{role}:not(:disabled)"
+                        self.assertIn(field + " > text", css)
+                        self.assertIn(field + ":focus-within", css)
+                    for width in (1, 2):
+                        self.assertIn(f"inset 0 0 0 {width}px @field_{role}", css)
                 actions = path.parents[1] / "gtk-3.0" / "actions.css"
                 self.assertIn(actions.read_text().strip(), css)
                 for role in ("suggested-action", "destructive-action"):
