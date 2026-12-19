@@ -22,6 +22,10 @@ class Controls(unittest.TestCase):
                 self.assertNotIn("* {", css)
                 self.assertIn("tooltip {", css)
                 self.assertIn("background-color: @button_hover;", css)
+                actions = path.parents[1] / "gtk-3.0" / "actions.css"
+                self.assertIn(actions.read_text().strip(), css)
+                for role in ("suggested-action", "destructive-action"):
+                    self.assertIn(f"button.text-button:not(.flat).{role}:focus-visible", css)
                 for group in (".linked", ".inline-toolbar"):
                     for orientation in (".horizontal", ".vertical"):
                         self.assertIn(group + orientation + " > button:not(:only-child)", css)

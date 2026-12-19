@@ -76,8 +76,10 @@ It does not capture a live desktop. Run the GTK 3 suite with a display and libex
 
 ## GTK 3 dialog buttons
 
-Keyboard focus uses a single teal edge on standard text buttons. Dialogs
-can mark destructive actions in terracotta and suggested actions in teal.
+Keyboard focus uses a single teal edge on standard text buttons.
+GTK 3 and GTK 4 share [action styles](../gtk-3.0/actions.css) for non-flat
+text buttons inside and outside dialogs. Destructive actions use terracotta
+and suggested actions use teal. Disabled actions use neutral colors.
 The theme respects GTK action classes regardless of button order or language.
 
 [Focus comparison](dialog-focus.png) shows the original on the left

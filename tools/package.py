@@ -28,7 +28,7 @@ def files_for(variant):
         entry = gtk + ("/gtk-dark.css" if dark else "/gtk.css")
         sources[gtk + "/gtk.css"] = entry
         sources[gtk + "/gtk-dark.css"] = entry
-    for css in ("controls.css", "indicators.css", "xfce.css", f"main-{mode}.css",
+    for css in ("controls.css", "actions.css", "indicators.css", "xfce.css", f"main-{mode}.css",
                 f"theme-colors/colors-{mode}.css"):
         sources["gtk-3.0/" + css] = "gtk-3.0/" + css
     buttons = "title-buttons-dark" if dark else "title-buttons"

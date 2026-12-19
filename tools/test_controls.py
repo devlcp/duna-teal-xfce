@@ -87,6 +87,32 @@ class Controls(unittest.TestCase):
         self.assertEqual(style("outline-width"), 0)
         self.assertEqual(style("min-height"), 26)
 
+    def test_standalone_actions(self):
+        flags = Gtk.StateFlags
+        for role, fill in (("suggested-action", "color_accent"),
+                           ("destructive-action", "dialog_danger")):
+            button = Gtk.Button(label="Action")
+            ctx = button.get_style_context()
+            ctx.add_class(role)
+            self.box.add(button)
+            self.window.show_all()
+            size = button.get_preferred_size()[0]
+            for state in (flags.NORMAL, flags.PRELIGHT, flags.ACTIVE | flags.PRELIGHT,
+                          flags.FOCUSED, flags.FOCUSED | flags.PRELIGHT, flags.INSENSITIVE):
+                with self.subTest(role=role, state=state):
+                    button.set_state_flags(state, True)
+                    disabled = state == flags.INSENSITIVE
+                    expected = "theme_bg_color" if disabled else fill
+                    self.assertEqual(ctx.get_property("background-color", state),
+                                     ctx.lookup_color(expected)[1])
+                    fg = ctx.get_color(state)
+                    if disabled:
+                        self.assertEqual(fg, ctx.lookup_color("disabled_control_text")[1])
+                    else:
+                        self.assertEqual(fg.to_string(), "rgb(255,255,255)")
+                    current = button.get_preferred_size()[0]
+                    self.assertEqual((size.width, size.height), (current.width, current.height))
+
     def test_dialog_actions(self):
         dialog = Gtk.MessageDialog(text="Confirm")
         self.addCleanup(dialog.destroy)

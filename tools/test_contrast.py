@@ -41,6 +41,17 @@ class Contrast(unittest.TestCase):
                     self.assertGreaterEqual(ratio(color(state + '_fg_color'),
                                                   color(state + '_bg_color')), minimum)
 
+    def test_action_hover(self):
+        for mode in ("light", "dark"):
+            color = palette(f"gtk-3.0/theme-colors/colors-{mode}.css", "gtk-3.0/actions.css")
+            for role in ("color_accent", "dialog_danger"):
+                # The 5% white hover overlay is the lightest enabled state.
+                fill = color(role)
+                hover = "#" + "".join(f"{round(int(fill[i:i+2], 16)*0.95 + 255*0.05):02x}"
+                                      for i in (1, 3, 5))
+                with self.subTest(mode=mode, role=role):
+                    self.assertGreaterEqual(ratio("#ffffff", hover), 4.5)
+
     def test_gtk4(self):
         for file in ('gtk.css', 'gtk-dark.css'):
             color = palette('gtk-4.0/' + file)

@@ -193,6 +193,63 @@ label:disabled, .dim-label {
 @define-color disabled_control_text #57534c;
 @define-color disabled_text_color #777168;
 @define-color progress_track #bdb8b0;
+/* Only the application can identify a destructive action. */
+@define-color dialog_danger #97463f;
+
+button.text-button:not(.flat).destructive-action:not(:disabled),
+button.text-button:not(.flat).suggested-action:not(:disabled) {
+  transition: background-color 140ms ease;
+  color: #fff;
+  background-image: none;
+  border-color: rgba(0,0,0,0.16);
+  text-shadow: none;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.09);
+}
+
+button.text-button:not(.flat).destructive-action:not(:disabled) {
+  background-color: @dialog_danger;
+}
+
+button.text-button:not(.flat).suggested-action:not(:disabled) {
+  background-color: @color_accent;
+}
+
+button.text-button:not(.flat).destructive-action:hover:not(:disabled),
+button.text-button:not(.flat).suggested-action:hover:not(:disabled) {
+  background-image: image(rgba(255,255,255,0.05));
+}
+
+button.text-button:not(.flat).destructive-action:checked:not(:disabled),
+button.text-button:not(.flat).suggested-action:checked:not(:disabled),
+button.text-button:not(.flat).destructive-action:active:not(:disabled),
+button.text-button:not(.flat).suggested-action:active:not(:disabled) {
+  background-image: image(rgba(0,0,0,0.14));
+}
+
+button.text-button:not(.flat).suggested-action:disabled,
+button.text-button:not(.flat).destructive-action:disabled {
+  background-image: none;
+  background-color: @theme_bg_color;
+  border-color: @borders;
+  box-shadow: none;
+}
+
+button.text-button:not(.flat).suggested-action:disabled,
+button.text-button:not(.flat).destructive-action:disabled,
+button.text-button:not(.flat).suggested-action:disabled > label,
+button.text-button:not(.flat).destructive-action:disabled > label {
+  color: @disabled_control_text;
+  text-shadow: none;
+}
+button.text-button:not(.flat).suggested-action:disabled,
+button.text-button:not(.flat).destructive-action:disabled {
+  box-shadow: inset 0 0 0 1px #3d372f47;
+}
+button.text-button:not(.flat).suggested-action:focus-visible:not(:disabled),
+button.text-button:not(.flat).destructive-action:focus-visible:not(:disabled) {
+  outline: 1px solid #fff;
+  outline-offset: -3px;
+}
 /* The visible thumb stays narrower than its grab area. */
 scrollbar slider {
   margin: 0;

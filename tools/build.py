@@ -12,6 +12,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
 TOKENS_FILE = BASE / "tokens.json"
+ACTIONS_FILE = BASE / "gtk-3.0" / "actions.css"
 INDICATORS_FILE = BASE / "gtk-3.0" / "indicators.css"
 TOOLS_DIR = BASE / "tools"
 GTK4_DIR = BASE / "gtk-4.0"
@@ -290,6 +291,16 @@ def build_css(tokens, mode):
         define("disabled_control_text", theme.get("disabled-control-text", theme["text-muted"])["$value"]),
         define("disabled_text_color", theme["control-muted"]["$value"]),
         define("progress_track", theme["progress-track"]["$value"]),
+        ACTIONS_FILE.read_text(encoding="utf-8").rstrip(),
+        "button.text-button:not(.flat).suggested-action:disabled,",
+        "button.text-button:not(.flat).destructive-action:disabled {",
+        "  box-shadow: inset 0 0 0 1px %s47;" % text,
+        "}",
+        "button.text-button:not(.flat).suggested-action:focus-visible:not(:disabled),",
+        "button.text-button:not(.flat).destructive-action:focus-visible:not(:disabled) {",
+        "  outline: 1px solid #fff;",
+        "  outline-offset: -3px;",
+        "}",
         INDICATORS_FILE.read_text(encoding="utf-8").rstrip(),
         "scale { padding: 12px; }",
         "scale value { margin: 4px; }",
@@ -372,6 +383,7 @@ def main():
 
     tracked = [
         TOKENS_FILE,
+        ACTIONS_FILE,
         INDICATORS_FILE,
         BASE / "tools" / "build.py",
         GTK4_DIR / "gtk.css",
