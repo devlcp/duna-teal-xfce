@@ -51,6 +51,8 @@ GTK 4 highlights the focused control without outlining the whole form.
 
 ## Wallpapers
 
+[![Download Duna Teal wallpapers — Banner Light on the left and Desktop Dark on the right](docs/wallpapers/cover.png)](https://www.opendesktop.org/p/2384738/)
+
 ### Desktop Edition
 
 These are the backgrounds shown in the Xfce screenshots above.
