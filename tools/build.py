@@ -157,6 +157,56 @@ def grouped_buttons(radius, text):
     ]
 
 
+def calendar_styles(theme, radius, text):
+    """GTK 4 exposes individual date labels inside the calendar grid."""
+    return [
+        define("calendar_other", theme["calendar-other"]["$value"]),
+        "calendar.view {",
+        "  background-color: @theme_base_color;",
+        "  color: @theme_text_color;",
+        f"  box-shadow: inset 0 0 0 1px {text}52;",
+        f"  border-radius: {radius};",
+        "  padding: 4px;",
+        "}",
+        "calendar > header {",
+        "  padding-bottom: 3px;",
+        f"  box-shadow: inset 0 -1px {text}26;",
+        "}",
+        "calendar > header > button { min-width: 22px; min-height: 22px; }",
+        "calendar.view > header.horizontal > button.image-button:not(:hover):not(:active)"
+        ":not(:checked):not(:disabled) {",
+        "  background-color: transparent;",
+        "  box-shadow: none;",
+        "}",
+        "calendar > grid > label.day-name:not(:disabled),",
+        "calendar > grid > label.week-number:not(:disabled) { color: @control_focus; }",
+        "calendar > grid > label.other-month { color: @calendar_other; }",
+        f"calendar > grid > label.day-number {{ border-radius: {radius}; }}",
+        "calendar > grid > label.day-number:checked { font-weight: bold; }",
+        "calendar > grid > label.day-number.today:not(:selected):not(:disabled) {",
+        "  box-shadow: inset 0 0 0 1px @control_focus;",
+        "}",
+        "calendar > grid > label.day-number:hover:not(:selected):not(:disabled) {",
+        "  background-color: @button_hover;",
+        "  color: @theme_text_color;",
+        "}",
+        "calendar:focus { outline: none; }",
+        "calendar:focus > grid > label.day-number:focus:not(:selected) {",
+        "  outline: 1px dashed @control_focus;",
+        "  outline-offset: -2px;",
+        "}",
+        "calendar > grid > label.day-number:selected {",
+        "  background-color: @theme_selected_bg_color;",
+        "  color: @theme_selected_fg_color;",
+        "}",
+        "calendar > grid > label.day-number:selected:disabled {",
+        "  background-color: @progress_track;",
+        "  color: @disabled_control_text;",
+        "}",
+        "",
+    ]
+
+
 def validation_fields(theme):
     """Use an inset edge so focus never changes the field dimensions."""
     for role in ("warning", "error"):
@@ -398,6 +448,7 @@ def build_css(tokens, mode):
         "spinbutton:not(.error):not(.warning):hover:not(:disabled):not(:focus-within) {",
         "  box-shadow: inset 0 0 0 1px @control_focus;",
         "}",
+        *calendar_styles(theme, sm, text),
         *validation_fields(theme),
         "entry:not(.flat):disabled, spinbutton:disabled {",
         "  background-color: @theme_bg_color;",

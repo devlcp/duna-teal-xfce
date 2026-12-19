@@ -343,3 +343,22 @@ combobox button.combo:disabled {
   box-shadow: none;
 }
 combobox:disabled arrow { color: @disabled_text_color; }
+
+/* GTK 3 paints adjacent dates using the indeterminate state. */
+calendar {
+  color: @text_color;
+  border: 1px solid @borders;
+}
+calendar:selected { border-radius: 6px; }
+calendar.header { border-bottom-color: alpha(@borders_dark, 0.1); }
+calendar.button { color: @disabled_control_text; }
+calendar.button:hover:not(:disabled), calendar.highlight:not(:disabled) {
+  color: @control_focus;
+}
+calendar:disabled, calendar.button:disabled { color: @disabled_control_text; }
+calendar:disabled:selected {
+  color: @disabled_control_text;
+  background-color: @progress_track;
+  text-shadow: none;
+}
+calendar:indeterminate { color: @calendar_other; }

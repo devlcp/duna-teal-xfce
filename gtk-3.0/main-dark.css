@@ -5718,41 +5718,6 @@ expander title > arrow:checked {
 
   -gtk-icon-source: -gtk-icontheme("pan-down-symbolic"); }
 
-/*(((((((((( Calendar )))))))))) */
-
-calendar { 
-
-  color: @text_color; 
-  border: 1px solid @borders; }
-
-calendar:selected { 
-
-  border-radius: 6px; }
-
-calendar.header { 
-
-  border-bottom-color: alpha(@borders_dark,0.1); }
-
-calendar.button { 
-
-  color: alpha(@text_color,0.45); }
-
-calendar.button:hover { 
-
-  color: @text_color; }
-
-calendar.button:disabled { 
-
-  color: @disabled_text_color; }
-
-calendar.highlight { 
-
-  color: @text_color; }
-
-calendar:indeterminate { 
-
-  color: alpha(currentColor,0.1); }
-  
 .gedit-search-entry-occurrences-tag {
 
   all: unset;}

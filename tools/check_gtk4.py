@@ -85,6 +85,10 @@ class Controls(unittest.TestCase):
                     self.assertRegex(css, rf"(?m)^button\.{kind}[^\n]*:checked:not\(:disabled\)")
                 self.assertIn("background-color: @theme_selected_bg_color;", css)
                 self.assertIn("spinbutton.horizontal > button:hover:not(:disabled)", css)
+                for selector in ("label.other-month", "label.day-number:selected",
+                                 "label.day-number.today", "label.day-number:checked",
+                                 "label.day-number:focus:not(:selected)"):
+                    self.assertIn(" > grid > " + selector, css)
                 actions = path.parents[1] / "gtk-3.0" / "actions.css"
                 self.assertIn(actions.read_text().strip(), css)
                 for role in ("suggested-action", "destructive-action"):

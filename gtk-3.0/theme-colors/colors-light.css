@@ -1,5 +1,6 @@
 /*((((((((( defining text-colors in all states )))))))))))))*/
 
+@define-color calendar_other #686259;
 @define-color field_error #913b36;
 @define-color field_warning #805008;
 @define-color text_color #3d372f;

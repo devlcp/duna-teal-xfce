@@ -41,6 +41,15 @@ class Contrast(unittest.TestCase):
                     self.assertGreaterEqual(ratio(color(state + '_fg_color'),
                                                   color(state + '_bg_color')), minimum)
 
+    def test_adjacent_month_contrast(self):
+        for mode, file in (("light", "gtk.css"), ("dark", "gtk-dark.css")):
+            for path in (f"gtk-3.0/theme-colors/colors-{mode}.css", "gtk-4.0/" + file):
+                with self.subTest(path=path):
+                    color = palette(path)
+                    other = color("calendar_other")
+                    self.assertNotEqual(other, color("text_color"))
+                    self.assertGreaterEqual(ratio(other, color("theme_base_color")), 4.5)
+
     def test_action_hover(self):
         for mode in ("light", "dark"):
             color = palette(f"gtk-3.0/theme-colors/colors-{mode}.css", "gtk-3.0/actions.css")

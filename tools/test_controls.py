@@ -155,6 +155,16 @@ class Controls(unittest.TestCase):
                         current = widget.get_preferred_size()[0]
                         self.assertEqual((current.width, current.height), (size.width, size.height))
 
+    def test_calendar_dates(self):
+        calendar = Gtk.Calendar()
+        self.style(calendar)
+        ctx = calendar.get_style_context()
+        flags = Gtk.StateFlags
+        self.assertEqual(ctx.get_color(flags.INCONSISTENT), ctx.lookup_color("calendar_other")[1])
+        self.assertEqual(ctx.get_color(flags.SELECTED), ctx.lookup_color("selected_text_color")[1])
+        self.assertEqual(ctx.get_property("background-color", flags.SELECTED),
+                         ctx.lookup_color("theme_selected_bg_color")[1])
+
     def test_entry_focus(self):
         normal = self.style(Gtk.Entry())("border-color")
         focused = self.style(Gtk.Entry(), Gtk.StateFlags.FOCUSED)("border-color")

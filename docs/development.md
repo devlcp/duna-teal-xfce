@@ -55,6 +55,15 @@ share a PyGObject interpreter.
 
 GTK 3 previews in light and dark mode — [before](controls-before.png) and [after](controls-after.png).
 
+### Calendars
+
+GTK 3 uses the indeterminate state for adjacent months. GTK 4 exposes
+individual day labels. Keep adjacent dates readable on the calendar surface
+and use the selection palette for the chosen date. In GTK 4 a solid outline
+marks today and a dashed outline tracks keyboard focus before selection.
+Check both variants with week numbers on and off, then use the arrow keys
+and Space to move and confirm the date.
+
 ## XFCE panel and Thunar
 
 Both variants import `gtk-3.0/xfce.css`. The panel follows the light or dark palette and supports a

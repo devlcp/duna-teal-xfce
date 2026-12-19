@@ -480,6 +480,49 @@ entry:not(.flat):not(.error):not(.warning):hover:not(:disabled):not(:focus-withi
 spinbutton:not(.error):not(.warning):hover:not(:disabled):not(:focus-within) {
   box-shadow: inset 0 0 0 1px @control_focus;
 }
+@define-color calendar_other #686259;
+calendar.view {
+  background-color: @theme_base_color;
+  color: @theme_text_color;
+  box-shadow: inset 0 0 0 1px #3d372f52;
+  border-radius: 6px;
+  padding: 4px;
+}
+calendar > header {
+  padding-bottom: 3px;
+  box-shadow: inset 0 -1px #3d372f26;
+}
+calendar > header > button { min-width: 22px; min-height: 22px; }
+calendar.view > header.horizontal > button.image-button:not(:hover):not(:active):not(:checked):not(:disabled) {
+  background-color: transparent;
+  box-shadow: none;
+}
+calendar > grid > label.day-name:not(:disabled),
+calendar > grid > label.week-number:not(:disabled) { color: @control_focus; }
+calendar > grid > label.other-month { color: @calendar_other; }
+calendar > grid > label.day-number { border-radius: 6px; }
+calendar > grid > label.day-number:checked { font-weight: bold; }
+calendar > grid > label.day-number.today:not(:selected):not(:disabled) {
+  box-shadow: inset 0 0 0 1px @control_focus;
+}
+calendar > grid > label.day-number:hover:not(:selected):not(:disabled) {
+  background-color: @button_hover;
+  color: @theme_text_color;
+}
+calendar:focus { outline: none; }
+calendar:focus > grid > label.day-number:focus:not(:selected) {
+  outline: 1px dashed @control_focus;
+  outline-offset: -2px;
+}
+calendar > grid > label.day-number:selected {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+calendar > grid > label.day-number:selected:disabled {
+  background-color: @progress_track;
+  color: @disabled_control_text;
+}
+
 @define-color field_warning #805008;
 entry.warning:not(:disabled) > text,
 spinbutton.warning:not(:disabled) > text { color: @field_warning; }
