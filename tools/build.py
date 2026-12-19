@@ -65,6 +65,46 @@ def define(name, value):
     return "@define-color %s %s;" % (name, hex_color(value))
 
 
+def grouped_buttons(radius, text):
+    """Share outer corners and hover feedback across GTK 4 button groups."""
+    def buttons(state="", orientation=""):
+        selector = (orientation + " > button:not(:only-child):not(.flat)"
+                    ":not(.suggested-action):not(.destructive-action)" + state)
+        return ".linked" + selector + ",\n.inline-toolbar" + selector + " {"
+
+    return [
+        buttons(),
+        "  min-width: 26px;",
+        "  min-height: 26px;",
+        "  border-radius: 0;",
+        "}",
+        buttons(":not(:active):not(:checked)"),
+        "  background-color: @window_bg_color;",
+        "  box-shadow: inset 0 0 0 1px %s47;" % text,
+        "}",
+        buttons(":first-child", ".horizontal"),
+        f"  border-radius: {radius} 0 0 {radius};",
+        "}",
+        buttons(":last-child", ".horizontal"),
+        f"  border-radius: 0 {radius} {radius} 0;",
+        "}",
+        buttons(":first-child", ".vertical"),
+        f"  border-radius: {radius} {radius} 0 0;",
+        "}",
+        buttons(":last-child", ".vertical"),
+        f"  border-radius: 0 0 {radius} {radius};",
+        "}",
+        buttons(":hover:not(:disabled):not(:active):not(:checked)"),
+        "  background-color: @button_hover;",
+        "  box-shadow: inset 0 0 0 1px @control_focus;",
+        "}",
+        buttons(".image-button:disabled > image"),
+        "  opacity: 0.55;",
+        "}",
+        "",
+    ]
+
+
 def build_css(tokens, mode):
     theme = tokens["theme"][mode]
     colors = tokens["color"]
@@ -178,6 +218,7 @@ def build_css(tokens, mode):
         "  box-shadow: %s;" % e2,
         "}",
         "",
+        *grouped_buttons(sm, text),
         "entry, spinbutton {",
         "  border-radius: %s;" % sm,
         "  background-color: %s;" % surface,

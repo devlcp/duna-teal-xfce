@@ -22,6 +22,10 @@ class Controls(unittest.TestCase):
                 self.assertNotIn("* {", css)
                 self.assertIn("tooltip {", css)
                 self.assertIn("background-color: @button_hover;", css)
+                for group in (".linked", ".inline-toolbar"):
+                    for orientation in (".horizontal", ".vertical"):
+                        self.assertIn(group + orientation + " > button:not(:only-child)", css)
+                    self.assertRegex(css, rf"(?m)^{group} > button[^\n]*:hover:not\(:disabled\)")
                 for selector in ("checkbutton > radio:checked", "scale slider", "dropdown > button", "dropdown arrow"):
                     self.assertIn(selector, css)
                 for node in ("scrollbar", "switch:checked", "checkbutton > check", "progressbar.horizontal"):

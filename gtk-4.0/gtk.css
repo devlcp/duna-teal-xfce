@@ -85,6 +85,43 @@ button:hover:not(:disabled):not(:active) {
   box-shadow: 0px 2px 6px 0px #3d372f26;
 }
 
+.linked > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action),
+.inline-toolbar > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action) {
+  min-width: 26px;
+  min-height: 26px;
+  border-radius: 0;
+}
+.linked > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):not(:active):not(:checked),
+.inline-toolbar > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):not(:active):not(:checked) {
+  background-color: @window_bg_color;
+  box-shadow: inset 0 0 0 1px #3d372f47;
+}
+.linked.horizontal > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):first-child,
+.inline-toolbar.horizontal > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):first-child {
+  border-radius: 6px 0 0 6px;
+}
+.linked.horizontal > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):last-child,
+.inline-toolbar.horizontal > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):last-child {
+  border-radius: 0 6px 6px 0;
+}
+.linked.vertical > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):first-child,
+.inline-toolbar.vertical > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):first-child {
+  border-radius: 6px 6px 0 0;
+}
+.linked.vertical > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):last-child,
+.inline-toolbar.vertical > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):last-child {
+  border-radius: 0 0 6px 6px;
+}
+.linked > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):hover:not(:disabled):not(:active):not(:checked),
+.inline-toolbar > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):hover:not(:disabled):not(:active):not(:checked) {
+  background-color: @button_hover;
+  box-shadow: inset 0 0 0 1px @control_focus;
+}
+.linked > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action).image-button:disabled > image,
+.inline-toolbar > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action).image-button:disabled > image {
+  opacity: 0.55;
+}
+
 entry, spinbutton {
   border-radius: 6px;
   background-color: #e2e0db;
