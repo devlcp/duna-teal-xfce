@@ -109,6 +109,12 @@
   background-color: @panel_active;
 }
 
+/* Xfce packs icon-only tasks into squares and pads the image by 3px.
+   Offset the button's 1px margin and 4px horizontal padding in that mode. */
+.xfce4-panel.background .tasklist button > box > image:only-child {
+  margin: -1px -5px;
+}
+
 .xfce4-panel.background .tasklist button:checked,
 .xfce4-panel.background .tasklist button:checked:hover {
   background-color: @panel_active;
