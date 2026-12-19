@@ -50,13 +50,23 @@ GTK 4 highlights the focused control without outlining the whole form.
 [Panel and file selection](docs/xfce.png) · [Dialog buttons](docs/dialog-focus.png) · [Notification](docs/notification.png) · [GTK 4 controls](docs/audit-gtk4after.png)
 
 ## Wallpapers
+
+### Desktop Edition
+
+These are the backgrounds shown in the Xfce screenshots above.
+
+| Light | Dark |
+| :---: | :---: |
+| [![Birds above sunlit sand and teal dunes](docs/wallpapers/desktop-light.png)](docs/wallpapers/desktop-light.png) | [![Birds and a glowing sun above dark teal dunes](docs/wallpapers/desktop-dark.png)](docs/wallpapers/desktop-dark.png) |
+
+### Banner Edition
+
 | Light | Dark |
 | :---: | :---: |
 | [![Amber sun over sand and teal dunes under a cream sky](docs/wallpapers/light.png)](docs/wallpapers/light.png) | [![Amber sun over deep teal dunes under a charcoal sky](docs/wallpapers/dark.png)](docs/wallpapers/dark.png) |
 
 [Download the official Duna Teal wallpapers](https://www.opendesktop.org/p/2384738/)
-for Light and Dark desktops. The collection features the banner landscape in
-3840 × 2160, 3840 × 2400 and 3840 × 1600 (ultrawide).
+in 3840 × 2160 (16:9), 3840 × 2400 (16:10) or 3840 × 1600 (ultrawide).
 
 ## Install
 
