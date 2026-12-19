@@ -1,4 +1,4 @@
-![Duna Teal — Light and dark themes for Xfce](docs/xfce-look/01-duna-teal.png)
+![Duna Teal for Xfce with Thunar in Light and Dark side by side](docs/xfce-look/01-duna-teal.png)
 
 # Duna Teal for Xfce
 
@@ -16,18 +16,18 @@ panel, window frames and notifications.
 
 | Light | Dark |
 | :---: | :---: |
-| [![Thunar and Appearance in Light](docs/xfce-look/02-light.png)](docs/xfce-look/02-light.png) | [![Thunar and Appearance in Dark](docs/xfce-look/03-dark.png)](docs/xfce-look/03-dark.png) |
+| [![Thunar context menu, Xfce panel, Appearance and progress notification in Light](docs/xfce-look/02-light.png)](docs/xfce-look/02-light.png) | [![Thunar context menu, Xfce panel, Appearance and progress notification in Dark](docs/xfce-look/03-dark.png)](docs/xfce-look/03-dark.png) |
 | [Download Light · tar.xz](https://github.com/devlcp/duna-teal-xfce/releases/latest/download/Duna-Teal-Light.tar.xz) | [Download Dark · tar.xz](https://github.com/devlcp/duna-teal-xfce/releases/latest/download/Duna-Teal-Dark.tar.xz) |
 
 Install either variant on its own or keep both and switch between them.
 The previews use Papirus icons, Noto Sans and [optional wallpapers](#wallpapers). These are separate from the theme packages.
 
 <details>
-<summary>Compare window controls, sliders and notifications</summary>
+<summary>Compare GTK 3 and GTK 4 controls in Light and Dark</summary>
 
 | Light | Dark |
 | :---: | :---: |
-| [![Light controls and progress notification](docs/xfce-look/04-light-controls.png)](docs/xfce-look/04-light-controls.png) | [![Dark controls and progress notification](docs/xfce-look/05-dark-controls.png)](docs/xfce-look/05-dark-controls.png) |
+| [![GTK 3 and GTK 4 controls, calendar and confirmation dialog in Light](docs/xfce-look/04-light-controls.png)](docs/xfce-look/04-light-controls.png) | [![GTK 3 and GTK 4 controls, calendar and confirmation dialog in Dark](docs/xfce-look/05-dark-controls.png)](docs/xfce-look/05-dark-controls.png) |
 
 </details>
 
