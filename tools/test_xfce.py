@@ -80,6 +80,7 @@ class Desktop(unittest.TestCase):
         launcher.add(Gtk.Image.new_from_icon_name("MXLogoStartDark-THE", Gtk.IconSize.LARGE_TOOLBAR))
         panel.add(launcher)
         self.check_color(launcher, "panel_launcher")
+        self.assertEqual(launcher.get_style_context().get_property("background-color", Gtk.StateFlags.NORMAL).alpha, 0)
         self.check_color(launcher, "panel_launcher_hover", state=Gtk.StateFlags.PRELIGHT)
         self.assertLessEqual(launcher.get_preferred_height()[0], 28)
 

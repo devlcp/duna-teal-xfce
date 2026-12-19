@@ -130,7 +130,7 @@
   -gtk-icon-transform: scale(0.8);
 }
 
-/* Keep the dark MX launcher artwork readable on the panel. */
+/* Keep the launcher transparent at rest and highlight it on hover or activation. */
 .xfce4-panel.background button#whiskermenu-button {
   background-color: @panel_launcher;
   color: @text_color;

@@ -64,8 +64,8 @@
 @define-color xfce_panel_bg_color #312E2B;
 @define-color panel_active #41585e;
 @define-color panel_indicator #91c9ce;
-@define-color panel_launcher @selected_text_color;
-@define-color panel_launcher_hover @panel_indicator;
+@define-color panel_launcher transparent;
+@define-color panel_launcher_hover @panel_active;
 /*
 widget base background color */
 @define-color base_bg_color rgba(64,60,54,0.99);/*474541*/

@@ -53,7 +53,7 @@ GTK 3 previews in light and dark mode — [before](controls-before.png) and [aft
 ## XFCE panel and Thunar
 
 Both variants import `gtk-3.0/xfce.css`. The panel follows the light or dark palette and supports a
-28 px horizontal layout with icon-only tasks and a dark MX launcher icon.
+28 px horizontal layout with icon-only tasks and a transparent Whisker button. Use a symbolic launcher icon for contrast across both palettes.
 The active task has a 2 px teal indicator. Thunar uses the same selection
 color for shortcuts, files and the current path. The drag rectangle uses a 10% tint and a square 1 px border.
 
