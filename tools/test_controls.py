@@ -80,6 +80,22 @@ class Controls(unittest.TestCase):
     def test_entry(self):
         self.assertEqual(self.style(Gtk.Entry())("min-height"), 28)
 
+    def test_spin_button_inner_entry(self):
+        spin = Gtk.SpinButton.new_with_range(0, 99, 1)
+        self.style(spin)
+        # GTK 3 exposes the embedded entry as a CSS node, not a child widget.
+        path = spin.get_path().copy()
+        node = path.append_type(Gtk.Entry)
+        path.iter_set_object_name(node, "entry")
+        inner = Gtk.StyleContext()
+        inner.set_path(path)
+        inner.set_parent(spin.get_style_context())
+        for state in (Gtk.StateFlags.NORMAL, Gtk.StateFlags.FOCUSED,
+                      Gtk.StateFlags.INSENSITIVE):
+            with self.subTest(state=state):
+                inner.set_state(state)
+                self.assertEqual(inner.get_property("background-color", state).alpha, 0)
+
     def test_menu(self):
         menu = Gtk.Menu()
         self.addCleanup(menu.destroy)

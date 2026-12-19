@@ -111,6 +111,12 @@ entry:not(.flat):not(.error):not(.warning):focus:not(:disabled) {
   box-shadow: inset 0 0 0 1px @control_focus;
 }
 
+/* The horizontal spin button paints its own rounded field and focus ring. */
+spinbutton.horizontal > entry:not(.flat):not(.error):not(.warning):not(:disabled) {
+  background-color: transparent;
+  box-shadow: none;
+}
+
 /* Keep the same footprint when tabs change state or become draggable. */
 notebook > header > tabs > tab,
 notebook > header > tabs > tab.reorderable-page,
