@@ -123,6 +123,14 @@ four field types. The project targets 4.5:1 for disabled Dark fields and
 the Light non-editable combo box, and 3.5:1 for disabled Light edits in Qt.
 These thresholds are specific to this theme.
 
+### Level bars
+
+GTK 3 and GTK 4 share the level bar rules in `gtk-3.0/indicators.css`.
+The 6 px track uses the progress palette, including teal at full capacity.
+Check continuous and discrete bars in both orientations, including empty,
+low, full and disabled states. Run the GTK 4 check with a display to measure
+the actual widget thickness.
+
 ### Progress bars
 
 The GTK 2 progress fill uses the Light focus teal (`#3a6570`) and a

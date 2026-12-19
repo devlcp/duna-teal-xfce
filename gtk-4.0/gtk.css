@@ -352,6 +352,22 @@ progressbar.horizontal trough progress, progressbar.vertical trough progress {
 progressbar trough progress:disabled { background-color: @disabled_text_color; }
 progressbar trough.empty progress { background-color: transparent; }
 
+/* Level bars share the progress palette. Keep a visible minimum at low
+ * values and leave the gaps between discrete blocks transparent. */
+levelbar block {
+  min-width: 3px;
+  min-height: 3px;
+  border-radius: 3px;
+  background-color: @control_focus;
+}
+levelbar.horizontal block { min-height: 6px; }
+levelbar.vertical block { min-width: 6px; }
+levelbar:disabled block { background-color: @disabled_text_color; }
+levelbar block.empty { background-color: @progress_track; }
+levelbar.horizontal.discrete block { min-width: 6px; margin: 0 1px; }
+levelbar.vertical.discrete block { min-height: 6px; margin: 1px 0; }
+levelbar.discrete block { border-radius: 2px; }
+
 checkbutton > check:checked:disabled,
 checkbutton > check:indeterminate:disabled {
   color: @theme_base_color;

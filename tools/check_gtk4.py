@@ -1,14 +1,42 @@
 """Check generated GTK 4 control rules and parser diagnostics."""
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
 
 import gi
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk
+gi.require_version("Gdk", "4.0")
+from gi.repository import Gdk, Gtk
 
 
 class Controls(unittest.TestCase):
+    @contextmanager
+    def theme(self, name):
+        display = Gdk.Display.get_default()
+        if display is None:
+            self.skipTest("Widget measurement requires a display")
+        provider = Gtk.CssProvider()
+        provider.load_from_path(str(Path(__file__).resolve().parents[1] / "gtk-4.0" / name))
+        Gtk.StyleContext.add_provider_for_display(display, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        try:
+            yield
+        finally:
+            Gtk.StyleContext.remove_provider_for_display(display, provider)
+
+    def test_level_bar_thickness(self):
+        horizontal, vertical = Gtk.Orientation.HORIZONTAL, Gtk.Orientation.VERTICAL
+        for name in ("gtk.css", "gtk-dark.css"):
+            with self.theme(name):
+                for axis, cross in ((horizontal, vertical), (vertical, horizontal)):
+                    for mode in (Gtk.LevelBarMode.CONTINUOUS, Gtk.LevelBarMode.DISCRETE):
+                        with self.subTest(name=name, axis=axis, mode=mode):
+                            bar = Gtk.LevelBar.new_for_interval(0, 5)
+                            bar.set_orientation(axis)
+                            bar.set_mode(mode)
+                            bar.set_value(3)
+                            self.assertEqual(bar.measure(cross, -1).minimum, 6)
+
     def test_variants(self):
         for name in ("gtk.css", "gtk-dark.css"):
             path = Path(__file__).resolve().parents[1] / "gtk-4.0" / name

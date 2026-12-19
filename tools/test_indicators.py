@@ -51,6 +51,37 @@ class Indicators(unittest.TestCase):
                     self.assertEqual(bar.get_style_context().get_color(Gtk.StateFlags.NORMAL).to_string(),
                                      bar.get_style_context().lookup_color("text_color")[1].to_string())
 
+    def test_level_bar(self):
+        for orientation in (Gtk.Orientation.HORIZONTAL, Gtk.Orientation.VERTICAL):
+            size = (200, -1) if orientation == Gtk.Orientation.HORIZONTAL else (-1, 200)
+            for fraction in (0, 0.01, 0.6, 1):
+                with self.subTest(orientation=orientation, fraction=fraction):
+                    bar = Gtk.LevelBar(orientation=orientation, value=fraction)
+                    pixels = self.render(bar, *size)
+                    self.assertEqual(len(pixels), 200 * 6)
+                    fill = pixels.count(self.color(bar, "control_focus"))
+                    if fraction == 0:
+                        self.assertEqual(fill, 0)
+                    else:
+                        self.assertGreater(fill, 0)
+                        self.assertAlmostEqual(fill, len(pixels) * fraction, delta=24)
+
+    def test_discrete_level_bar(self):
+        for orientation in (Gtk.Orientation.HORIZONTAL, Gtk.Orientation.VERTICAL):
+            size = (200, -1) if orientation == Gtk.Orientation.HORIZONTAL else (-1, 200)
+            for enabled in (True, False):
+                with self.subTest(orientation=orientation, enabled=enabled):
+                    bar = Gtk.LevelBar.new_for_interval(0, 5)
+                    bar.set_orientation(orientation)
+                    bar.set_mode(Gtk.LevelBarMode.DISCRETE)
+                    bar.set_value(3)
+                    bar.set_inverted(True)
+                    bar.set_sensitive(enabled)
+                    pixels = self.render(bar, *size)
+                    fill = "control_focus" if enabled else "disabled_text_color"
+                    self.assertAlmostEqual(pixels.count(self.color(bar, fill)), 3 * 38 * 6, delta=48)
+                    self.assertAlmostEqual(pixels.count(self.color(bar, "progress_track")), 2 * 38 * 6, delta=32)
+
     def test_keyboard_focus(self):
         for cls in (Gtk.CheckButton, Gtk.RadioButton, Gtk.Switch):
             for hover in (False, True):
