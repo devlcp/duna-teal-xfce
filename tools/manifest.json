@@ -11,14 +11,14 @@
       "sha256": "4128b720f3366b48fd05e4c8b72d3207e1ff06f1d90078f90fba590e5f6b6631"
     },
     {
-      "bytes": 16885,
+      "bytes": 20735,
       "path": "gtk-4.0/gtk-dark.css",
-      "sha256": "7b813fc2bfbe4c6debc1266f90c635972730b9f0d0d4a2ed2dbbcb39b19aa408"
+      "sha256": "1d2386910addd50ae3a928c23b72aae11a7a12c8a953ed9cdf3b17507eecf952"
     },
     {
-      "bytes": 16886,
+      "bytes": 20736,
       "path": "gtk-4.0/gtk.css",
-      "sha256": "8c5e9aaf2dd506b0e286c0ed4d1b38a3e9ef6ca33e7677cdedc0c8c3de84fb75"
+      "sha256": "277437e03e7b5b0b9d4391bf7dbb30f8db6006700c282e5e41fa11bba9df72e2"
     },
     {
       "bytes": 5905,
@@ -26,9 +26,9 @@
       "sha256": "16487af0ba6a01498b7cb6f8cd9f37fd47599744b959aba86ee044024a1c85dc"
     },
     {
-      "bytes": 16736,
+      "bytes": 19828,
       "path": "tools/build.py",
-      "sha256": "d80f409719ffe3e5f7f64e655e3d08ea01bb0c97dd6f55eec1ca681c28540f20"
+      "sha256": "5eaa2cd1df7e4c9810a06d99ed7fc9cae7de0e1a6a03933cfa91d0f3bad4c7b7"
     }
   ],
   "generator": "tools/build.py",

@@ -42,6 +42,11 @@ Both GTK 3 variants import `gtk-3.0/controls.css`. The GTK 4 generator
 styles notebook tabs, menu popovers, text buttons and entries. Keyboard
 focus is visible without outlining idle widgets.
 
+In GTK 4, checked text and icon buttons keep the selection palette when
+the pointer leaves. Spin buttons draw a single outer edge around the text
+and both steppers. Compare these controls at rest, on hover, while pressed,
+with keyboard focus and while disabled. Their dimensions should stay fixed.
+
 With a display and PyGObject bindings for GTK 3 and GTK 4, run
 `python3 tools/test_controls.py` for both GTK 3 variants and
 `python3 tools/check_gtk4.py` for the generated GTK 4 stylesheets.

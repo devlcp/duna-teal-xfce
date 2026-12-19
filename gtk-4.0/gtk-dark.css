@@ -2,6 +2,7 @@
 /* Duna Teal 1.5.0 - GTK4 dark */
 
 /* libadwaita compatible aliases */
+@define-color button_surface #45403a;
 @define-color button_hover #356570;
 @define-color accent_color #4e646a;
 @define-color accent_bg_color #4e646a;
@@ -71,18 +72,55 @@ button.text-button:not(.flat):not(.image-button) {
   padding: 1px 10px;
 }
 
-button:not(.flat):not(.image-button):not(.suggested-action):not(.destructive-action) {
+button.flat:hover:not(:disabled):not(:active),
+button:not(.text-button):not(.image-button):hover:not(:disabled):not(:active) {
+  box-shadow: 0px 2px 6px 0px #3d372f26;
+}
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action),
+button.image-button:not(.up):not(.down):not(.titlebutton):not(.flat):not(.suggested-action):not(.destructive-action) {
+  background-color: @button_surface;
+  box-shadow: inset 0 0 0 1px #e2e0db52, 0px 1px 2px 0px #3d372f1a;
   transition: background-color 130ms ease-out, box-shadow 130ms ease-out;
 }
-
-button:not(.flat):not(.image-button):not(.suggested-action):not(.destructive-action):hover:not(:disabled):not(:active):not(:checked) {
+button:not(.flat):not(.text-button):not(.image-button):not(.suggested-action):not(.destructive-action):hover:not(:disabled):not(:active):not(:checked),
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):hover:not(:disabled):not(:active):not(:checked),
+button.image-button:not(.up):not(.down):not(.titlebutton):not(.flat):not(.suggested-action):not(.destructive-action):hover:not(:disabled):not(:active):not(:checked) {
   background-color: @button_hover;
   color: @theme_text_color;
   box-shadow: inset 0 0 0 1px @control_focus, 0px 2px 6px 0px #3d372f26;
 }
-
-button:hover:not(:disabled):not(:active) {
-  box-shadow: 0px 2px 6px 0px #3d372f26;
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):active:not(:disabled),
+button.image-button:not(.up):not(.down):not(.titlebutton):not(.flat):not(.suggested-action):not(.destructive-action):active:not(:disabled) {
+  background-color: @button_hover;
+  box-shadow: inset 0 0 0 1px @control_focus, inset 0 2px 3px rgba(0,0,0,0.16);
+}
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):checked:not(:disabled),
+button.image-button:not(.up):not(.down):not(.titlebutton):not(.flat):not(.suggested-action):not(.destructive-action):checked:not(:disabled) {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+  box-shadow: inset 0 0 0 1px @control_focus;
+}
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):checked:hover:not(:disabled),
+button.image-button:not(.up):not(.down):not(.titlebutton):not(.flat):not(.suggested-action):not(.destructive-action):checked:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px @theme_selected_fg_color;
+}
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):checked:active:not(:disabled),
+button.image-button:not(.up):not(.down):not(.titlebutton):not(.flat):not(.suggested-action):not(.destructive-action):checked:active:not(:disabled) {
+  box-shadow: inset 0 0 0 1px @control_focus, inset 0 2px 4px rgba(0,0,0,0.28);
+}
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):checked:focus-visible:not(:disabled),
+button.image-button:not(.up):not(.down):not(.titlebutton):not(.flat):not(.suggested-action):not(.destructive-action):checked:focus-visible:not(:disabled) {
+  outline-color: @theme_selected_fg_color;
+}
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):disabled,
+button.image-button:not(.up):not(.down):not(.titlebutton):not(.flat):not(.suggested-action):not(.destructive-action):disabled {
+  background-color: @theme_bg_color;
+  color: @disabled_control_text;
+  box-shadow: inset 0 0 0 1px #e2e0db38;
+}
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):disabled:checked,
+button.image-button:not(.up):not(.down):not(.titlebutton):not(.flat):not(.suggested-action):not(.destructive-action):disabled:checked {
+  background-color: @progress_track;
 }
 
 .linked > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action),
@@ -91,9 +129,9 @@ button:hover:not(:disabled):not(:active) {
   min-height: 26px;
   border-radius: 0;
 }
-.linked > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):not(:active):not(:checked),
-.inline-toolbar > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):not(:active):not(:checked) {
-  background-color: @window_bg_color;
+.linked > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):not(:active):not(:checked):not(:disabled),
+.inline-toolbar > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):not(:active):not(:checked):not(:disabled) {
+  background-color: @button_surface;
   box-shadow: inset 0 0 0 1px #e2e0db47;
 }
 .linked.horizontal > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):first-child,
@@ -128,14 +166,40 @@ entry, spinbutton {
   color: #e2e0db;
 }
 
+entry:not(.flat), spinbutton {
+  box-shadow: inset 0 0 0 1px #e2e0db66;
+}
 entry:not(.flat) {
   min-height: 28px;
   padding: 0 8px;
 }
+entry:not(.flat):focus-within, spinbutton:focus-within { outline-offset: -2px; }
 entry > text:focus:focus-visible, spinbutton > text:focus:focus-visible { outline: none; }
 spinbutton.horizontal { min-height: 28px; }
-spinbutton.horizontal > text { padding: 0 6px; }
-spinbutton.horizontal > button { min-width: 24px; }
+spinbutton.horizontal > text { padding: 0 5px 0 6px; }
+spinbutton.horizontal:dir(rtl) > text { padding: 0 6px 0 5px; }
+spinbutton.horizontal > button {
+  min-width: 24px;
+  border-radius: 0;
+  margin: 1px 0;
+  box-shadow: inset 1px 0 #e2e0db40;
+}
+spinbutton.horizontal > button:last-child {
+  margin-right: 1px;
+  border-radius: 0 6px 6px 0;
+}
+spinbutton.horizontal > button:first-child {
+  margin-left: 1px;
+  border-radius: 6px 0 0 6px;
+}
+spinbutton.horizontal:dir(rtl) > button {
+  box-shadow: inset -1px 0 #e2e0db40;
+}
+spinbutton.horizontal > button:hover:not(:disabled) { background-color: @button_hover; }
+spinbutton.horizontal > button:active:not(:disabled) {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
 
 notebook > header > tabs > tab {
   min-height: 26px;
@@ -412,7 +476,8 @@ scale:disabled slider {
 scale:disabled value { color: @disabled_text_color; }
 scale { padding: 12px; }
 scale value { margin: 4px; }
-entry:not(.flat):not(.error):not(.warning):hover:not(:disabled):not(:focus-within) {
+entry:not(.flat):not(.error):not(.warning):hover:not(:disabled):not(:focus-within),
+spinbutton:not(.error):not(.warning):hover:not(:disabled):not(:focus-within) {
   box-shadow: inset 0 0 0 1px @control_focus;
 }
 @define-color field_warning #ffce83;
@@ -451,7 +516,7 @@ spinbutton.error:not(:disabled):focus-within {
 }
 entry:not(.flat):disabled, spinbutton:disabled {
   background-color: @theme_bg_color;
-  box-shadow: inset 0 0 0 1px @disabled_text_color;
+  box-shadow: inset 0 0 0 1px #e2e0db38;
 }
 entry:disabled > text, spinbutton:disabled > text, spinbutton:disabled > button {
   color: @disabled_control_text;

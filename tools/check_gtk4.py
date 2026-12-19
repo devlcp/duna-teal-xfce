@@ -37,6 +37,30 @@ class Controls(unittest.TestCase):
                             bar.set_value(3)
                             self.assertEqual(bar.measure(cross, -1).minimum, 6)
 
+    def test_control_states(self):
+        def size(widget):
+            return tuple(widget.measure(axis, -1).minimum
+                         for axis in (Gtk.Orientation.HORIZONTAL, Gtk.Orientation.VERTICAL))
+
+        flags = Gtk.StateFlags
+        for name in ("gtk.css", "gtk-dark.css"):
+            with self.theme(name):
+                entry = Gtk.Entry()
+                spin = Gtk.SpinButton.new_with_range(0, 99, 1)
+                self.assertEqual(size(entry)[1], size(spin)[1])
+                for widget in (entry, spin, Gtk.ToggleButton(label="Day"),
+                               Gtk.ToggleButton(icon_name="view-list-symbolic")):
+                    baseline = size(widget)
+                    for state in (flags.PRELIGHT, flags.ACTIVE, flags.CHECKED,
+                                  flags.FOCUSED | flags.FOCUS_VISIBLE, flags.INSENSITIVE):
+                        with self.subTest(name=name, widget=widget.get_css_classes(), state=state):
+                            widget.set_state_flags(state, True)
+                            self.assertEqual(size(widget), baseline)
+                            if state == flags.CHECKED and isinstance(widget, Gtk.ToggleButton):
+                                color = (widget.get_color() if hasattr(widget, "get_color")
+                                         else widget.get_style_context().get_color())
+                                self.assertEqual(color.to_string(), "rgb(226,224,219)")
+
     def test_variants(self):
         for name in ("gtk.css", "gtk-dark.css"):
             path = Path(__file__).resolve().parents[1] / "gtk-4.0" / name
@@ -57,6 +81,10 @@ class Controls(unittest.TestCase):
                         self.assertIn(field + ":focus-within", css)
                     for width in (1, 2):
                         self.assertIn(f"inset 0 0 0 {width}px @field_{role}", css)
+                for kind in ("text-button", "image-button"):
+                    self.assertRegex(css, rf"(?m)^button\.{kind}[^\n]*:checked:not\(:disabled\)")
+                self.assertIn("background-color: @theme_selected_bg_color;", css)
+                self.assertIn("spinbutton.horizontal > button:hover:not(:disabled)", css)
                 actions = path.parents[1] / "gtk-3.0" / "actions.css"
                 self.assertIn(actions.read_text().strip(), css)
                 for role in ("suggested-action", "destructive-action"):
