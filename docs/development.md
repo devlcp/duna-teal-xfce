@@ -7,7 +7,7 @@
 Run the commands from the repository root. Use Python 3 with LZMA support. The packaging
 command refreshes the GTK 4 builds, then writes both archives and their
 checksums to `dist/`. It leaves the active desktop settings unchanged.
-Release 1.1.3 uses design tokens version 1.5.0. Use a temporary checkout
+See [tokens.json](../tokens.json) for the design token version. Use a temporary checkout
 or source copy when testing changes to preserve the published archives.
 
 ```sh
