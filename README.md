@@ -31,33 +31,11 @@ The previews use Papirus icons, Noto Sans and [optional wallpapers](docs/xfce-lo
 
 ## What's new in 1.1.3
 
-Both Light and Dark now show a complete teal outline when you hover over
-a button in a horizontal or vertical group. GTK 3 numeric fields keep their
-rounded corners when focused. In GTK 4, grouped buttons have rounded outer
-corners, more room for icons and clearer disabled states.
+- Hovering over a button in a horizontal or vertical group shows a complete teal outline in both Light and Dark.
+- GTK 3 numeric fields keep their rounded corners when focused.
+- GTK 4 button groups have rounded outer corners, more room for icons and clearer disabled states.
 
-### Previous changes in 1.1.2
-
-In both Light and Dark, the Xfce **Window Buttons** plugin now centers each icon
-on its button when labels are hidden. The active window keeps its teal underline.
-Buttons with labels retain their previous spacing.
-
-### Previous changes in 1.1.1
-
-Duna Teal Dark now keeps the Whisker Menu button transparent at rest.
-Hovering over it or opening the menu adds a muted teal highlight.
-If your launcher icon is too dark, choose a symbolic icon in Whisker Menu settings.
-
-### Previous changes in 1.1.0
-
-Thunar now shows a soft, rounded teal background behind filenames on hover.
-Selected items keep their solid fill.
-Both variants improve the readability of disabled fields, buttons and menus.
-Progress bars keep their teal fill at small values, vertical sliders have a
-continuous track, and keyboard focus stays visible over hovered controls.
-GTK 4 highlights the focused control without outlining the whole form.
-
-[Compare Light and Dark in GTK 2, GTK 3, GTK 4 and Qt 6](docs/development.md#version-110-visual-audit)
+[View full changelog](CHANGELOG.md)
 
 ## What changed in this adaptation
 
