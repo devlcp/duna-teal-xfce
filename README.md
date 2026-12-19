@@ -31,11 +31,11 @@ The previews use Papirus icons, Noto Sans and [optional wallpapers](#wallpapers)
 
 </details>
 
-## What's new in 1.1.3
+## What's new in 1.1.4
 
-- Hovering over a button in a horizontal or vertical group shows a complete teal outline in both Light and Dark.
-- GTK 3 numeric fields keep their rounded corners when focused.
-- GTK 4 button groups have rounded outer corners, more room for icons and clearer disabled states.
+- Light and Dark use teal for suggested actions and terracotta for destructive ones. Errors and warnings are easier to read in both themes.
+- Level bars stay visible in GTK 4 and use the same teal fill as GTK 3. Selected toggles and numeric controls are clearer in GTK 4.
+- Calendars distinguish dates in adjacent months. GTK 4 also highlights the selected date, today and keyboard focus separately.
 
 [View full changelog](CHANGELOG.md)
 

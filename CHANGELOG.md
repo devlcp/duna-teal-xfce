@@ -2,6 +2,21 @@
 
 Each version links to its GitHub release and downloads. Dates use Mexico City time.
 
+## [1.1.4](https://github.com/devlcp/duna-teal-xfce/releases/tag/v1.1.4) - 2026-12-19
+
+### Fixed
+
+- Suggested and destructive text buttons outside dialogs now have readable labels and distinct teal and terracotta backgrounds.
+- Error and warning fields have higher contrast in both themes. Disabled fields return to neutral colors.
+- GTK 4 level bars are visible again, including vertical and segmented bars.
+- GTK 4 calendars show the selected date and keyboard focus. Dates in adjacent months are easier to distinguish in GTK 3 and GTK 4.
+
+### Changed
+
+- Level bars use a 6 px track and keep their teal fill at full capacity.
+- GTK 4 toggles keep their selection color when the pointer moves away. Numeric fields and their buttons share a single border.
+- GTK 4 calendars outline today and show marked dates in bold.
+
 ## [1.1.3](https://github.com/devlcp/duna-teal-xfce/releases/tag/v1.1.3) - 2026-12-18
 
 ### Fixed
