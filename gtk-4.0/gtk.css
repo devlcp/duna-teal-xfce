@@ -263,6 +263,7 @@ stacksidebar row:selected:not(:disabled) {
   color: @theme_selected_fg_color;
 }
 
+popover.menu.background { background-color: transparent; }
 popover.menu > contents {
   padding: 4px 0;
 }

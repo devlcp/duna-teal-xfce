@@ -101,6 +101,7 @@ class Controls(unittest.TestCase):
                     self.assertIn(selector, css)
                 for node in ("scrollbar", "switch:checked", "checkbutton > check", "progressbar.horizontal"):
                     self.assertIn(node, css)
+                self.assertIn("popover.menu.background { background-color: transparent; }", css)
                 self.assertIn("popover > contents {", css)
                 # GTK propagates focus-visible to the focused widget's ancestors.
                 self.assertNotRegex(css, r"(?m)^:focus-visible\s*[,\{]")

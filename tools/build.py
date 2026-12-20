@@ -438,6 +438,8 @@ def build_css(tokens, mode):
         "  color: @theme_selected_fg_color;",
         "}",
         "",
+        # The outer surface overlaps the menu button. Only contents should paint.
+        "popover.menu.background { background-color: transparent; }",
         "popover.menu > contents {",
         "  padding: 4px 0;",
         "}",
