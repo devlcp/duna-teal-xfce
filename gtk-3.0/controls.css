@@ -186,6 +186,37 @@ menu menuitem, .menu menuitem, .context-menu menuitem {
   border-radius: 5px;
 }
 
+/* Keep empty indicators visible against both the menu and the selected row. */
+menu menuitem check,
+menu menuitem radio {
+  border: 1px solid alpha(@text_color, 0.62);
+  background-color: transparent;
+}
+
+menu menuitem check:checked,
+menu menuitem radio:checked {
+  border-color: @control_focus;
+  background-color: @color_accent;
+  color: @selected_text_color;
+}
+
+menu menuitem:hover check,
+menu menuitem:hover radio,
+menu menuitem:hover check:checked,
+menu menuitem:hover radio:checked {
+  border-color: @selected_text_color;
+  background-color: transparent;
+  color: @selected_text_color;
+  -gtk-icon-shadow: none;
+}
+
+menu menuitem:disabled check,
+menu menuitem:disabled radio {
+  border-color: alpha(@text_color, 0.36);
+  background-color: transparent;
+  color: @disabled_text_color;
+}
+
 menu menuitem accelerator {
   color: alpha(currentColor, 0.82);
 }

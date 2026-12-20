@@ -1,6 +1,6 @@
 # THEME_NAME
 
-Duna Teal for Xfce 1.1.4 · Maintained by devlcp
+Duna Teal for Xfce 1.1.5 · Maintained by devlcp
 
 An independent adaptation of [Desert-XFCE-4.16 Edition](https://www.xfce-look.org/p/1482698/)
 by [PaulXFCE](https://www.xfce-look.org/member/455718), creator of
@@ -10,9 +10,8 @@ This standalone theme includes GTK 2, GTK 3, GTK 4, XFWM4 and XFCE notifications
 It does not require the source theme or another variant. Its GTK dark entry
 uses the same palette so applications requesting it keep this variant.
 
-Version 1.1.4 improves action buttons, error and warning fields, level bars
-and calendars in GTK 3 and GTK 4. GTK 4 also makes selected toggles easier
-to spot and groups numeric fields and their buttons inside one border.
+Version 1.1.5 makes checkboxes and radio buttons visible in GTK 3 menus
+before you hover over them. Selected options use a teal fill in both variants.
 
 If your launcher icon blends into the panel, choose a symbolic icon in Whisker
 Menu settings. The theme preserves your icon choice.

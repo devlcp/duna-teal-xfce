@@ -31,11 +31,9 @@ The previews use Papirus icons, Noto Sans and [optional wallpapers](#wallpapers)
 
 </details>
 
-## What's new in 1.1.4
+## What's new in 1.1.5
 
-- Light and Dark use teal for suggested actions and terracotta for destructive ones. Errors and warnings are easier to read in both themes.
-- Level bars stay visible in GTK 4 and use the same teal fill as GTK 3. Selected toggles and numeric controls are clearer in GTK 4.
-- Calendars distinguish dates in adjacent months. GTK 4 also highlights the selected date, today and keyboard focus separately.
+Checkboxes and radio buttons in GTK 3 menus now have visible outlines in Light and Dark, including in the Xfce panel window menu. A teal fill identifies selected options.
 
 [View full changelog](CHANGELOG.md)
 

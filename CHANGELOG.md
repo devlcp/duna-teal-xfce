@@ -2,6 +2,12 @@
 
 Each version links to its GitHub release and downloads. Dates use Mexico City time.
 
+## [1.1.5](https://github.com/devlcp/duna-teal-xfce/releases/tag/v1.1.5) - 2026-12-19
+
+### Fixed
+
+- In Light and Dark, checkboxes and radio buttons in GTK 3 menus now have visible outlines before hover. Selected options use a teal fill, and their marks stay visible when highlighted.
+
 ## [1.1.4](https://github.com/devlcp/duna-teal-xfce/releases/tag/v1.1.4) - 2026-12-19
 
 ### Fixed
