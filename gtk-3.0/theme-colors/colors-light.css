@@ -1,5 +1,7 @@
 /*((((((((( defining text-colors in all states )))))))))))))*/
 
+@define-color flat_suggested #204b56;
+@define-color flat_destructive #792c27;
 @define-color calendar_other #686259;
 @define-color field_error #913b36;
 @define-color field_warning #805008;

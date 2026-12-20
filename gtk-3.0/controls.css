@@ -442,3 +442,37 @@ calendar:indeterminate { color: @calendar_other; }
 
 @define-color dialog_separator alpha(@text_color, 0.22);
 messagedialog .dialog-vbox > box:first-child { padding-top: 8px; }
+
+/* Flat text actions need foreground colors distinct from the solid fills. */
+button.text-button.flat.suggested-action:not(:disabled),
+button.text-button.flat.destructive-action:not(:disabled) {
+  background-image: none;
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  text-shadow: none;
+}
+button.text-button.flat.suggested-action:not(:disabled) { color: @flat_suggested; }
+button.text-button.flat.destructive-action:not(:disabled) { color: @flat_destructive; }
+
+button.text-button.flat.suggested-action:hover:not(:disabled) {
+  background-color: alpha(@flat_suggested, 0.09);
+}
+button.text-button.flat.destructive-action:hover:not(:disabled) {
+  background-color: alpha(@flat_destructive, 0.09);
+}
+button.text-button.flat.suggested-action:active:not(:disabled),
+button.text-button.flat.suggested-action:checked:not(:disabled) {
+  background-color: @color_accent;
+  color: white;
+}
+button.text-button.flat.destructive-action:active:not(:disabled),
+button.text-button.flat.destructive-action:checked:not(:disabled) {
+  background-color: @dialog_danger;
+  color: white;
+}
+button.text-button.flat.suggested-action:focus:not(:disabled),
+button.text-button.flat.destructive-action:focus:not(:disabled) {
+  outline: 1px dashed currentColor;
+  outline-offset: -3px;
+}

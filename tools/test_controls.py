@@ -48,6 +48,28 @@ class Controls(unittest.TestCase):
         self.assertGreaterEqual(ratio(hex_color(ctx.get_color(Gtk.StateFlags.LINK)),
                                       hex_color(surface)), 4.5)
 
+    def test_flat_action_contrast(self):
+        from test_contrast import ratio
+
+        flags = Gtk.StateFlags
+        for role in ("suggested-action", "destructive-action"):
+            button = Gtk.Button(label="Action")
+            ctx = button.get_style_context()
+            ctx.add_class("flat")
+            ctx.add_class(role)
+            self.box.add(button)
+            self.window.show_all()
+            surface = ctx.lookup_color("theme_bg_color")[1]
+            for state in (flags.NORMAL, flags.PRELIGHT, flags.FOCUSED,
+                          flags.ACTIVE | flags.PRELIGHT, flags.CHECKED):
+                with self.subTest(role=role, state=state):
+                    ctx.set_state(state)
+                    bg = ctx.get_property("background-color", state)
+                    if state == flags.NORMAL:
+                        self.assertEqual(bg.alpha, 0)
+                    self.assertGreaterEqual(ratio(hex_color(ctx.get_color(state)),
+                                                  hex_color(bg, surface)), 4.5)
+
     def test_button(self):
         self.assertEqual(self.style(Gtk.Button(label="Open"))("min-height"), 26)
 
