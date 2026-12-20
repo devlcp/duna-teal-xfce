@@ -83,6 +83,22 @@ class Contrast(unittest.TestCase):
                     self.assertGreaterEqual(ratio(hint, surface), 4.5)
                     self.assertLess(ratio(hint, surface), ratio(color("text_color"), surface))
 
+    def test_flat_action_labels(self):
+        for mode, file in (("light", "gtk.css"), ("dark", "gtk-dark.css")):
+            gtk3 = palette(f"gtk-3.0/theme-colors/colors-{mode}.css")
+            gtk4 = palette("gtk-4.0/" + file)
+            for role in ("flat_suggested", "flat_destructive"):
+                with self.subTest(mode=mode, role=role):
+                    fg = gtk4(role)
+                    self.assertEqual(fg, gtk3(role))
+                    for surface in ("theme_bg_color", "theme_base_color"):
+                        bg = gtk4(surface)
+                        hover = "#" + "".join(
+                            f"{round((int(bg[i:i+2], 16)*232 + int(fg[i:i+2], 16)*23)/255):02x}"
+                            for i in (1, 3, 5))
+                        self.assertGreaterEqual(ratio(fg, bg), 4.5)
+                        self.assertGreaterEqual(ratio(fg, hover), 4.5)
+
     def test_action_hover(self):
         for mode in ("light", "dark"):
             color = palette(f"gtk-3.0/theme-colors/colors-{mode}.css", "gtk-3.0/actions.css")

@@ -415,6 +415,24 @@ button.text-button:not(.flat).destructive-action:disabled > label {
 .dialog-action-box > .dialog-action-area > button {
   margin: 0 4px;
 }
+@define-color flat_suggested #a6d1da;
+@define-color flat_destructive #ffb5ad;
+button.text-button.flat.suggested-action:not(:disabled) { color: @flat_suggested; }
+button.text-button.flat.destructive-action:not(:disabled) { color: @flat_destructive; }
+button.text-button.flat.suggested-action:hover:not(:disabled) {
+  background-color: #a6d1da17;
+}
+button.text-button.flat.destructive-action:hover:not(:disabled) {
+  background-color: #ffb5ad17;
+}
+button.text-button.flat.suggested-action:active:not(:disabled),
+button.text-button.flat.suggested-action:checked:not(:disabled) {
+  background-color: @color_accent; color: white;
+}
+button.text-button.flat.destructive-action:active:not(:disabled),
+button.text-button.flat.destructive-action:checked:not(:disabled) {
+  background-color: @dialog_danger; color: white;
+}
 button.text-button:not(.flat).suggested-action:disabled,
 button.text-button:not(.flat).destructive-action:disabled {
   box-shadow: inset 0 0 0 1px #e2e0db47;
