@@ -2076,13 +2076,13 @@ button:visited > label,
 *:link, button:link, 
 button:visited { 
 
-  color: @color_700; }
+  color: @control_focus; }
 
 button:link > label:visited, 
 button:visited > label:visited, 
 *:link:visited, button:visited { 
 
-  color: @color_900; }
+  color: @control_focus; }
 
 *:selected button:link > label:visited, 
 *:selected button:visited > label:visited, 
@@ -2092,13 +2092,16 @@ button:visited > label:visited,
 
   color: @color_100; }
 
+/* Inline links keep their text color on hover in GtkLabel. */
+label link:hover:not(:disabled):not(:selected) { background-color: #263b40; }
+
 button:link > label:hover, 
 button:visited > label:hover, 
 *:link:hover, 
 button:hover:link, 
 button:hover:visited { 
 
-  color: @color_600; }
+  color: #b7d9df; }
 
 *:selected button:link > label:hover, 
 *:selected button:visited > label:hover, 
@@ -2114,7 +2117,7 @@ button:visited > label:active,
 button:active:link, 
 button:active:visited { 
 
-  color: @color_700; }
+  color: @control_focus; }
 
 *:selected button:link > label:active, 
 *:selected button:visited > label:active, 

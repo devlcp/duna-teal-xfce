@@ -14,6 +14,14 @@ gi.require_version("Gtk", "3.0")
 from gi.repository import Gtk
 
 
+def hex_color(rgba, surface=None):
+    channels = (rgba.red, rgba.green, rgba.blue)
+    if surface is not None:
+        base = (surface.red, surface.green, surface.blue)
+        channels = [a * rgba.alpha + b * (1 - rgba.alpha) for a, b in zip(channels, base)]
+    return "#" + "".join(f"{round(c * 255):02x}" for c in channels)
+
+
 class Controls(unittest.TestCase):
     def setUp(self):
         Gtk.Settings.get_default().set_property("gtk-enable-animations", False)
@@ -28,6 +36,17 @@ class Controls(unittest.TestCase):
         context = widget.get_style_context()
         context.set_state(flags)
         return lambda prop: context.get_property(prop, flags)
+
+    def test_link_contrast(self):
+        from test_contrast import ratio
+
+        link = Gtk.LinkButton.new_with_label("https://example.org", "Xfwm4 theme")
+        self.box.add(link)
+        self.window.show_all()
+        ctx = link.get_style_context()
+        surface = ctx.lookup_color("theme_bg_color")[1]
+        self.assertGreaterEqual(ratio(hex_color(ctx.get_color(Gtk.StateFlags.LINK)),
+                                      hex_color(surface)), 4.5)
 
     def test_button(self):
         self.assertEqual(self.style(Gtk.Button(label="Open"))("min-height"), 26)
