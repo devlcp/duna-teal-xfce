@@ -315,6 +315,9 @@ def build_css(tokens, mode):
         "  color: %s;" % text,
         "}",
         "",
+        # Preserve the parent foreground on selections and highlighted rows.
+        "label > link, button.link > label { text-decoration-line: underline; }",
+        "",
         "headerbar {",
         "  background-color: %s;" % surface,
         "  color: %s;" % text,

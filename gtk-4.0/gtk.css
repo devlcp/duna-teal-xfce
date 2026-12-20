@@ -58,6 +58,8 @@ window, .background {
   color: #3d372f;
 }
 
+label > link, button.link > label { text-decoration-line: underline; }
+
 headerbar {
   background-color: #e2e0db;
   color: #3d372f;
