@@ -50,6 +50,16 @@ class Contrast(unittest.TestCase):
                     self.assertNotEqual(other, color("text_color"))
                     self.assertGreaterEqual(ratio(other, color("theme_base_color")), 4.5)
 
+    def test_secondary_labels(self):
+        for mode, file in (("light", "gtk.css"), ("dark", "gtk-dark.css")):
+            for path in (f"gtk-3.0/theme-colors/colors-{mode}.css", "gtk-4.0/" + file):
+                color = palette(path)
+                for surface in ("theme_bg_color", "theme_base_color"):
+                    with self.subTest(path=path, surface=surface):
+                        contrast = ratio(color("disabled_control_text"), color(surface))
+                        self.assertGreaterEqual(contrast, 4.5)
+                        self.assertLess(contrast, ratio(color("text_color"), color(surface)))
+
     def test_placeholder_contrast(self):
         for mode, file in (("light", "gtk.css"), ("dark", "gtk-dark.css")):
             gtk3 = palette(f"gtk-3.0/theme-colors/colors-{mode}.css")

@@ -477,6 +477,21 @@ button.text-button.flat.destructive-action:focus:not(:disabled) {
   outline-offset: -3px;
 }
 
+/* Keep secondary labels readable on window and view backgrounds. */
+label.dim-label:not(:disabled),
+label.separator:not(:disabled) {
+  opacity: 1;
+  color: @disabled_control_text;
+}
+:selected label.dim-label,
+:selected label.separator,
+menuitem:hover label.dim-label,
+menuitem:hover label.separator,
+button label.dim-label,
+tooltip label.dim-label {
+  color: inherit;
+}
+
 /* Use the smaller type size for hierarchy without dimming subtitle text. */
 headerbar label.subtitle,
 .titlebar:not(headerbar) label.subtitle {

@@ -332,6 +332,11 @@ label:disabled, .dim-label {
 @define-color control_focus #3a6570;
 @define-color selected_text_color #e2e0db;
 @define-color disabled_control_text #57534c;
+label.dim-label:not(:disabled), label.separator:not(:disabled) {
+  color: @disabled_control_text;
+}
+:selected label.dim-label, :selected label.separator,
+button label.dim-label, tooltip label.dim-label { color: inherit; }
 @define-color disabled_text_color #777168;
 @define-color progress_track #bdb8b0;
 /* Only the application can identify a destructive action. */
