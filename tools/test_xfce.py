@@ -59,23 +59,47 @@ class Desktop(unittest.TestCase):
         label = Gtk.Label(label="Window")
         box.pack_start(label, True, True, 0)
         task.set_active(True)
-        self.check_color(task, "panel_active", state=Gtk.StateFlags.CHECKED)
+        self.check_color(task, "color_accent", state=Gtk.StateFlags.CHECKED)
+        self.check_color(label, "selected_text_color", "color")
         labeled_width = task.get_preferred_width()[0]
         self.assertEqual(ctx.get_margin(Gtk.StateFlags.NORMAL).left, 0)
         label.hide()
         box.set_child_packing(icon, True, True, 0, Gtk.PackType.START)
         self.assertLessEqual(task.get_preferred_width()[0], 28)
         self.assertLessEqual(task.get_preferred_height()[0], 28)
+        size = task.get_preferred_size()[0]
+        task.set_active(False)
+        ctx.add_class("minimized")
+        minimized = task.get_preferred_size()[0]
+        self.assertEqual((minimized.width, minimized.height), (size.width, size.height))
+        ctx.remove_class("minimized")
         label.show()
         box.set_child_packing(icon, False, False, 0, Gtk.PackType.START)
         self.assertEqual(task.get_preferred_width()[0], labeled_width)
+
+    def test_active_task_menu(self):
+        panel = styled(self.window, "xfce4-panel", "background")
+        tasks = styled(Gtk.Box(), "tasklist")
+        panel.add(tasks)
+        task = styled(Gtk.ToggleButton(), "flat")
+        tasks.add(task)
+        task.set_active(True)
+        menu = Gtk.Menu()
+        self.addCleanup(menu.destroy)
+        menu.attach_to_widget(task, None)
+        item = Gtk.MenuItem(label="Minimize")
+        menu.append(item)
+        menu.show_all()
+        self.check_color(item.get_child(), "text_color", "color")
+        item.set_state_flags(Gtk.StateFlags.PRELIGHT, False)
+        self.check_color(item.get_child(), "selected_text_color", "color")
 
     def test_sidebar(self):
         side = styled(Gtk.Box(), "sidebar", "shortcuts-pane")
         styled(self.window, "thunar").add(side)
         view = Gtk.TreeView()
         side.add(view)
-        self.check_color(view, "sidebar_bg_color")
+        self.check_color(view, "thunar_sidebar_bg")
         self.check_color(view, "color_accent", state=Gtk.StateFlags.SELECTED | Gtk.StateFlags.PRELIGHT)
 
     def test_path_and_files(self):
@@ -91,6 +115,18 @@ class Desktop(unittest.TestCase):
         files.add(view)
         self.check_color(button, "color_accent", state=Gtk.StateFlags.CHECKED)
         self.check_color(view, "color_accent", state=Gtk.StateFlags.SELECTED)
+
+    def test_thunar_path_arrows(self):
+        path = styled(Gtk.Box(), "path-bar")
+        styled(self.window, "thunar").add(path)
+        for icon in ("pan-start-symbolic", "pan-end-symbolic"):
+            button = Gtk.Button.new_from_icon_name(icon, Gtk.IconSize.MENU)
+            styled(button, "path-bar-button")
+            path.add(button)
+            self.window.show_all()
+            image = button.get_image()
+            padding = image.get_style_context().get_padding(Gtk.StateFlags.NORMAL)
+            self.assertEqual(padding.left + padding.right, 0)
 
     def test_launcher(self):
         panel = styled(self.window, "xfce4-panel", "background")

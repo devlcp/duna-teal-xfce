@@ -134,9 +134,20 @@ class Indicators(unittest.TestCase):
     def test_scrollbar(self):
         for orientation in (Gtk.Orientation.HORIZONTAL, Gtk.Orientation.VERTICAL):
             adj = Gtk.Adjustment(value=25, lower=0, upper=100, page_size=50)
-            bar = Gtk.Scrollbar(orientation=orientation, adjustment=adj)
-            size = (200, -1) if orientation == Gtk.Orientation.HORIZONTAL else (-1, 200)
-            self.assertGreater(self.render(bar, *size).count(self.color(bar, "disabled_text_color")), 500)
+            horizontal = orientation == Gtk.Orientation.HORIZONTAL
+            size = (200, -1) if horizontal else (-1, 200)
+            for dragging, color, thickness in ((False, "disabled_text_color", 8),
+                                               (True, "control_focus", 10)):
+                with self.subTest(orientation=orientation, dragging=dragging):
+                    bar = Gtk.Scrollbar(orientation=orientation, adjustment=adj)
+                    if dragging:
+                        bar.get_style_context().add_class("dragging")
+                    pixels = self.render(bar, *size)
+                    self.assertEqual(len(pixels), 200 * 14)
+                    width = bar.get_allocated_width()
+                    start = (bar.get_allocated_height() // 2) * width
+                    middle = pixels[width // 2::width] if horizontal else pixels[start:start + width]
+                    self.assertEqual(middle.count(self.color(bar, color)), thickness)
 
     def test_radio_selection(self):
         for enabled in (True, False):

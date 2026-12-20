@@ -31,6 +31,7 @@
 @define-color popover_fg_color #e2e0db;
 @define-color dialog_bg_color #2e2b27;
 @define-color dialog_fg_color #e2e0db;
+@define-color dialog_separator #e2e0db38;
 @define-color sidebar_bg_color #2e2b27;
 @define-color sidebar_fg_color #e2e0db;
 @define-color thumbnail_bg_color #3a3630;
@@ -80,7 +81,7 @@ button.text-button:not(.flat):not(.suggested-action):not(.destructive-action),
 button.image-button:not(.up):not(.down):not(.titlebutton):not(.flat):not(.suggested-action):not(.destructive-action) {
   background-color: @button_surface;
   box-shadow: inset 0 0 0 1px #e2e0db52, 0px 1px 2px 0px #3d372f1a;
-  transition: background-color 130ms ease-out, box-shadow 130ms ease-out;
+  transition: background-color 160ms ease-in-out, box-shadow 160ms ease-in-out;
 }
 button:not(.flat):not(.text-button):not(.image-button):not(.suggested-action):not(.destructive-action):hover:not(:disabled):not(:active):not(:checked),
 button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):hover:not(:disabled):not(:active):not(:checked),
@@ -167,6 +168,7 @@ entry, spinbutton {
 }
 
 entry:not(.flat), spinbutton {
+  transition: box-shadow 140ms ease-out;
   box-shadow: inset 0 0 0 1px #e2e0db66;
 }
 entry:not(.flat) {
@@ -201,17 +203,82 @@ spinbutton.horizontal > button:active:not(:disabled) {
   color: @theme_selected_fg_color;
 }
 
+notebook > header {
+  background-color: #3a363080;
+}
+notebook > header.top > tabs {
+  border-top: 1px solid #e2e0db26;
+  border-bottom: 1px solid #e2e0db26;
+}
 notebook > header > tabs > tab {
   min-height: 26px;
   margin: 3px 2px;
   padding: 0 12px;
+  border-radius: 6px;
+}
+notebook > header > tabs > tab:hover:not(:checked):not(:disabled) {
+  background-image: image(#8fb3bc29);
+}
+notebook:focus { outline: none; }
+notebook:focus > header > tabs > tab:checked {
+  outline: 1px dashed @theme_selected_fg_color;
+  outline-offset: -3px;
+}
+
+notebook > header tab button.flat:not(:disabled) {
+  min-width: 20px;
+  min-height: 20px;
+  padding: 1px;
+  box-shadow: none;
+  color: #e2e0dbb0;
   border-radius: 5px;
+}
+
+notebook > header tab button.flat:hover:not(:disabled) {
+  color: @theme_text_color;
+  background-color: #e2e0db1a;
+}
+
+notebook > header tab:checked button.flat:not(:disabled) {
+  color: #e2e0dbd1;
+}
+
+notebook > header tab:checked button.flat:hover:not(:disabled) {
+  color: @theme_selected_fg_color;
+  background-color: rgba(0,0,0,0.19);
+}
+
+popover.menu > contents {
+  padding: 4px 0;
 }
 
 popover.menu modelbutton {
   padding: 4px 10px;
-  margin: 1px 4px;
-  border-radius: 5px;
+  margin: 1px 6px;
+  border-radius: 6px;
+}
+
+popover.menu modelbutton accelerator {
+  color: #e2e0dbc4;
+  font-size: 0.92em;
+}
+
+popover.menu modelbutton accelerator:dir(ltr) { margin-left: 28px; }
+popover.menu modelbutton accelerator:dir(rtl) { margin-right: 28px; }
+popover.menu modelbutton:hover:not(:disabled) accelerator { color: @theme_selected_fg_color; }
+popover.menu modelbutton:disabled accelerator { color: #b8b2a8; }
+
+popover.menu modelbutton arrow {
+  min-width: 16px;
+  min-height: 16px;
+}
+popover.menu modelbutton arrow.right { -gtk-icon-source: -gtk-icontheme("pan-end-symbolic"); }
+popover.menu modelbutton arrow.left { -gtk-icon-source: -gtk-icontheme("pan-start-symbolic"); }
+
+popover.menu separator.horizontal {
+  margin: 4px 16px;
+  min-height: 1px;
+  background-color: #e2e0db26;
 }
 
 notebook > header > tabs > tab:checked,
@@ -220,12 +287,17 @@ popover.menu modelbutton:hover:not(:disabled) {
   color: @theme_selected_fg_color;
 }
 
-tooltip {
+window.dialog > headerbar { padding: 5px 8px; }
+window.dialog.message .dialog-vbox > box:first-child { padding: 14px 12px 18px; }
+window.dialog.message label.title { font-size: 1.15em; font-weight: bold; }
+window.dialog .dialog-action-area > button.text-button { min-height: 28px; min-width: 62px; }
+
+tooltip, tooltip.background {
   background-color: @popover_bg_color;
   color: @popover_fg_color;
-  border: 1px solid @borders;
-  border-radius: 6px;
-  padding: 4px 8px;
+  border: 1px solid #8fb3bca6;
+  border-radius: 8px;
+  padding: 9px 12px;
 }
 
 popover > contents {
@@ -262,7 +334,7 @@ label:disabled, .dim-label {
 
 button.text-button:not(.flat).destructive-action:not(:disabled),
 button.text-button:not(.flat).suggested-action:not(:disabled) {
-  transition: background-color 140ms ease;
+  transition: background-image 120ms ease-out, box-shadow 120ms ease-out;
   color: #fff;
   background-image: none;
   border-color: rgba(0,0,0,0.16);
@@ -305,6 +377,19 @@ button.text-button:not(.flat).destructive-action:disabled > label {
   color: @disabled_control_text;
   text-shadow: none;
 }
+
+/* Keep the footer separate from the dialog body and header bar. */
+.dialog-vbox > .dialog-action-box {
+  border-top: 1px solid @dialog_separator;
+  background-color: rgba(0,0,0,0.055);
+  padding: 10px 8px;
+}
+.dialog-action-box > .dialog-action-area {
+  margin: 0;
+}
+.dialog-action-box > .dialog-action-area > button {
+  margin: 0 4px;
+}
 button.text-button:not(.flat).suggested-action:disabled,
 button.text-button:not(.flat).destructive-action:disabled {
   box-shadow: inset 0 0 0 1px #e2e0db47;
@@ -322,14 +407,26 @@ scrollbar slider {
   background-clip: padding-box;
   background-image: none;
   background-color: @disabled_text_color;
-  transition: background-color 140ms ease;
+  transition: background-color 140ms ease-out;
 }
-scrollbar.horizontal slider { min-width: 40px; min-height: 7px; }
-scrollbar.vertical slider { min-width: 7px; min-height: 40px; }
-scrollbar slider:hover, scrollbar slider:active,
-scrollbar slider:hover:active, scrollbar.dragging slider {
+/* Keep the cross-axis allocation at 14px in both states. */
+scrollbar.horizontal slider { min-width: 40px; min-height: 8px; }
+scrollbar.vertical slider { min-width: 8px; min-height: 40px; }
+scrollbar slider:hover, scrollbar slider:active, scrollbar.dragging slider {
   background-color: @control_focus;
 }
+scrollbar.horizontal slider:hover, scrollbar.horizontal slider:active,
+scrollbar.horizontal.dragging slider {
+  min-height: 10px;
+  border-width: 2px 3px;
+}
+scrollbar.vertical slider:hover, scrollbar.vertical slider:active,
+scrollbar.vertical.dragging slider {
+  min-width: 10px;
+  border-width: 3px 2px;
+}
+scrollbar.overlay-indicator.horizontal:not(.dragging):not(.hovering) slider:not(:hover):not(:active) { min-height: 5px; }
+scrollbar.overlay-indicator.vertical:not(.dragging):not(.hovering) slider:not(:hover):not(:active) { min-width: 5px; }
 scrollbar slider:disabled { background-color: transparent; }
 
 switch {
@@ -342,7 +439,7 @@ switch {
   background-color: @disabled_text_color;
   background-image: none;
   box-shadow: none;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
 }
 switch:checked {
   background-image: none;
@@ -362,7 +459,7 @@ switch slider, switch:checked slider {
   background-image: none;
   background-color: @selected_text_color;
   box-shadow: 0 1px 2px rgba(0,0,0,0.22);
-  transition: background-color 150ms ease;
+  transition: background-color 150ms ease-out;
 }
 switch:disabled { opacity: 0.62; }
 
@@ -461,7 +558,7 @@ scale slider {
   background-color: @theme_base_color;
   border: 2px solid @control_focus;
   box-shadow: 0 1px 2px rgba(0,0,0,0.14);
-  transition: background-color 140ms ease;
+  transition: background-color 140ms ease-out;
 }
 scale.horizontal slider { margin: -7px 0; }
 scale.vertical slider { margin: 0 -7px; }
@@ -474,6 +571,22 @@ scale:disabled slider {
   box-shadow: none;
 }
 scale:disabled value { color: @disabled_text_color; }
+
+/* Animate paint only. Keep selected tabs and keyboard focus immediate. */
+notebook > header > tabs > tab:not(:checked):not(:disabled) {
+  transition: background-image 140ms ease-out;
+}
+notebook > header > tabs > tab:checked {
+  transition: none;
+}
+notebook > header tab button.flat:not(:disabled) {
+  transition: color 120ms ease-out, background-color 120ms ease-out;
+}
+checkbutton > check:not(:disabled),
+checkbutton > radio:not(:disabled),
+radiobutton > radio:not(:disabled) {
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
 scale { padding: 12px; }
 scale value { margin: 4px; }
 entry:not(.flat):not(.error):not(.warning):hover:not(:disabled):not(:focus-within),
@@ -585,6 +698,7 @@ checkbutton > radio:checked:disabled {
 }
 checkbutton > label { margin: 0 6px; }
 dropdown > button {
+  transition: border-color 140ms ease-out;
   min-height: 26px;
   padding: 1px 8px;
   border: 1px solid @borders;

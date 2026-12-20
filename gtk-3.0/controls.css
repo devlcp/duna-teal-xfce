@@ -4,7 +4,7 @@
 button.text-button:not(.flat):not(.image-button):not(.suggested-action):not(.destructive-action) {
   min-height: 26px;
   padding: 1px 10px;
-  transition: background-color 130ms ease-out, border-color 130ms ease-out, box-shadow 130ms ease-out;
+  transition: background-color 160ms ease-in-out, border-color 160ms ease-in-out, box-shadow 160ms ease-in-out;
 }
 
 button.text-button:not(.flat):not(.image-button):not(.suggested-action):not(.destructive-action):not(:disabled) {
@@ -90,7 +90,7 @@ button.text-button:not(.flat).suggested-action:focus:not(:disabled) {
 
 entry:not(.flat) {
   min-height: 28px;
-  transition: border-color 140ms ease, box-shadow 140ms ease;
+  transition: border-color 140ms ease-out, box-shadow 140ms ease-out;
 }
 
 entry:not(.flat):not(.error):not(.warning):not(:disabled) {
@@ -147,6 +147,10 @@ spinbutton.horizontal > entry:not(.flat):not(.error):not(.warning):not(:disabled
   box-shadow: none;
 }
 
+notebook > header.top > tabs {
+  border-color: alpha(@text_color, 0.15);
+}
+
 /* Keep the same footprint when tabs change state or become draggable. */
 notebook > header > tabs > tab,
 notebook > header > tabs > tab.reorderable-page,
@@ -158,14 +162,15 @@ notebook > header.top > tabs > tab.reorderable-page:checked:hover {
   margin: 3px 2px;
   padding: 0 12px;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   background-image: none;
   box-shadow: none;
 }
 
-notebook > header > tabs > tab:hover,
-notebook > header.top > tabs > tab.reorderable-page:hover {
-  background-color: alpha(@control_focus, 0.10);
+notebook > header > tabs > tab:hover:not(:disabled),
+notebook > header.top > tabs > tab.reorderable-page:hover:not(:disabled) {
+  background-color: transparent;
+  background-image: image(alpha(@control_focus, 0.16));
 }
 
 notebook > header > tabs > tab:checked,
@@ -180,10 +185,49 @@ notebook > header.top > tabs > tab.reorderable-page:checked:hover {
   text-shadow: none;
 }
 
-menu menuitem, .menu menuitem, .context-menu menuitem {
-  margin: 1px 4px;
-  padding: 4px 10px;
+notebook:focus > header > tabs > tab:checked {
+  outline: 1px dashed @selected_text_color;
+  outline-offset: -3px;
+}
+
+notebook > header tab button.flat:not(:disabled) {
+  color: alpha(@text_color, 0.69);
   border-radius: 5px;
+}
+
+notebook > header tab button.flat:hover:not(:disabled) {
+  color: @text_color;
+  background-color: alpha(@text_color, 0.10);
+}
+
+notebook > header tab:checked button.flat:not(:disabled) {
+  color: alpha(@selected_text_color, 0.82);
+}
+
+notebook > header tab:checked button.flat:hover:not(:disabled) {
+  color: @selected_text_color;
+  background-color: rgba(0,0,0,0.19);
+}
+
+menu, .csd menu {
+  padding: 4px 0;
+}
+
+/* GTK 3 measures a detached check item for the fallback icon column.
+   The more specific menu menuitem check rules size actual indicators. */
+menuitem > check {
+  min-width: 0;
+}
+
+menu menuitem, .menu menuitem, .context-menu menuitem {
+  margin: 1px 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+menu menuitem:hover:not(:disabled) {
+  background-color: @color_accent;
+  border-radius: 6px;
 }
 
 /* Keep empty indicators visible against both the menu and the selected row. */
@@ -217,18 +261,28 @@ menu menuitem:disabled radio {
   color: @disabled_text_color;
 }
 
+menu menuitem arrow:dir(rtl) {
+  margin-left: 10px;
+}
+
 menu menuitem accelerator {
-  color: alpha(currentColor, 0.82);
+  color: alpha(@text_color, 0.77);
+  font-size: 0.92em;
 }
 
 menu menuitem:hover accelerator {
   color: @selected_text_color;
 }
 
+menu menuitem:disabled,
+menu menuitem:disabled accelerator {
+  color: mix(@disabled_text_color, @text_color, 0.12);
+}
+
 menu separator {
-  margin: 4px 10px;
+  margin: 4px 16px;
   min-height: 1px;
-  background-color: alpha(@text_color, 0.18);
+  background-color: alpha(@text_color, 0.15);
 }
 
 /* Keep menu surfaces opaque, including menus opened from header bars. */
@@ -268,8 +322,8 @@ tooltip.background, tooltip.background.csd {
   background-color: @menu_bg_solid_color;
   background-image: none;
   color: @text_color;
-  border: 1px solid alpha(@text_color, 0.3);
-  border-radius: 6px;
+  border: 1px solid alpha(@control_focus, 0.65);
+  border-radius: 8px;
   text-shadow: none;
 }
 
@@ -279,7 +333,7 @@ tooltip.background label, tooltip.background image {
 }
 
 tooltip.background label {
-  padding: 3px 8px;
+  padding: 4px 6px;
 }
 
 tooltip.csd decoration {
@@ -292,14 +346,6 @@ scrollbar.overlay-indicator:not(.dragging):not(.hovering) {
   background-color: transparent;
   opacity: 0.85;
 }
-scrollbar.overlay-indicator:not(.dragging):not(.hovering) slider {
-  min-width: 4px;
-  min-height: 4px;
-  background-color: @disabled_text_color;
-  border-color: transparent;
-}
-scrollbar.overlay-indicator:not(.dragging):not(.hovering).horizontal slider { min-width: 40px; }
-scrollbar.overlay-indicator:not(.dragging):not(.hovering).vertical slider { min-height: 40px; }
 scrollbar.overlay-indicator.dragging, scrollbar.overlay-indicator.hovering { opacity: 1; }
 
 switch {
@@ -362,7 +408,7 @@ combobox button.combo {
   background-color: @button_color;
   border-color: alpha(@text_color, 0.32);
   box-shadow: 0 1px 2px rgba(0,0,0,0.09);
-  transition: background-color 140ms ease, border-color 140ms ease;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out;
 }
 combobox button.combo:hover:not(:disabled),
 combobox button.combo:checked:not(:disabled) {
@@ -393,3 +439,6 @@ calendar:disabled:selected {
   text-shadow: none;
 }
 calendar:indeterminate { color: @calendar_other; }
+
+@define-color dialog_separator alpha(@text_color, 0.22);
+messagedialog .dialog-vbox > box:first-child { padding-top: 8px; }

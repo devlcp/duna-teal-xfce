@@ -6,14 +6,26 @@ scrollbar slider {
   background-clip: padding-box;
   background-image: none;
   background-color: @disabled_text_color;
-  transition: background-color 140ms ease;
+  transition: background-color 140ms ease-out;
 }
-scrollbar.horizontal slider { min-width: 40px; min-height: 7px; }
-scrollbar.vertical slider { min-width: 7px; min-height: 40px; }
-scrollbar slider:hover, scrollbar slider:active,
-scrollbar slider:hover:active, scrollbar.dragging slider {
+/* Keep the cross-axis allocation at 14px in both states. */
+scrollbar.horizontal slider { min-width: 40px; min-height: 8px; }
+scrollbar.vertical slider { min-width: 8px; min-height: 40px; }
+scrollbar slider:hover, scrollbar slider:active, scrollbar.dragging slider {
   background-color: @control_focus;
 }
+scrollbar.horizontal slider:hover, scrollbar.horizontal slider:active,
+scrollbar.horizontal.dragging slider {
+  min-height: 10px;
+  border-width: 2px 3px;
+}
+scrollbar.vertical slider:hover, scrollbar.vertical slider:active,
+scrollbar.vertical.dragging slider {
+  min-width: 10px;
+  border-width: 3px 2px;
+}
+scrollbar.overlay-indicator.horizontal:not(.dragging):not(.hovering) slider:not(:hover):not(:active) { min-height: 5px; }
+scrollbar.overlay-indicator.vertical:not(.dragging):not(.hovering) slider:not(:hover):not(:active) { min-width: 5px; }
 scrollbar slider:disabled { background-color: transparent; }
 
 switch {
@@ -26,7 +38,7 @@ switch {
   background-color: @disabled_text_color;
   background-image: none;
   box-shadow: none;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
 }
 switch:checked {
   background-image: none;
@@ -46,7 +58,7 @@ switch slider, switch:checked slider {
   background-image: none;
   background-color: @selected_text_color;
   box-shadow: 0 1px 2px rgba(0,0,0,0.22);
-  transition: background-color 150ms ease;
+  transition: background-color 150ms ease-out;
 }
 switch:disabled { opacity: 0.62; }
 
@@ -145,7 +157,7 @@ scale slider {
   background-color: @theme_base_color;
   border: 2px solid @control_focus;
   box-shadow: 0 1px 2px rgba(0,0,0,0.14);
-  transition: background-color 140ms ease;
+  transition: background-color 140ms ease-out;
 }
 scale.horizontal slider { margin: -7px 0; }
 scale.vertical slider { margin: 0 -7px; }
@@ -158,3 +170,19 @@ scale:disabled slider {
   box-shadow: none;
 }
 scale:disabled value { color: @disabled_text_color; }
+
+/* Animate paint only. Keep selected tabs and keyboard focus immediate. */
+notebook > header > tabs > tab:not(:checked):not(:disabled) {
+  transition: background-image 140ms ease-out;
+}
+notebook > header > tabs > tab:checked {
+  transition: none;
+}
+notebook > header tab button.flat:not(:disabled) {
+  transition: color 120ms ease-out, background-color 120ms ease-out;
+}
+checkbutton > check:not(:disabled),
+checkbutton > radio:not(:disabled),
+radiobutton > radio:not(:disabled) {
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}

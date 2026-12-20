@@ -113,6 +113,18 @@ class Controls(unittest.TestCase):
                     current = button.get_preferred_size()[0]
                     self.assertEqual((size.width, size.height), (current.width, current.height))
 
+    def test_dialog_footer(self):
+        for dialog in (Gtk.Dialog(use_header_bar=0), Gtk.MessageDialog(text="Confirm")):
+            self.addCleanup(dialog.destroy)
+            button = dialog.add_button("Cancel", Gtk.ResponseType.CANCEL)
+            area = button.get_parent()
+            footer = area.get_parent().get_style_context()
+            state = Gtk.StateFlags.NORMAL
+            with self.subTest(dialog=type(dialog).__name__):
+                self.assertEqual(footer.get_border(state).top, 1)
+                self.assertGreaterEqual(footer.get_padding(state).top, 8)
+                self.assertGreaterEqual(button.get_style_context().get_margin(state).left, 4)
+
     def test_dialog_actions(self):
         dialog = Gtk.MessageDialog(text="Confirm")
         self.addCleanup(dialog.destroy)

@@ -1,16 +1,29 @@
 /* Resolve colors through the active GTK 3 palette. */
 #XfceNotifyWindow {
   background-color: @menu_bg_solid_color;
-  background-image: none;
+  background-image: linear-gradient(@control_focus, @control_focus);
+  background-size: 3px 60%;
+  background-origin: content-box;
+  background-position: left center;
+  background-repeat: no-repeat;
   color: @text_color;
-  border: 1px solid alpha(@text_color, 0.26);
-  border-left: 4px solid @control_focus;
-  border-radius: 8px;
+  border: 1px solid alpha(@text_color, 0.25);
+  border-radius: 11px;
+  padding: 1px 3px 1px 4px;
   text-shadow: none;
 }
 
+#XfceNotifyWindow:dir(rtl) {
+  background-position: right center;
+  padding: 1px 4px 1px 3px;
+}
+
+#XfceNotifyWindow:hover {
+  border-color: @control_focus;
+}
+
 #XfceNotifyWindow.critical {
-  border-left-color: @color_destructive;
+  background-image: linear-gradient(@field_error, @field_error);
 }
 
 #XfceNotifyWindow label {
@@ -19,43 +32,50 @@
 }
 
 #XfceNotifyWindow label#summary {
-  color: @control_focus;
+  color: mix(@control_focus, @text_color, 0.22);
+  font-size: 1.08em;
   font-weight: bold;
 }
 
 #XfceNotifyWindow button:not(:disabled) {
   background-image: none;
-  background-color: @color_accent;
-  color: @selected_text_color;
-  border: 1px solid transparent;
-  border-radius: 5px;
+  background-color: alpha(@control_focus, 0.10);
+  color: @text_color;
+  border: 1px solid alpha(@control_focus, 0.55);
+  border-radius: 6px;
+  padding: 3px 12px;
+  font-size: 1.10em;
   box-shadow: none;
   text-shadow: none;
 }
 
 #XfceNotifyWindow button:not(:disabled) label {
-  color: @selected_text_color;
+  color: inherit;
 }
 
-#XfceNotifyWindow button:hover:not(:disabled) {
-  background-color: shade(@color_accent, 0.92);
+#XfceNotifyWindow button:hover:not(:disabled),
+#XfceNotifyWindow button:focus:not(:disabled) {
+  background-color: @color_accent;
+  color: @selected_text_color;
+  border-color: @control_focus;
 }
 
 #XfceNotifyWindow button:active:not(:disabled) {
   background-color: shade(@color_accent, 0.82);
+  color: @selected_text_color;
 }
 
-#XfceNotifyWindow button:focus {
-  box-shadow: inset 0 0 0 2px @selected_text_color;
+#XfceNotifyWindow button:focus:not(:disabled) {
+  box-shadow: inset 0 0 0 1px @selected_text_color;
 }
 
 #XfceNotifyWindow progressbar trough,
 #XfceNotifyWindow progressbar progress {
-  min-height: 6px;
+  min-height: 8px;
   background-image: none;
-  background-color: alpha(@text_color, 0.16);
+  background-color: @progress_track;
   border: none;
-  border-radius: 3px;
+  border-radius: 4px;
   box-shadow: none;
 }
 

@@ -3,7 +3,7 @@
 
 button.text-button:not(.flat).destructive-action:not(:disabled),
 button.text-button:not(.flat).suggested-action:not(:disabled) {
-  transition: background-color 140ms ease;
+  transition: background-image 120ms ease-out, box-shadow 120ms ease-out;
   color: #fff;
   background-image: none;
   border-color: rgba(0,0,0,0.16);
@@ -45,4 +45,17 @@ button.text-button:not(.flat).suggested-action:disabled > label,
 button.text-button:not(.flat).destructive-action:disabled > label {
   color: @disabled_control_text;
   text-shadow: none;
+}
+
+/* Keep the footer separate from the dialog body and header bar. */
+.dialog-vbox > .dialog-action-box {
+  border-top: 1px solid @dialog_separator;
+  background-color: rgba(0,0,0,0.055);
+  padding: 10px 8px;
+}
+.dialog-action-box > .dialog-action-area {
+  margin: 0;
+}
+.dialog-action-box > .dialog-action-area > button {
+  margin: 0 4px;
 }

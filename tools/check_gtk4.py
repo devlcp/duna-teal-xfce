@@ -72,7 +72,7 @@ class Controls(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(errors, [])
                 self.assertNotIn("* {", css)
-                self.assertIn("tooltip {", css)
+                self.assertIn("tooltip, tooltip.background {", css)
                 self.assertIn("background-color: @button_hover;", css)
                 for role in ("error", "warning"):
                     for widget in ("entry", "spinbutton"):
