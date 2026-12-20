@@ -50,6 +50,18 @@ class Contrast(unittest.TestCase):
                     self.assertNotEqual(other, color("text_color"))
                     self.assertGreaterEqual(ratio(other, color("theme_base_color")), 4.5)
 
+    def test_placeholder_contrast(self):
+        for mode, file in (("light", "gtk.css"), ("dark", "gtk-dark.css")):
+            gtk3 = palette(f"gtk-3.0/theme-colors/colors-{mode}.css")
+            gtk4 = palette("gtk-4.0/" + file)
+            hint = gtk3("placeholder_text_color")
+            self.assertEqual(hint, gtk4("placeholder_text_color"))
+            for version, color in ((3, gtk3), (4, gtk4)):
+                with self.subTest(mode=mode, gtk=version):
+                    surface = color("theme_base_color")
+                    self.assertGreaterEqual(ratio(hint, surface), 4.5)
+                    self.assertLess(ratio(hint, surface), ratio(color("text_color"), surface))
+
     def test_action_hover(self):
         for mode in ("light", "dark"):
             color = palette(f"gtk-3.0/theme-colors/colors-{mode}.css", "gtk-3.0/actions.css")

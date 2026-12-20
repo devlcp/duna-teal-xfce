@@ -2,6 +2,7 @@
 
 @define-color flat_suggested #a6d1da;
 @define-color flat_destructive #ffb5ad;
+@define-color placeholder_text_color #aea89e;
 @define-color calendar_other #a59e93;
 @define-color field_error #ffaca1;
 @define-color field_warning #ffce83;
