@@ -266,7 +266,7 @@ menu menuitem arrow:dir(rtl) {
 }
 
 menu menuitem accelerator {
-  color: alpha(@text_color, 0.77);
+  color: alpha(@text_color, 0.87);
   font-size: 0.92em;
 }
 
@@ -275,8 +275,9 @@ menu menuitem:hover accelerator {
 }
 
 menu menuitem:disabled,
+menu menuitem:disabled label,
 menu menuitem:disabled accelerator {
-  color: mix(@disabled_text_color, @text_color, 0.12);
+  color: @menu_disabled_fg;
 }
 
 menu separator {
@@ -517,4 +518,17 @@ headerbar.selection-mode label.title:backdrop,
 .titlebar.selection-mode label.title:backdrop {
   opacity: 1;
   color: @selected_text_color;
+}
+
+/* Keep the current page identifiable when the window loses focus. */
+stacksidebar.sidebar row:selected:not(:disabled),
+stacksidebar.sidebar row:selected:hover:not(:disabled) {
+  background-image: none;
+  background-color: @color_accent;
+  color: @selected_text_color;
+  text-shadow: none;
+}
+headerbar label.title:backdrop,
+.titlebar:not(headerbar) label.title:backdrop {
+  opacity: 0.96;
 }

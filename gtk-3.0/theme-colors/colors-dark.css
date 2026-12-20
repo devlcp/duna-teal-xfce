@@ -61,6 +61,7 @@
 @define-color shadows_light #ffffff;
 @define-color shadows_dark #000000;
 /**/
+@define-color menu_disabled_fg #aaa49a;
 @define-color menu_bg_solid_color #33302b;
 @define-color menu_bg_color rgba(51,48,43,0.99);
 @define-color sidebar_bg_color rgba(60,56,50,0.985);

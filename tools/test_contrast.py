@@ -50,6 +50,17 @@ class Contrast(unittest.TestCase):
                     self.assertNotEqual(other, color("text_color"))
                     self.assertGreaterEqual(ratio(other, color("theme_base_color")), 4.5)
 
+    def test_menu_and_sidebar(self):
+        for mode, file in (("light", "gtk.css"), ("dark", "gtk-dark.css")):
+            gtk3 = palette(f"gtk-3.0/theme-colors/colors-{mode}.css")
+            gtk4 = palette("gtk-4.0/" + file)
+            for color, surface in ((gtk3, "menu_bg_solid_color"), (gtk4, "popover_bg_color")):
+                with self.subTest(mode=mode, surface=surface):
+                    disabled = ratio(color("menu_disabled_fg"), color(surface))
+                    self.assertGreaterEqual(disabled, 4.5)
+                    self.assertLess(disabled, ratio(color("text_color"), color(surface)))
+                    self.assertGreaterEqual(ratio(color("selected_text_color"), color("color_accent")), 4.5)
+
     def test_secondary_labels(self):
         for mode, file in (("light", "gtk.css"), ("dark", "gtk-dark.css")):
             for path in (f"gtk-3.0/theme-colors/colors-{mode}.css", "gtk-4.0/" + file):

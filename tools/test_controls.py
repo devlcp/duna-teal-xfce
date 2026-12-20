@@ -45,7 +45,7 @@ class Controls(unittest.TestCase):
             if selected:
                 bar.get_style_context().add_class("selection-mode")
             self.box.add(bar)
-            for name in (("title", "subtitle") if selected else ("subtitle",)):
+            for name in ("title", "subtitle"):
                 label = Gtk.Label(label=name)
                 ctx = label.get_style_context()
                 ctx.add_class(name)
