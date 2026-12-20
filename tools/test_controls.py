@@ -37,6 +37,28 @@ class Controls(unittest.TestCase):
         context.set_state(flags)
         return lambda prop: context.get_property(prop, flags)
 
+    def test_header_subtitle_contrast(self):
+        from test_contrast import ratio
+
+        for selected in (False, True):
+            bar = Gtk.HeaderBar()
+            if selected:
+                bar.get_style_context().add_class("selection-mode")
+            self.box.add(bar)
+            for name in (("title", "subtitle") if selected else ("subtitle",)):
+                label = Gtk.Label(label=name)
+                ctx = label.get_style_context()
+                ctx.add_class(name)
+                bar.pack_start(label)
+                self.window.show_all()
+                bg = ctx.lookup_color("color_accent" if selected else "headerbar_color")[1]
+                for state in (Gtk.StateFlags.NORMAL, Gtk.StateFlags.BACKDROP):
+                    with self.subTest(selected=selected, name=name, state=state):
+                        ctx.set_state(state)
+                        fg = ctx.get_color(state)
+                        fg.alpha *= ctx.get_property("opacity", state)
+                        self.assertGreaterEqual(ratio(hex_color(fg, bg), hex_color(bg)), 4.5)
+
     def test_link_contrast(self):
         from test_contrast import ratio
 

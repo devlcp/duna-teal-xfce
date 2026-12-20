@@ -476,3 +476,30 @@ button.text-button.flat.destructive-action:focus:not(:disabled) {
   outline: 1px dashed currentColor;
   outline-offset: -3px;
 }
+
+/* Use the smaller type size for hierarchy without dimming subtitle text. */
+headerbar label.subtitle,
+.titlebar:not(headerbar) label.subtitle {
+  opacity: 1;
+  color: mix(@headerbar_text_color, @headerbar_color, 0.06);
+  text-shadow: none;
+}
+headerbar label.subtitle:backdrop,
+.titlebar:not(headerbar) label.subtitle:backdrop {
+  opacity: 1;
+  color: mix(@headerbar_text_color, @headerbar_color, 0.10);
+}
+.selection-mode headerbar label.subtitle,
+headerbar.selection-mode label.subtitle,
+.selection-mode .titlebar label.subtitle,
+.titlebar.selection-mode label.subtitle {
+  color: @selected_text_color;
+}
+/* Keep the title readable on a teal header even when focus moves away. */
+.selection-mode headerbar label.title:backdrop,
+headerbar.selection-mode label.title:backdrop,
+.selection-mode .titlebar label.title:backdrop,
+.titlebar.selection-mode label.title:backdrop {
+  opacity: 1;
+  color: @selected_text_color;
+}
