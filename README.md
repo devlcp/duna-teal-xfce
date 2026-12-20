@@ -31,16 +31,16 @@ The previews use Papirus icons, Noto Sans and [optional wallpapers](#wallpapers)
 
 </details>
 
-## What's new in 1.1.5
+## What's new in 1.2.0
 
-Checkboxes and radio buttons in GTK 3 menus now have visible outlines in Light and Dark, including in the Xfce panel window menu. A teal fill identifies selected options.
+Light and Dark now make the active Thunar tab and panel task easier to spot. Window buttons reveal their symbols on hover. Menus, dialogs and notifications have clearer spacing, and scrollbars widen as you use them.
 
 [View full changelog](CHANGELOG.md)
 
 ## Features
 
 - Thunar keeps filenames visible through the drag-selection rectangle.
-- The panel follows the selected palette and marks the active task with a teal line.
+- The panel follows the selected palette and highlights the active task with a teal background.
 - Dialogs distinguish keyboard focus, suggested actions and destructive actions.
 - Light and Dark have separate GTK 2 assets, GTK 3 and GTK 4 styles, window frames and notification styles.
 

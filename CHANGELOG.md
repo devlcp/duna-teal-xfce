@@ -2,6 +2,24 @@
 
 Each version links to its GitHub release and downloads. Dates use Mexico City time.
 
+## [1.2.0](https://github.com/devlcp/duna-teal-xfce/releases/tag/v1.2.0) - 2026-12-19
+
+### Desktop
+
+- Thunar has a more distinct sidebar, clearer path arrows and lighter status text. The active tab keeps its solid teal background.
+- Xfwm4 window frames have smoother upper corners. Minimize, maximize and close buttons show their symbols on hover and press.
+- The Xfce panel highlights the active task in teal. Minimized windows use smaller, dimmer icons while keeping the same click target.
+- Notifications have an inset teal accent, larger titles and action buttons, and an 8 px progress bar.
+
+### GTK 3 and GTK 4
+
+- Context menus have clearer separators, submenu arrows and shortcut spacing. GTK 3 reserves less space for empty indicators.
+- Tabs give clearer feedback on close buttons and keyboard focus.
+- Tooltips use a subtle teal border, 8 px corners and more consistent spacing.
+- Fixed scrollbars widen from 8 to 10 px on hover and drag without shifting content. Overlay scrollbars start at 5 px.
+- Dialogs separate actions from the message with a fine divider and a shaded footer. GTK 4 also improves title emphasis and button spacing.
+- Controls use short transitions of 120–160 ms. Tab selection remains immediate and GTK animation preferences are respected.
+
 ## [1.1.5](https://github.com/devlcp/duna-teal-xfce/releases/tag/v1.1.5) - 2026-12-19
 
 ### Fixed
