@@ -2,6 +2,21 @@
 
 Each version links to its GitHub release and downloads. Dates use Mexico City time.
 
+## [1.2.1](https://github.com/devlcp/duna-teal-xfce/releases/tag/v1.2.1) - 2026-12-20
+
+### Text and controls
+
+- Dark links in GTK 3 have stronger contrast. GTK 4 underlines links so they remain recognizable without relying on color.
+- Flat text buttons distinguish suggested and destructive actions in both GTK versions. Filled actions keep their existing colors.
+- Search hints, entry placeholders, secondary labels and section captions are easier to distinguish from primary text.
+- GTK 3 improves subtitle contrast. Inactive window titles remain legible in both variants.
+
+### Menus and sidebars
+
+- Menu shortcuts and disabled items have clearer contrast.
+- GTK stack sidebars highlight the current page in teal. GTK 4 adds space around the labels.
+- Fixed a GTK 4 popover background that covered the bottom of the menu button.
+
 ## [1.2.0](https://github.com/devlcp/duna-teal-xfce/releases/tag/v1.2.0) - 2026-12-19
 
 ### Desktop

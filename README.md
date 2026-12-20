@@ -31,9 +31,9 @@ The previews use Papirus icons, Noto Sans and [optional wallpapers](#wallpapers)
 
 </details>
 
-## What's new in 1.2.0
+## What's new in 1.2.1
 
-Light and Dark now make the active Thunar tab and panel task easier to spot. Window buttons reveal their symbols on hover. Menus, dialogs and notifications have clearer spacing, and scrollbars widen as you use them.
+Light and Dark improve the contrast of links, search hints, secondary labels and menu shortcuts. GTK 4 now highlights the selected sidebar page and keeps the full menu button visible while its menu is open.
 
 [View full changelog](CHANGELOG.md)
 
