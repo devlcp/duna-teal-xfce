@@ -55,6 +55,17 @@ share a PyGObject interpreter.
 
 GTK 3 previews in light and dark mode — [before](controls-before.png) and [after](controls-after.png).
 
+### Panel orientation and GTK 4 window controls
+
+Check horizontal and vertical Xfce panels at 24, 32, 40 and 48 px. The active
+task indicator sits along the bottom in horizontal mode and the left edge in
+vertical mode. A rotated clock has no horizontal padding or margins.
+
+GTK 4 uses the variant's GTK 3 title button SVGs via relative paths. Keep both
+directories together. Compare normal and maximized windows at 1× and 2×.
+Check symbols on hover, press and keyboard focus. In right-to-left layouts,
+verify the outer corners of linked buttons and the position of window controls.
+
 ### GTK 4 lists and text selection
 
 Use a list, a column view, a multiline editor and an entry in the same window.

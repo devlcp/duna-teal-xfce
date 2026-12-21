@@ -53,7 +53,9 @@ class Packages(unittest.TestCase):
                     else:
                         continue
                     for ref in refs:
-                        self.assertIn(str(PurePosixPath(key).parent / ref), files.keys(), key)
+                        # GTK 4 shares the packaged GTK 3 title button SVGs.
+                        target = os.path.normpath(PurePosixPath(key).parent / ref)
+                        self.assertIn(target, files, key)
                 self.assertIn("xfce-notify-4.0/gtk.css", files)
                 self.assertIn("xfwm4/themerc", files)
                 for frame in (ROOT / "xfwm4").glob("*.png"):

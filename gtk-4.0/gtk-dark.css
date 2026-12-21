@@ -77,7 +77,7 @@ button.text-button:not(.flat):not(.image-button) {
 }
 
 button.flat:hover:not(:disabled):not(:active),
-button:not(.text-button):not(.image-button):hover:not(:disabled):not(:active) {
+:not(windowcontrols) > button:not(.text-button):not(.image-button):hover:not(:disabled):not(:active) {
   box-shadow: 0px 2px 6px 0px #3d372f26;
 }
 button.text-button:not(.flat):not(.suggested-action):not(.destructive-action),
@@ -86,7 +86,7 @@ button.image-button:not(.up):not(.down):not(.titlebutton):not(.flat):not(.sugges
   box-shadow: inset 0 0 0 1px #e2e0db52, 0px 1px 2px 0px #3d372f1a;
   transition: background-color 160ms ease-in-out, box-shadow 160ms ease-in-out;
 }
-button:not(.flat):not(.text-button):not(.image-button):not(.suggested-action):not(.destructive-action):hover:not(:disabled):not(:active):not(:checked),
+:not(windowcontrols) > button:not(.flat):not(.text-button):not(.image-button):not(.suggested-action):not(.destructive-action):hover:not(:disabled):not(:active):not(:checked),
 button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):hover:not(:disabled):not(:active):not(:checked),
 button.image-button:not(.up):not(.down):not(.titlebutton):not(.flat):not(.suggested-action):not(.destructive-action):hover:not(:disabled):not(:active):not(:checked) {
   background-color: @button_hover;
@@ -171,6 +171,41 @@ button.image-button:not(.up):not(.down):not(.titlebutton):not(.flat):not(.sugges
 .inline-toolbar > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action).image-button:disabled > image {
   opacity: 0.55;
 }
+
+headerbar { min-height: 34px; }
+windowcontrols { margin: 0 6px; }
+windowcontrols button.minimize, windowcontrols button.maximize, windowcontrols button.close {
+  min-width: 22px;
+  min-height: 24px;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background-color: transparent;
+  background-position: center;
+  background-size: 14px 14px;
+  background-repeat: no-repeat;
+}
+windowcontrols button.minimize > image, windowcontrols button.maximize > image, windowcontrols button.close > image { opacity: 0; }
+windowcontrols button.minimize { background-image: -gtk-scaled(url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-minimize.svg"), url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-minimize@2.svg")); }
+windowcontrols button.minimize:backdrop { background-image: -gtk-scaled(url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-minimize-backdrop.svg"), url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-minimize-backdrop@2.svg")); }
+windowcontrols button.minimize:focus:focus-visible,
+windowcontrols button.minimize:hover { background-image: -gtk-scaled(url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-minimize-hover.svg"), url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-minimize-hover@2.svg")); }
+windowcontrols button.minimize:active { background-image: -gtk-scaled(url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-minimize-active.svg"), url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-minimize-active@2.svg")); }
+windowcontrols button.maximize { background-image: -gtk-scaled(url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-maximize.svg"), url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-maximize@2.svg")); }
+windowcontrols button.maximize:backdrop { background-image: -gtk-scaled(url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-maximize-backdrop.svg"), url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-maximize-backdrop@2.svg")); }
+windowcontrols button.maximize:focus:focus-visible,
+windowcontrols button.maximize:hover { background-image: -gtk-scaled(url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-maximize-hover.svg"), url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-maximize-hover@2.svg")); }
+windowcontrols button.maximize:active { background-image: -gtk-scaled(url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-maximize-active.svg"), url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-maximize-active@2.svg")); }
+windowcontrols button.close { background-image: -gtk-scaled(url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-close.svg"), url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-close@2.svg")); }
+windowcontrols button.close:backdrop { background-image: -gtk-scaled(url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-close-backdrop.svg"), url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-close-backdrop@2.svg")); }
+windowcontrols button.close:focus:focus-visible,
+windowcontrols button.close:hover { background-image: -gtk-scaled(url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-close-hover.svg"), url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-close-hover@2.svg")); }
+windowcontrols button.close:active { background-image: -gtk-scaled(url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-close-active.svg"), url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-close-active@2.svg")); }
+window.maximized windowcontrols button.maximize { background-image: -gtk-scaled(url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-restore.svg"), url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-restore@2.svg")); }
+window.maximized windowcontrols button.maximize:backdrop { background-image: -gtk-scaled(url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-restore-backdrop.svg"), url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-restore-backdrop@2.svg")); }
+window.maximized windowcontrols button.maximize:focus:focus-visible,
+window.maximized windowcontrols button.maximize:hover { background-image: -gtk-scaled(url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-restore-hover.svg"), url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-restore-hover@2.svg")); }
+window.maximized windowcontrols button.maximize:active { background-image: -gtk-scaled(url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-restore-active.svg"), url("../gtk-3.0/theme-graphics/title-buttons-dark/titlebutton-restore-active@2.svg")); }
 
 entry, spinbutton {
   border-radius: 6px;

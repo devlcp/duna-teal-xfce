@@ -80,6 +80,25 @@ class Controls(unittest.TestCase):
                 self.assertEqual(color.to_string(), "rgb(226,224,219)")
                 self.assertEqual(height(row), baseline)
 
+    def test_window_controls(self):
+        for name in ("gtk.css", "gtk-dark.css"):
+            with self.subTest(name=name), self.theme(name):
+                controls = Gtk.WindowControls(side=Gtk.PackType.END)
+                window = Gtk.Window()
+                self.addCleanup(window.destroy)
+                window.set_child(controls)
+                controls.set_decoration_layout(":minimize,maximize,close")
+                button = controls.get_first_child()
+                count = 0
+                while button:
+                    width = button.measure(Gtk.Orientation.HORIZONTAL, -1).minimum
+                    self.assertGreaterEqual(width, 22)
+                    button.set_state_flags(Gtk.StateFlags.PRELIGHT, False)
+                    self.assertEqual(button.measure(Gtk.Orientation.HORIZONTAL, -1).minimum, width)
+                    count += 1
+                    button = button.get_next_sibling()
+                self.assertEqual(count, 3)
+
     def test_variants(self):
         for name in ("gtk.css", "gtk-dark.css"):
             path = Path(__file__).resolve().parents[1] / "gtk-4.0" / name

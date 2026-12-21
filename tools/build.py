@@ -80,7 +80,7 @@ def standard_buttons(text, shadow, hover_shadow):
         f"  box-shadow: inset 0 0 0 1px {text}52, {shadow};",
         "  transition: background-color 160ms ease-in-out, box-shadow 160ms ease-in-out;",
         "}",
-        "button:not(.flat):not(.text-button):not(.image-button):not(.suggested-action)"
+        ":not(windowcontrols) > button:not(.flat):not(.text-button):not(.image-button):not(.suggested-action)"
         ":not(.destructive-action):hover:not(:disabled):not(:active):not(:checked),",
         buttons(":hover:not(:disabled):not(:active):not(:checked)"),
         "  background-color: @button_hover;",
@@ -277,6 +277,37 @@ filechooser pathbar button > box { border-spacing: 5px; }
 """.strip().splitlines()
 
 
+def window_controls(mode):
+    """Reuse the variant's vector decorations at every display scale."""
+    folder = "title-buttons-dark" if mode == "dark" else "title-buttons"
+    actions = ("minimize", "maximize", "close")
+    buttons = ["windowcontrols button." + action for action in actions]
+    yield "headerbar { min-height: 34px; }"
+    yield "windowcontrols { margin: 0 6px; }"
+    yield ", ".join(buttons) + " {"
+    yield "  min-width: 22px;"
+    yield "  min-height: 24px;"
+    yield "  padding: 0;"
+    yield "  border: none;"
+    yield "  box-shadow: none;"
+    yield "  background-color: transparent;"
+    yield "  background-position: center;"
+    yield "  background-size: 14px 14px;"
+    yield "  background-repeat: no-repeat;"
+    yield "}"
+    yield ", ".join(button + " > image" for button in buttons) + " { opacity: 0; }"
+    for action in (*actions, "restore"):
+        selector = ("window.maximized windowcontrols button.maximize" if action == "restore"
+                    else "windowcontrols button." + action)
+        for state, suffix in (("", ""), (":backdrop", "-backdrop"),
+                              (":hover", "-hover"), (":active", "-active")):
+            asset = f"../gtk-3.0/theme-graphics/{folder}/titlebutton-{action}{suffix}"
+            if state == ":hover":
+                yield selector + ":focus:focus-visible,"
+            yield f'{selector}{state} {{ background-image: -gtk-scaled(url("{asset}.svg"), url("{asset}@2.svg")); }}'
+    yield ""
+
+
 def build_css(tokens, mode):
     theme = tokens["theme"][mode]
     colors = tokens["color"]
@@ -384,11 +415,12 @@ def build_css(tokens, mode):
         "}",
         "",
         "button.flat:hover:not(:disabled):not(:active),",
-        "button:not(.text-button):not(.image-button):hover:not(:disabled):not(:active) {",
+        ":not(windowcontrols) > button:not(.text-button):not(.image-button):hover:not(:disabled):not(:active) {",
         "  box-shadow: %s;" % e2,
         "}",
         *standard_buttons(text, e1, e2),
         *grouped_buttons(sm, text),
+        *window_controls(mode),
         "entry, spinbutton {",
         "  border-radius: %s;" % sm,
         "  background-color: %s;" % surface,
