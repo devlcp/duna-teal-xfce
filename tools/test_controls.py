@@ -144,6 +144,24 @@ class Controls(unittest.TestCase):
             button.unset_state_flags(Gtk.StateFlags.PRELIGHT)
             self.assertEqual(ctx.get_property(edge, state), original)
 
+    def test_sortable_column_heading(self):
+        view = Gtk.TreeView()
+        column = Gtk.TreeViewColumn(title="Name")
+        column.set_clickable(True)
+        view.append_column(column)
+        self.box.add(view)
+        self.window.show_all()
+        button = column.get_button()
+        ctx = button.get_style_context()
+        flags = Gtk.StateFlags
+        for state, fill, ink in (
+            (flags.PRELIGHT, "panel_active", "text_color"),
+            (flags.ACTIVE | flags.PRELIGHT, "color_600", "selected_text_color"),
+        ):
+            with self.subTest(state=state):
+                self.assertEqual(ctx.get_property("background-color", state), ctx.lookup_color(fill)[1])
+                self.assertEqual(ctx.get_color(state), ctx.lookup_color(ink)[1])
+
     def test_button_states(self):
         def color(state):
             return self.style(Gtk.Button(label="Open"), state)("background-color").to_string()
