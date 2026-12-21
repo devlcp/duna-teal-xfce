@@ -329,6 +329,12 @@ def build_css(tokens, mode):
     e1 = shadow(shadows["e1"]["$value"])
     e2 = shadow(shadows["e2"]["$value"])
     e3 = shadow(shadows["e3"]["$value"])
+    popup_shadow = (
+        "0 4px 10px rgba(25,22,19,0.20), 0 1px 3px rgba(25,22,19,0.13)"
+        if mode == "light" else
+        "0 4px 10px rgba(0,0,0,0.38), 0 1px 3px rgba(0,0,0,0.25)"
+    )
+    popup_border = "@borders" if mode == "light" else f"{text}42"
 
     sm = dimension(radius["sm"]["$value"])
     md = dimension(radius["md"]["$value"])
@@ -583,9 +589,9 @@ def build_css(tokens, mode):
         "popover > contents {",
         "  background-color: @popover_bg_color;",
         "  color: @popover_fg_color;",
-        "  border: 1px solid @borders;",
+        f"  border: 1px solid {popup_border};",
         "  border-radius: %s;" % md,
-        "  box-shadow: %s;" % e2,
+        f"  box-shadow: {popup_shadow};",
         "}",
         "",
         ".card {",

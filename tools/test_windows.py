@@ -1,4 +1,5 @@
 """Check XFWM title contrast and the GTK decoration states."""
+import re
 import tarfile
 import unittest
 from dark_frame import LIGHT, tile
@@ -22,6 +23,19 @@ class Windows(unittest.TestCase):
                 self.assertNotIn("0px 16px 28px 8px", css)
                 self.assertIn("decoration:backdrop {", css)
                 self.assertRegex(css, r"\.tiled-left decoration\s*\{\s*box-shadow: none;")
+
+    def test_focus_shadow_geometry(self):
+        for mode in ("light", "dark"):
+            css = (ROOT / f"gtk-3.0/main-{mode}.css").read_text()
+            with self.subTest(mode=mode):
+                # The outer blur determines the size of GTK's client-side frame.
+                shadows = re.findall(
+                    r"^decoration(?::backdrop)?\s*\{[^}]*box-shadow:\s*"
+                    r"(0 \d+px \d+px) rgba\([\d, ]+,([\d.]+)\)", css, re.M)
+                self.assertEqual(len(shadows), 2)
+                active, inactive = shadows
+                self.assertEqual(active[0], inactive[0])
+                self.assertGreater(float(active[1]), float(inactive[1]))
 
     def test_header_title(self):
         from test_controls import Gtk

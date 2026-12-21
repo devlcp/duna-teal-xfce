@@ -56,6 +56,7 @@
 @define-color headerbar_selected_accent_color shade(@color_accent_2, 0.88);
 @define-color shadows_light #ffffff;
 @define-color shadows_dark #000000;
+@define-color popup_shadow rgba(25,22,19,0.20);
 
 /* Menus and sidebar */
 @define-color menu_disabled_fg #645f57;
