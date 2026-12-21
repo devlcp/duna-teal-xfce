@@ -2,6 +2,24 @@
 
 Each version links to its GitHub release and downloads. Dates use Mexico City time.
 
+## [1.2.2](https://github.com/devlcp/duna-teal-xfce/releases/tag/v1.2.2) - 2026-12-20
+
+### GTK 4
+
+- Selected text and rows stay visible when focus moves. Lists, tables, dropdowns and the file chooser gain clearer spacing and selection feedback.
+- Header bars use the same circular window controls as GTK 3, with symbols on hover, press and keyboard focus. High-resolution displays use the 2× artwork.
+- Linked buttons and inline toolbars place rounded corners on the outer edges in right-to-left layouts.
+
+### Xfce panel
+
+- The clock can use the full row height on horizontal panels and the full width on vertical panels. Large two-line clocks may still need a taller row.
+- Vertical panels show the active task indicator on the left. Horizontal panels keep it along the bottom.
+
+### Maintenance
+
+- Light and Dark share GTK 3 rules for scrollbars, checkboxes, radio buttons and the Whisker menu. Both archives include the shared files.
+- New checks cover GTK stylesheets, resource files, window controls and panel clock spacing.
+
 ## [1.2.1](https://github.com/devlcp/duna-teal-xfce/releases/tag/v1.2.1) - 2026-12-20
 
 ### Text and controls

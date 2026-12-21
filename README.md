@@ -31,9 +31,9 @@ The previews use Papirus icons, Noto Sans and [optional wallpapers](#wallpapers)
 
 </details>
 
-## What's new in 1.2.1
+## What's new in 1.2.2
 
-Light and Dark improve the contrast of links, search hints, secondary labels and menu shortcuts. GTK 4 now highlights the selected sidebar page and keeps the full menu button visible while its menu is open.
+GTK 4 highlights selected text, rows and files in teal. Its window buttons now match GTK 3, and linked buttons follow right-to-left layouts. Vertical Xfce panels give the clock more room and mark the active task along its left edge.
 
 [View full changelog](CHANGELOG.md)
 
