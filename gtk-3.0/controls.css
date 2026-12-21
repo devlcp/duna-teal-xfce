@@ -557,3 +557,10 @@ treeview.view header button:active:not(:disabled) {
   box-shadow: none;
   text-shadow: none;
 }
+
+/* Mousepad requests window-close by name. Use its symbolic variant so
+   the active tab controls the contrast instead of the icon theme. */
+notebook > header tab:checked button.flat:not(:disabled) image {
+  -gtk-icon-style: symbolic;
+  color: @selected_text_color;
+}

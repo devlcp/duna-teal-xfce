@@ -162,6 +162,17 @@ class Controls(unittest.TestCase):
                 self.assertEqual(ctx.get_property("background-color", state), ctx.lookup_color(fill)[1])
                 self.assertEqual(ctx.get_color(state), ctx.lookup_color(ink)[1])
 
+    def test_selected_tab_close_icon(self):
+        tabs = Gtk.Notebook()
+        self.box.add(tabs)
+        close = Gtk.Button.new_from_icon_name("window-close", Gtk.IconSize.MENU)
+        close.set_relief(Gtk.ReliefStyle.NONE)
+        tabs.append_page(Gtk.Label(label="Document"), close)
+        tabs.append_page(Gtk.Label(label="Other"), Gtk.Label(label="Other"))
+        self.window.show_all()
+        ctx = close.get_image().get_style_context()
+        self.assertEqual(ctx.get_color(ctx.get_state()), ctx.lookup_color("selected_text_color")[1])
+
     def test_button_states(self):
         def color(state):
             return self.style(Gtk.Button(label="Open"), state)("background-color").to_string()
