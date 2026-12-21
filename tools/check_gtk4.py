@@ -61,6 +61,25 @@ class Controls(unittest.TestCase):
                                          else widget.get_style_context().get_color())
                                 self.assertEqual(color.to_string(), "rgb(226,224,219)")
 
+    def test_selected_row(self):
+        for name in ("gtk.css", "gtk-dark.css"):
+            with self.subTest(name=name), self.theme(name):
+                listing = Gtk.ListBox()
+                label = Gtk.Label(label="Documents")
+                listing.append(label)
+                row = listing.get_row_at_index(0)
+                def height(widget):
+                    return widget.measure(Gtk.Orientation.VERTICAL, -1).minimum
+
+                baseline = height(row)
+                self.assertGreaterEqual(baseline, height(label) + 10)
+                listing.select_row(row)
+                row.set_state_flags(Gtk.StateFlags.PRELIGHT, False)
+                color = (label.get_color() if hasattr(label, "get_color")
+                         else label.get_style_context().get_color())
+                self.assertEqual(color.to_string(), "rgb(226,224,219)")
+                self.assertEqual(height(row), baseline)
+
     def test_variants(self):
         for name in ("gtk.css", "gtk-dark.css"):
             path = Path(__file__).resolve().parents[1] / "gtk-4.0" / name
@@ -72,6 +91,13 @@ class Controls(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(errors, [])
                 self.assertNotIn("* {", css)
+                for selector in ("listview > row:selected:not(:disabled)",
+                                 "textview > text > selection", "entry > text > selection",
+                                 "spinbutton > text > selection", "label > selection"):
+                    rule = css.split(selector, 1)[-1].split("}", 1)[0]
+                    self.assertIn(selector, css)
+                    self.assertIn("background-color: @theme_selected_bg_color;", rule)
+                    self.assertIn("color: @theme_selected_fg_color;", rule)
                 self.assertIn("tooltip, tooltip.background {", css)
                 self.assertIn("background-color: @button_hover;", css)
                 for role in ("error", "warning"):

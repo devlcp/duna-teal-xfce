@@ -55,6 +55,14 @@ share a PyGObject interpreter.
 
 GTK 3 previews in light and dark mode — [before](controls-before.png) and [after](controls-after.png).
 
+### GTK 4 lists and text selection
+
+Use a list, a column view, a multiline editor and an entry in the same window.
+Select a row and a text range, then open a dropdown. Confirm that the selections
+remain visible when focus moves and that pointer feedback differs from selection.
+Check the file chooser with a selected file and compare its column headings with
+the corresponding cells. Repeat in Light and Dark using the extracted packages.
+
 ### Calendars
 
 GTK 3 uses the indeterminate state for adjacent months. GTK 4 exposes

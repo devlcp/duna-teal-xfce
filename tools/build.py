@@ -228,6 +228,49 @@ def validation_fields(theme):
             yield "}"
 
 
+def view_styles():
+    """Share selection colors across GTK 4 data views and text controls."""
+    return """
+list, listview, columnview, textview, textview > text {
+  background-color: @view_bg_color;
+  color: @view_fg_color;
+}
+list > row, listview > row { padding: 5px 10px; }
+columnview > listview > row { padding: 0; }
+columnview > header > button, columnview > listview > row > cell {
+  padding: 5px 10px;
+}
+columnview > header > button {
+  background-color: @card_bg_color;
+  color: @card_fg_color;
+  border-radius: 0;
+  box-shadow: inset 0 -1px @dialog_separator;
+}
+columnview > header > button:hover:not(:disabled) { background-color: @button_hover; }
+list > row.activatable:hover:not(:selected):not(:disabled),
+listview > row.activatable:hover:not(:selected):not(:disabled) {
+  background-color: mix(@view_bg_color, @control_focus, 0.16);
+}
+list > row:selected:not(:disabled),
+listview > row:selected:not(:disabled),
+textview > text > selection, entry > text > selection,
+spinbutton > text > selection, label > selection {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+list > row:selected:focus-visible, listview > row:selected:focus-visible {
+  outline-color: @theme_selected_fg_color;
+}
+dropdown popover listview { background-color: @popover_bg_color; }
+dropdown popover row > box { border-spacing: 12px; }
+filechooser list.navigation-sidebar { background-color: @sidebar_bg_color; }
+filechooser row.sidebar-row { padding: 5px 4px; }
+filechooser label.sidebar-label { margin: 0 4px; }
+filechooser pathbar button > image { margin: 0 5px; }
+filechooser pathbar button > box { border-spacing: 5px; }
+""".strip().splitlines()
+
+
 def build_css(tokens, mode):
     theme = tokens["theme"][mode]
     colors = tokens["color"]
@@ -432,6 +475,8 @@ def build_css(tokens, mode):
         "}",
         "",
         f"headerbar label.title:backdrop {{ color: {text}db; }}",
+        *view_styles(),
+        "",
         "stacksidebar row { padding: 8px 20px; }",
         "stacksidebar row:hover:not(:selected):not(:disabled) {",
         f"  background-color: {accent}26;",
