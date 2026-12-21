@@ -116,27 +116,6 @@ It does not capture a live desktop. Run the GTK 3 suite with a display and libex
 )
 ```
 
-## Optional Papirus action icons
-
-With Papirus-Light or Papirus-Dark installed under `/usr/share/icons` and
-`rsvg-convert` available, generate a local icon theme for each installed variant.
-
-```sh
-python3 -B tools/papirus.py ~/.local/share/icons --variant Light
-python3 -B tools/papirus.py ~/.local/share/icons --variant Dark
-```
-
-Choose **Duna-Papirus-Light** or **Duna-Papirus-Dark** under Appearance → Icons.
-Switch back to the original Papirus theme to undo the change. The generator
-refuses to overwrite an existing directory. Keep the parent theme installed.
-
-The overlay renders Papirus foreground masks for seven 16 px icons at 1× and
-2×. GTK 3 can then use the current text color for Cut, Copy, Paste, Delete,
-Trash, Create Archive and Properties. Other sizes link to the original files.
-The icon setting applies across applications. Check the same Thunar image menu
-at rest and on hover, including the application and wallpaper artwork.
-These optional files are generated locally and are outside both theme archives.
-
 ## GTK 3 dialog buttons
 
 Keyboard focus uses a single teal edge on standard text buttons.
