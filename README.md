@@ -31,9 +31,9 @@ The previews use Papirus icons, Noto Sans and [optional wallpapers](#wallpapers)
 
 </details>
 
-## What's new in 1.2.3
+## What's new in 1.2.4
 
-Whisker Menu now shows a teal tint and a thin outline when you hover over a category in Light or Dark. The selected category keeps its solid teal background, so you can see which category is open as you browse.
+In Light and Dark, Whisker Menu now makes it easier to see when the search field has focus and which application is selected. Thunar highlights the destination as you drag files, and GTK 4 shows keyboard focus on the active tab without outlining the entire page.
 
 [View full changelog](CHANGELOG.md)
 

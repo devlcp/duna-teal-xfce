@@ -2,6 +2,16 @@
 
 Each version links to its GitHub release and downloads. Dates use Mexico City time.
 
+## [1.2.4](https://github.com/devlcp/duna-teal-xfce/releases/tag/v1.2.4) - 2026-12-21
+
+### Light and Dark
+
+- Whisker Menu highlights the search field and makes hovered applications easier to distinguish from the selected one.
+- Thunar highlights drop targets while keeping insertion lines distinct. GTK 3 column headers respond to hover and press without changing width.
+- Mousepad keeps the close icon visible on the selected tab. GTK 4 draws a single keyboard focus outline on the active tab.
+- Inactive tabs have a clearer hover border, and pressed buttons keep their labels in place.
+- Focused windows stand out more clearly. Popovers cast stronger shadows in both variants.
+
 ## [1.2.3](https://github.com/devlcp/duna-teal-xfce/releases/tag/v1.2.3) - 2026-12-21
 
 ### Whisker Menu
