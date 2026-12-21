@@ -151,6 +151,21 @@ class Controls(unittest.TestCase):
         states = (Gtk.StateFlags.NORMAL, Gtk.StateFlags.PRELIGHT, Gtk.StateFlags.ACTIVE)
         self.assertEqual(len({color(state) for state in states}), 3)
 
+    def test_pressed_text_button(self):
+        flags = Gtk.StateFlags
+        button = Gtk.Button(label="Open")
+        ctx = button.get_style_context()
+        self.box.add(button)
+        self.window.show_all()
+        size = button.get_preferred_size()[0]
+        for state in (flags.ACTIVE, flags.ACTIVE | flags.PRELIGHT | flags.FOCUSED):
+            button.set_state_flags(state, True)
+            self.assertEqual(ctx.get_property("background-color", state),
+                             ctx.lookup_color("color_600")[1])
+            self.assertEqual(ctx.get_color(state), ctx.lookup_color("selected_text_color")[1])
+            current = button.get_preferred_size()[0]
+            self.assertEqual((current.width, current.height), (size.width, size.height))
+
     def test_focused_text_button(self):
         button = Gtk.Button(label="Delete")
         style = self.style(button, Gtk.StateFlags.FOCUSED)

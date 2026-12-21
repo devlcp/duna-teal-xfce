@@ -56,7 +56,7 @@ class Controls(unittest.TestCase):
                         with self.subTest(name=name, widget=widget.get_css_classes(), state=state):
                             widget.set_state_flags(state, True)
                             self.assertEqual(size(widget), baseline)
-                            if state == flags.CHECKED and isinstance(widget, Gtk.ToggleButton):
+                            if state in (flags.ACTIVE, flags.CHECKED) and isinstance(widget, Gtk.ToggleButton):
                                 color = (widget.get_color() if hasattr(widget, "get_color")
                                          else widget.get_style_context().get_color())
                                 self.assertEqual(color.to_string(), "rgb(226,224,219)")

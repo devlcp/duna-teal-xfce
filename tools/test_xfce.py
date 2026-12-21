@@ -222,6 +222,22 @@ class Desktop(unittest.TestCase):
             self.assertAlmostEqual(getattr(fill, channel), expected, places=3)
         self.check_color(view, "color_accent", state=hover | Gtk.StateFlags.SELECTED)
 
+    def test_thunar_drop_target(self):
+        box = styled(Gtk.Box(), "standard-view")
+        styled(self.window, "thunar").add(box)
+        view = styled(Gtk.TreeView(), "view")
+        box.add(view)
+        drop = Gtk.StateFlags.DROP_ACTIVE
+        ctx = view.get_style_context()
+        self.check_color(view, "control_focus", "border-color", drop)
+        border = ctx.get_border(drop)
+        self.assertEqual((border.left, border.top, border.right, border.bottom), (2, 2, 2, 2))
+        for name, edges in (("before", (1, 0)), ("after", (0, 1))):
+            ctx.add_class(name)
+            border = ctx.get_border(drop)
+            self.assertEqual((border.top, border.bottom), edges)
+            ctx.remove_class(name)
+
     def test_thunar_drag(self):
         # Thunar puts rubberband on the view itself.
         view = self.thunar_icon_view()

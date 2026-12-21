@@ -96,6 +96,23 @@
   color: mix(@text_color, @theme_base_color, 0.18);
 }
 
+/* Thunar draws the target row with the view's drop state. Keep insertion
+   lines one-sided and keep drag selection separate from file transfers. */
+.thunar .standard-view .view:drop(active):not(treeview):not(.rubberband) {
+  border-color: @control_focus;
+  box-shadow: inset 0 0 0 1px @control_focus;
+}
+
+.thunar treeview.view:drop(active):not(.rubberband) {
+  border-color: @control_focus;
+  box-shadow: none;
+}
+
+.thunar treeview.view:drop(active):not(.before):not(.after):not(.rubberband) {
+  border: 2px solid @control_focus;
+  border-radius: 5px;
+}
+
 /* Exo draws the drag rectangle with the view's own style context.
    Square corners avoid stale arcs along the moving edges. */
 .thunar .view.rubberband,

@@ -93,10 +93,11 @@ button.image-button:not(.up):not(.down):not(.titlebutton):not(.flat):not(.sugges
   color: @theme_text_color;
   box-shadow: inset 0 0 0 1px @control_focus, 0px 2px 6px 0px #3d372f26;
 }
-button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):active:not(:disabled),
-button.image-button:not(.up):not(.down):not(.titlebutton):not(.flat):not(.suggested-action):not(.destructive-action):active:not(:disabled) {
-  background-color: @button_hover;
-  box-shadow: inset 0 0 0 1px @control_focus, inset 0 2px 3px rgba(0,0,0,0.16);
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):active:not(:checked):not(:disabled),
+button.image-button:not(.up):not(.down):not(.titlebutton):not(.flat):not(.suggested-action):not(.destructive-action):active:not(:checked):not(:disabled) {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+  box-shadow: inset 0 0 0 1px @control_focus, inset 0 2px 3px rgba(0,0,0,0.24);
 }
 button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):checked:not(:disabled),
 button.image-button:not(.up):not(.down):not(.titlebutton):not(.flat):not(.suggested-action):not(.destructive-action):checked:not(:disabled) {
@@ -267,11 +268,12 @@ notebook > header > tabs > tab {
   border-radius: 6px;
 }
 notebook > header > tabs > tab:hover:not(:checked):not(:disabled) {
-  background-image: image(#3a657029);
+  background-image: image(#3a657038);
+  box-shadow: inset 0 0 0 1px #3a65708c;
 }
 notebook:focus { outline: none; }
 notebook:focus > header > tabs > tab:checked {
-  outline: 1px dashed @theme_selected_fg_color;
+  outline: 1px solid @theme_selected_fg_color;
   outline-offset: -3px;
 }
 
