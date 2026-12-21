@@ -59,6 +59,15 @@ class Desktop(unittest.TestCase):
         panel.show_all()
         self.assertLessEqual(clock.get_preferred_height()[0], 28)
 
+    def test_vertical_clock(self):
+        panel = styled(self.window, "xfce4-panel", "background", "vertical")
+        clock = styled(Gtk.Button(label="12:34"), "flat")
+        clock.set_name("clock-button")
+        clock.get_child().set_angle(90)
+        panel.add(clock)
+        panel.show_all()
+        self.assertEqual(clock.get_preferred_width(), clock.get_child().get_preferred_width())
+
     def test_task(self):
         panel = styled(self.window, "xfce4-panel", "background")
         tasks = styled(Gtk.Box(), "tasklist")

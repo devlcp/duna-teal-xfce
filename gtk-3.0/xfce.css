@@ -141,6 +141,12 @@
   margin: 0 1px;
 }
 
+/* A rotated clock needs the full width of a vertical panel. */
+.xfce4-panel.vertical.background button#clock-button {
+  margin: 1px 0;
+  padding: 4px 0;
+}
+
 .xfce4-panel.background button:hover {
   background-color: alpha(@panel_indicator, 0.15);
 }
@@ -178,6 +184,10 @@
   background-color: @color_accent;
   color: @selected_text_color;
   box-shadow: inset 0 -2px mix(@panel_indicator, @selected_text_color, 0.40);
+}
+
+.xfce4-panel.vertical.background .tasklist button:checked {
+  box-shadow: inset 2px 0 mix(@panel_indicator, @selected_text_color, 0.40);
 }
 
 .xfce4-panel.background .tasklist button:checked:hover {
