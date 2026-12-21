@@ -73,6 +73,13 @@ windows use smaller icons at 60% opacity. Icon scaling keeps the full click
 target in both labeled and icon-only layouts. Thunar uses the same selection
 color for shortcuts, files and the current path. The drag rectangle uses a 10% tint and a square 1 px border.
 
+The clock keeps its horizontal spacing and uses the full row height. Test a
+two-line digital clock at 100%, 125% and 150% text scale. Xfce sets the row
+size independently of the font. With Cantarell Ultra-Bold 12 for the time and
+Cantarell 11 for the date, a 28 px row still overlaps at 150%. A 48 px row
+fits both lines in the tested setup. Adjust **Panel Preferences → Display →
+Row size** or use a single line if space is limited.
+
 [GTK 3 preview](xfce.png) shows sample panel controls and ExoIconView during and after a simulated drag.
 It does not capture a live desktop. Run the GTK 3 suite with a display and libexo-2.so.0.
 

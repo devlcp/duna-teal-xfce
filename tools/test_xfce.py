@@ -29,6 +29,7 @@ class Desktop(unittest.TestCase):
     def test_panel(self):
         panel = styled(self.window, "xfce4-panel", "background")
         clock = styled(Gtk.Button(label="12:34"), "flat")
+        clock.set_name("clock-button")
         panel.add(clock)
         self.check_color(panel, "xfce_panel_bg_color")
         self.check_color(clock, "text_color", "color")
@@ -38,6 +39,24 @@ class Desktop(unittest.TestCase):
         surface = ctx.lookup_color("theme_bg_color")[1]
         self.assertEqual(background.red > 0.5, surface.red > 0.5)
         self.assertGreater(abs(background.red - text.red), 0.5)
+        # The theme must leave all available height to the clock, even
+        # when the user's font itself needs more than a compact row.
+        label = clock.get_child()
+        for text in ("12:34", "12:34\n20 December 2026"):
+            with self.subTest(text=text):
+                label.set_text(text)
+                self.assertEqual(clock.get_preferred_height(), label.get_preferred_height())
+
+    def test_compact_clock(self):
+        panel = styled(self.window, "xfce4-panel", "background")
+        clock = styled(Gtk.Button(label="12:34"), "flat")
+        clock.set_name("clock-button")
+        panel.add(clock)
+        provider = Gtk.CssProvider()
+        provider.load_from_data(b"label { font: 14px Sans; }")
+        clock.get_child().get_style_context().add_provider(
+            provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        panel.show_all()
         self.assertLessEqual(clock.get_preferred_height()[0], 28)
 
     def test_task(self):

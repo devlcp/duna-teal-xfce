@@ -136,6 +136,11 @@
   transition: background-color 140ms ease, box-shadow 140ms ease;
 }
 
+/* Reserve the full row for the clock without changing its font. */
+.xfce4-panel.background button#clock-button {
+  margin: 0 1px;
+}
+
 .xfce4-panel.background button:hover {
   background-color: alpha(@panel_indicator, 0.15);
 }
