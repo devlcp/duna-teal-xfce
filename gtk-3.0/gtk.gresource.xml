@@ -73,37 +73,15 @@
     <file>theme-colors/colors-dark.css</file>
     <file>theme-colors/colors-light.css</file>
     <file>main-dark.css</file>
+    <file>actions.css</file>
+    <file>checks.css</file>
     <file>controls.css</file>
+    <file>scrollbars.css</file>
+    <file>whisker.css</file>
     <file>indicators.css</file>
     <file>xfce.css</file>
     <file>main-light.css</file>
     <file>gtk.css</file>
     <file>gtk-dark.css</file>
   </gresource>
-</gresources> 
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+</gresources>

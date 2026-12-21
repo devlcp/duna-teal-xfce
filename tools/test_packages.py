@@ -7,12 +7,23 @@ import re
 import tarfile
 from pathlib import Path, PurePosixPath
 import unittest
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 
 
 class Packages(unittest.TestCase):
+    def test_gtk3_resources(self):
+        root = ROOT / "gtk-3.0"
+        manifest = ET.parse(root / "gtk.gresource.xml")
+        files = [node.text for node in manifest.iter("file")]
+        self.assertEqual(len(files), len(set(files)))
+        for name in files:
+            self.assertTrue((root / name).is_file(), name)
+        for path in root.rglob("*.css"):
+            self.assertIn(path.relative_to(root).as_posix(), files)
+
     def test_standalone_themes(self):
         for variant in ("Light", "Dark"):
             with self.subTest(variant=variant):

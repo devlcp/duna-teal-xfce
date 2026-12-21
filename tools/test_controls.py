@@ -37,6 +37,15 @@ class Controls(unittest.TestCase):
         context.set_state(flags)
         return lambda prop: context.get_property(prop, flags)
 
+    def test_gtk3_stylesheets(self):
+        for entry in ("gtk.css", "gtk-dark.css"):
+            with self.subTest(entry=entry):
+                provider = Gtk.CssProvider()
+                errors = []
+                provider.connect("parsing-error", lambda p, section, err: errors.append(str(err)))
+                provider.load_from_path(str(ROOT / "gtk-3.0" / entry))
+                self.assertEqual(errors, [])
+
     def test_header_subtitle_contrast(self):
         from test_contrast import ratio
 

@@ -38,7 +38,13 @@ sha256sum -c tools/checksums.sha256
 
 ## Controls
 
-Both GTK 3 variants import `gtk-3.0/controls.css`. The GTK 4 generator
+GTK 3 keeps base scrollbar, checkbox, radio and Whisker rules in
+`scrollbars.css`, `checks.css` and `whisker.css`. Each variant imports them
+from its main stylesheet at the original cascade positions. Shared refinements
+in `controls.css`, `indicators.css` and `xfce.css` load afterwards. Register
+new stylesheets in both `gtk-3.0/gtk.gresource.xml` and `tools/package.py`.
+
+The GTK 4 generator
 styles notebook tabs, menu popovers, text buttons and entries. Keyboard
 focus is visible without outlining idle widgets.
 

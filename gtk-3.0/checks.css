@@ -1,0 +1,584 @@
+/* Shared GTK 3 checkboxes and radio buttons. */
+.view.content-view.check:not(list),
+iconview.content-view.check:not(list),
+.content-view .tile check:not(list) {
+  border: 1px solid;
+  color: @selected_text_color;
+  border-color: shade(@rad_chk_bg, 0.88);
+  border-radius: 8px;
+  background-image: image(@rad_chk_bg);
+  text-shadow: none;
+  -gtk-icon-shadow: 0 -1px alpha(@shadows_dark, 0.559216);
+  background-color: transparent;
+  box-shadow: 0 1px 2px alpha(@shadows_dark, 0.1);
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.view.content-view.check:hover:not(list), iconview.content-view.check:hover:not(list),
+.content-view .tile check:hover:not(list) {
+  border: 1px solid;
+  color: @selected_text_color;
+  border-color: shade(@rad_chk_bg, 0.92);
+  border-radius: 8px;
+  background-image: image(@rad_chk_bg);
+  text-shadow: none;
+  -gtk-icon-shadow: 0 -1px alpha(@shadows_dark, 0.559216);
+  background-color: transparent;
+  box-shadow: 0 1px 2px alpha(@shadows_dark, 0.1);
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.view.content-view.check:active:not(list),
+iconview.content-view.check:active:not(list),
+.content-view .tile check:active:not(list) {
+  border: 1px solid;
+  color: @selected_text_color;
+  border-color: @color_900;
+  border-radius: 8px;
+  background-image: image(shade(@rad_chk_bg, 0.88));
+  text-shadow: none;
+  -gtk-icon-shadow: 0 -1px alpha(@shadows_dark, 0.559216);
+  background-color: transparent;
+  box-shadow: 0 1px 2px alpha(@shadows_dark, 0.1);
+  min-width: 40px;
+  min-height: 40px;
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/object-select-symbolic@2.svg")));
+}
+
+.view.content-view.check:checked:not(list),
+iconview.content-view.check:checked:not(list),
+.content-view .tile check:checked:not(list) {
+  border: 1px solid;
+  color: @selected_text_color;
+  border-color: shade(@rad_chk_bg, 0.78);
+  background-image: image(shade(@rad_chk_bg, 0.88));
+  border-radius: 8px;
+  box-shadow: 0 1px 2px alpha(@shadows_dark, 0.1);
+  text-shadow: none;
+  -gtk-icon-shadow: 0 -1px alpha(@shadows_dark, 0.559216);
+  background-color: transparent;
+  min-width: 40px;
+  min-height: 40px;
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/object-select-symbolic@2.svg")));
+}
+
+.view.content-view.check:checked:hover:not(list),
+iconview.content-view.check:checked:hover:not(list),
+.content-view .tile check:checked:hover:not(list) {
+  border: 1px solid;
+  color: @selected_text_color;
+  border-color: shade(@rad_chk_bg, 0.78);
+  background-image: image(shade(@rad_chk_bg, 0.88));
+  border-radius: 8px;
+  box-shadow: 0 1px 2px alpha(@shadows_dark, 0.1);
+  text-shadow: none;
+  -gtk-icon-shadow: 0 -1px alpha(@shadows_dark, 0.559216);
+  background-color: transparent;
+  min-width: 40px;
+  min-height: 40px;
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/object-select-symbolic@2.svg")));
+}
+
+.view.content-view.check:checked:active:not(list),
+iconview.content-view.check:checked:active:not(list),
+.content-view .tile check:checked:active:not(list) {
+  border: 1px solid;
+  color: @selected_text_color;
+  border-color: shade(@rad_chk_bg, 0.78);
+  background-image: image(shade(@rad_chk_bg,0.88));
+  border-radius: 8px;
+  box-shadow: 0 1px 2px alpha(@shadows_dark, 0.1);
+  text-shadow: none;
+  -gtk-icon-shadow: 0 -1px alpha(@shadows_dark, 0.559216);
+  background-color: transparent;
+  min-width: 40px;
+  min-height: 40px;
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/object-select-symbolic@2.svg")));
+}
+
+checkbutton.text-button,
+radiobutton.text-button {
+  padding: 4px 0;
+  outline-offset: 0;
+}
+
+checkbutton.text-button label:not(:only-child):first-child,
+radiobutton.text-button label:not(:only-child):first-child {
+  margin-left: 4px;
+}
+
+checkbutton.text-button label:not(:only-child):last-child,
+radiobutton.text-button label:not(:only-child):last-child {
+  margin-right: 4px;
+}
+
+radio,
+radio:hover {
+  border: 1px solid;
+  border-radius: 100%;
+  border-color: shade(@borders,0.9);
+  text-shadow: 0 1px alpha(@shadows_light, 0.769231);
+  -gtk-icon-shadow: 0 1px alpha(@shadows_light, 0.769231);
+  background-image: none;
+  background-color: transparent;
+  color: alpha(@text_color,0.9);
+  margin: 0 0.4125rem;
+  min-height: 14px;
+  min-width: 14px;
+  -gtk-icon-source: none;
+}
+
+radio:checked,
+radio:checked:hover {
+  color: @selected_text_color;
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/bullet-symbolic.svg")));
+  -gtk-icon-shadow:
+    0px -1px alpha(@shadow_dark, 0.08),
+    0px 1px alpha(@shadow_dark, 0.08),
+    1px 0px alpha(@shadow_dark, 0.08),
+    -1px 0px alpha(@shadow_dark, 0.08);
+  border-color: @color_700;
+  background-image: none;
+}
+
+radio:checked:disabled {
+  color: @disabled_text_color;
+  -gtk-icon-source: none;
+  border-color: shade(@borders,0.9);
+  background-image: none;
+  background-color: transparent;
+}
+
+radio:only-child {
+  margin: 0;
+}
+
+popover radio.left:dir(rtl) {
+  margin-left: 0;
+  margin-right: 12px;
+}
+
+popover radio.right:dir(ltr) {
+  margin-left: 12px;
+  margin-right: 0;
+}
+
+radio:indeterminate,
+radio:indeterminate:hover {
+  color: @selected_text_color;
+  border-color: @color_700;
+  -gtk-icon-shadow:
+    0px -1px alpha(@shadow_dark, 0.08),
+    0px 1px alpha(@shadow_dark, 0.08),
+    1px 0px alpha(@shadow_dark, 0.08),
+    -1px 0px alpha(@shadow_dark, 0.08);
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+radio:disabled {
+  border-color: @borders;
+  background-image: image(@insensitive_bg_color);
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0);
+}
+
+radio:disabled label,
+radio:disabled {
+  color: @disabled_text_color;
+}
+
+row:selected radio {
+  border-color: @color_600;
+}
+
+.osd radio {
+  color: @osd_button_text_color;
+  text-shadow:
+    -1px 0px alpha(@osd_button_text_color, 0.06),
+    1px 0px alpha(@osd_button_text_color, 0.06),
+    0px 1px alpha(@text-color, 0.15),
+    0px 2px alpha(@osd_button_text_color, 0.06);
+  border-color: alpha(@borders_dark,0.7);
+  background-color: transparent;
+  background-image: image(shade(@osd_button_color,1.02));
+  background-clip: padding-box;
+  box-shadow: none;
+  -gtk-icon-shadow: 0 1px @shadows_dark;
+}
+
+.osd radio:hover {
+  color: @osd_button_text_color;
+  text-shadow:
+    -1px 0px alpha(@osd_button_text_color, 0.06),
+    1px 0px alpha(@osd_button_text_color, 0.06),
+    0px 1px alpha(@text-color, 0.15),
+    0px 2px alpha(@osd_button_text_color, 0.06);
+  border-color: alpha(@borders_dark,0.7);
+  background-color: transparent;
+  background-image: image(shade(@osd_button_color,1));
+  background-clip: padding-box;
+  box-shadow: none;
+  -gtk-icon-shadow: 0 1px @shadows_dark;
+}
+
+.osd radio:active {
+  color: @selected_text_color;
+  border-color: alpha(@borders_dark,0.7);
+  background-color: transparent;
+  background-image: image(shade(@osd_button_color,0.9));
+  background-clip: padding-box;
+  box-shadow: none;
+  text-shadow:
+    -0.2px 0px alpha(@selected_text_color, 0.2),
+    0.2px 0px alpha(@selected_text_color, 0.2),
+    0px 0.2px alpha(@selected_text_color, 0.4),
+    0px -0.2px alpha(@selected_text_color, 0.4),
+    0px -1px alpha(@selected_text_shadow_color, 0.12),
+    0px 1px alpha(@selected_text_shadow_color, 0.12),
+    1px 0px alpha(@selected_text_shadow_color, 0.12),
+    -1px 0px alpha(@selected_text_shadow_color, 0.12);
+  -gtk-icon-shadow: none;
+  box-shadow: none;
+}
+
+.osd radio:disabled {
+  color: @disabled_text_color;
+  border-color: alpha(@borders_dark,0.7);
+  background-color: transparent;
+  background-image: image(alpha(@osd_button_color,0.7));
+  background-clip: padding-box;
+  box-shadow: none;
+  -gtk-icon-shadow: none;
+}
+
+popover radio,
+popover radio:hover,
+popover radio checked:hover,
+popover radio:disabled {
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/Null.svg")));
+  color: transparent;
+  background-image: none;
+  box-shadow: none;
+  border-radius: 9999px;
+  background-color: alpha(@button_color,0.4);
+  border-color: transparent;
+  -gtk-icon-shadow: none;
+  min-height: 14px;
+  min-width: 14px;
+}
+
+popover radio:checked,
+popover radio:active {
+  color: @text_color;
+  background-image: none;
+  box-shadow: none;
+  border-radius: 9999px;
+  -gtk-icon-shadow: none;
+  background-color: alpha(@button_color,0.4);
+  border-color: transparent;
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/bullet-symbolic.svg")));
+}
+
+popover radio:hover:checked {
+  color: @selected_text_color;
+  background-image: none;
+  box-shadow: none;
+  -gtk-icon-shadow: 0 1px alpha(@shadow_dark,0.6);
+  background-color: alpha(@button_color,0.4);
+  border-color: transparent;
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/bullet-symbolic.svg")));
+}
+
+menu menuitem radio checked:hover,
+menu menuitem radio,
+menu menuitem radio:hover,
+menu menuitem radio:disabled {
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/Null.svg")));
+  color: transparent;
+  background-image: none;
+  box-shadow: none;
+  border-radius: 9999px;
+  background-color: alpha(@button_color,0.4);
+  border-color: transparent;
+  -gtk-icon-shadow: none;
+  min-height: 14px;
+  min-width: 14px;
+}
+
+menu menuitem radio:checked,
+menu menuitem radio:active {
+  color: @text_color;
+  background-image: none;
+  box-shadow: none;
+  background-color: alpha(@button_color,0.4);
+  border-color: transparent;
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/bullet-symbolic.svg")));
+}
+
+menu menuitem radio:checked:hover {
+  color: @selected_text_color;
+  background-image: none;
+  box-shadow: none;
+  background-color: alpha(@button_color,0.4);
+  border-color: transparent;
+  -gtk-icon-shadow: 0 1px alpha(@shadow_dark,0.6);
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/bullet-symbolic.svg")));
+}
+
+treeview.view radio:indeterminate:selected,
+radio:indeterminate {
+  -gtk-icon-transform: scale(1.0);
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/list-remove-symbolic.svg")));
+}
+
+radio:not(:indeterminate):not(:checked):active:not(:backdrop) {
+  -gtk-icon-transform: scale(0);
+}
+
+radio:active {
+  -gtk-icon-transform: scale(0, 1);
+}
+
+menu menuitem radio:checked:not(:backdrop),
+menu menuitem radio:indeterminate:not(:backdrop) {
+  transition: none;
+}
+
+treeview.view radio:selected:focus,
+treeview.view radio:selected {
+  color: @selected_text_color;
+  border-color: @color_800;
+}
+
+treeview.view radio:selected:disabled {
+  color: @disabled_text_color;
+}
+
+check,
+check:hover {
+  border: 1px solid;
+  border-radius: 4px;
+  color: alpha(@text_color,0.9);
+  margin: 0 6px;
+  min-height: 14px;
+  min-width: 14px;
+  border-color: shade(@borders,0.9);
+  text-shadow: 0 1px alpha(@shadows_light, 0.769231);
+  -gtk-icon-shadow: 0 1px alpha(@shadows_light, 0.769231);
+  background-image: none;
+  -gtk-icon-shadow: none;
+  -gtk-icon-source: none;
+}
+
+check:indeterminate,
+check:indeterminate:hover,
+check:checked:selected,
+check:checked:selected:hover,
+check:checked:hover,
+check:hover:checked,
+check:checked,
+check:active {
+  color: @selected_text_color;
+  border-color: @color_600;
+  background-color: @color_600;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: 0 1px @color_1000;
+}
+
+check:only-child {
+  margin: 0;
+}
+
+popover check.left:dir(rtl) {
+  margin-left: 12px;
+  margin-right: 0px;
+}
+
+popover check.right:dir(ltr) {
+  margin-left: 0px;
+  margin-right: 0px;
+}
+
+check:checked:disabled,
+check:disabled {
+  border-color: shade(@borders,0.9);
+  background-image: image(@insensitive_bg_color);
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0);
+}
+
+check:disabled label, check:disabled {
+  color: rgba(255,255,255,0.5);
+}
+
+check:checked:selected,
+check:checked:selected:hover,
+check:checked:hover,
+check:hover:checked,
+check:hover:selected,
+check:checked,
+check:active {
+  color: @selected_text_color;
+  border-color: @color_700;
+  background-color: @color_600;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: 0 1px alpha(@shadows_dark,0.8);
+  -gtk-icon-transform: scale(0.9,1);
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/object-select-symbolic.svg")));
+}
+
+check:indeterminate,
+check:indeterminate:hover {
+  color: @selected_text_color;
+  border-color: @color_600;
+  background-color: @color_600;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: 0 1px @color_1000;
+  -gtk-icon-transform: scale(0.9,1);
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/list-remove-symbolic.svg")));
+}
+
+menu menuitem check:checked:not(:backdrop),
+menu menuitem check:indeterminate:not(:backdrop) {
+  transition: none;
+}
+
+treeview.view check:selected:focus,
+treeview.view check:selected {
+  color: @selected_text_color;
+  border-color: @color_800;
+}
+
+treeview.view check:selected:disabled {
+  color: @disabled_text_color;
+}
+
+row:selected check {
+  border-color: @color_800;
+}
+
+.osd check:active {
+  color: @selected_text_color;
+  border-color: alpha(@borders_dark,0.7);
+  background-color: transparent;
+  background-image: image(shade(@osd_button_color,0.9));
+  background-clip: padding-box;
+  box-shadow: none;
+  text-shadow:
+    -0.2px 0px alpha(@selected_text_color, 0.2),
+    0.2px 0px alpha(@selected_text_color, 0.2),
+    0px 0.2px alpha(@selected_text_color, 0.4),
+    0px -0.2px alpha(@selected_text_color, 0.4),
+    0px -1px alpha(@selected_text_shadow_color, 0.12),
+    0px 1px alpha(@selected_text_shadow_color, 0.12),
+    1px 0px alpha(@selected_text_shadow_color, 0.12),
+    -1px 0px alpha(@selected_text_shadow_color, 0.12);
+  -gtk-icon-shadow: none;
+  box-shadow: none;
+}
+
+.osd check:disabled {
+  color: @disabled_text_color;
+  text-shadow:
+    -0.2px 0px alpha(@disabled_text_color, 0.2),
+    0.2px 0px alpha(@disabled_text_color, 0.2),
+    0px 0.2px alpha(@disabled_text_color, 0.2),
+    0px -0.2px alpha(@disabled_text_color, 0.2),
+    0px -1px alpha(@disabled_text_shadow_color, 0.12),
+    0px 1px alpha(@disabled_text_shadow_color, 0.12),
+    1px 0px alpha(@disabled_text_shadow_color, 0.12),
+    -1px 0px alpha(@disabled_text_shadow_color, 0.12);
+  border-color: alpha(@borders_dark,0.7);
+  background-color: transparent;
+  background-image: image(alpha(@osd_button_color,0.7));
+  background-clip: padding-box;
+  box-shadow: none;
+  -gtk-icon-shadow: none;
+}
+
+popover check,
+popover check:hover,
+popover check:checked:hover,
+popover check:disabled {
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/Null.svg")));
+  color: transparent;
+  background-image: none;
+  box-shadow: none;
+  border-radius: 4px;
+  background-color: alpha(@button_color,0.4);
+  border-color: transparent;
+  -gtk-icon-shadow: none;
+  min-height: 14px;
+  min-width: 14px;
+}
+
+popover check:checked,
+popover check:active {
+  color: @text_color;
+  background-image: none;
+  box-shadow: none;
+  background-color: alpha(@button_color,0.4);
+  border-color: transparent;
+  -gtk-icon-shadow: none;
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/object-select-symbolic.svg")));
+}
+
+popover check:hover:checked {
+  color: @selected_text_color;
+  background-image: none;
+  box-shadow: none;
+  background-color: alpha(@button_color,0.4);
+  border-color: transparent;
+  -gtk-icon-shadow: 0 1px alpha(@shadows_dark,0.8);
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/object-select-symbolic.svg")));
+}
+
+menu menuitem check:checked:hover,
+menu menuitem check,
+menu menuitem check:hover,
+menu menuitem check:disabled {
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/Null.svg")));
+  color: transparent;
+  background-image: none;
+  box-shadow: none;
+  border-radius: 4px;
+  background-color: alpha(@button_color,0.4);
+  border-color: transparent;
+  -gtk-icon-shadow: none;
+  min-height: 14px;
+  min-width: 14px;
+}
+
+menu menuitem check:checked,
+menu menuitem check:active {
+  color: @text_color;
+  background-image: none;
+  box-shadow: none;
+  -gtk-icon-shadow: none;
+  background-color: alpha(@button_color,0.4);
+  border-color: transparent;
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/object-select-symbolic.svg")));
+}
+
+menu menuitem check:hover:checked {
+  color: @selected_text_color;
+  background-image: none;
+  box-shadow: none;
+  -gtk-icon-shadow: 0 1px alpha(@shadows_dark,0.8);
+  background-color: alpha(@button_color,0.4);
+  border-color: transparent;
+  -gtk-icon-source: image(-gtk-recolor(url("global-graphics/object-select-symbolic.svg")));
+}
