@@ -2,6 +2,65 @@
 
 [Back to the project](../README.md)
 
+## Commits and versioning
+
+### One change per commit
+
+1. Check the current branch, working tree, staged changes and recent history.
+   Keep unrelated work intact. Use a dedicated branch for experiments.
+2. Commit each complete, verified change separately. Include its tests,
+   relevant documentation and generated files. Split stages that can be
+   reviewed and reverted independently. Keep local settings, handoff notes,
+   backups and temporary previews out of Git.
+3. Use an English Conventional Commit subject with an imperative verb and
+   a scope, for example `fix(gtk3): clarify Whisker search focus`. Explain
+   non-obvious decisions in the body. Record the checks run and their
+   results in the commit body or review notes.
+4. Stage explicit paths or hunks. Review `git diff --cached` and run
+   `git diff --cached --check`. Test the staged change in isolation if
+   other edits are present. Verify shared visual changes in Light and Dark,
+   including the affected interaction at 1× and 2×. Resolve failures before
+   committing. Inspect the resulting commit and remaining working tree.
+5. Preserve individual commits when integrating work. Avoid force pushes
+   and correct published history with a new commit or a revert.
+
+### Choosing a release number
+
+Review all changes since the last published theme tag. Use the highest
+applicable increment and reset lower components to zero.
+
+| Increment | When to use it | Example |
+| --- | --- | --- |
+| Patch | Compatible fixes and visual refinements | Improve menu contrast |
+| Minor | New features that preserve existing setups | Add support for another desktop component |
+| Major | Changes that break existing installations or require migration | Rename installed theme directories |
+
+Documentation and test maintenance alone do not require a theme release.
+Version the theme, wallpapers and design tokens independently. Use
+`X.Y.Z` in the theme documentation and store fields and `vX.Y.Z` for the
+annotated Git tag. Never move a published tag or replace a published
+package with different contents under the same version.
+
+### Release checklist
+
+- Review the commit range and confirm the target version is unused.
+  Update the latest highlights in the README, the installation guide and
+  the [changelog](../CHANGELOG.md). Use the Mexico City release date.
+- Follow [Build and verify](#build-and-verify). Compare two clean builds
+  byte for byte. Extract both packages into an isolated home and test each
+  variant at 1× and 2×. Run the GTK 4 and Qt 6 checks separately. Verify
+  the generated manifests, both archives and their checksums. Keep the
+  published archives and their checksum file intact between releases.
+- Group the release notes, version references and distribution files in
+  `chore(release): prepare vX.Y.Z`. Rebuild from that commit and compare
+  the results before tagging. Keep preparation, pushing and publishing
+  separate so each can be reviewed.
+- At publication, point the annotated tag at the verified release commit.
+  Confirm the remote target, publish both archives and `SHA256SUMS`, then
+  download the public assets and compare them with the verified files.
+  For store uploads, append `-vX.Y.Z` before `.tar.xz` and match both file
+  versions to the listing. Verify the active downloads on each storefront.
+
 ## Build and verify
 
 Run the commands from the repository root. Use Python 3 with LZMA support. The packaging
