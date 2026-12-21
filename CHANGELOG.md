@@ -2,6 +2,13 @@
 
 Each version links to its GitHub release and downloads. Dates use Mexico City time.
 
+## [1.2.3](https://github.com/devlcp/duna-teal-xfce/releases/tag/v1.2.3) - 2026-12-21
+
+### Whisker Menu
+
+- Added a teal background and a 1 px outline to Whisker Menu buttons on hover in Light and Dark.
+- Kept the solid selection color when the pointer moves over a selected or pressed button.
+
 ## [1.2.2](https://github.com/devlcp/duna-teal-xfce/releases/tag/v1.2.2) - 2026-12-20
 
 ### GTK 4

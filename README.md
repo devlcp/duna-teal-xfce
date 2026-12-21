@@ -31,9 +31,9 @@ The previews use Papirus icons, Noto Sans and [optional wallpapers](#wallpapers)
 
 </details>
 
-## What's new in 1.2.2
+## What's new in 1.2.3
 
-GTK 4 highlights selected text, rows and files in teal. Its window buttons now match GTK 3, and linked buttons follow right-to-left layouts. Vertical Xfce panels give the clock more room and mark the active task along its left edge.
+Whisker Menu now shows a teal tint and a thin outline when you hover over a category in Light or Dark. The selected category keeps its solid teal background, so you can see which category is open as you browse.
 
 [View full changelog](CHANGELOG.md)
 
