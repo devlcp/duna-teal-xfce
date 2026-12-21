@@ -1,11 +1,5 @@
 # vim:set ft=gtkrc ts=2 sw=2 sts=2 ai et:
 
-# Use Murrine for labels and combo text to avoid the white text shadow
-# without replacing the pixmap engine that draws button faces and focus.
-style "dark_control_label" {
-  engine "murrine" {}
-}
-widget_class "*<GtkButton>*<GtkLabel>" style "dark_control_label"
-
-widget_class "*<GtkMenuItem>*<GtkLabel>" style "dark_control_label"
-widget_class "*<GtkComboBox>*<GtkCellView>" style "dark_control_label"
+# Reuse the shared label style on dark menu and combo backgrounds.
+widget_class "*<GtkMenuItem>*<GtkLabel>" style "control_label"
+widget_class "*<GtkComboBox>*<GtkCellView>" style "control_label"

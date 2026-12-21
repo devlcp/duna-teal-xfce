@@ -12,25 +12,25 @@
 # order to not mess up the dark theme.
 
 # Text/base
-gtk-color-scheme = "text_color:#524b41\nbase_color:#EDECE8"
+gtk-color-scheme = "text_color:#3d372f\nbase_color:#e2e0db"
 # Foreground/background
-gtk-color-scheme = "fg_color:#524b41\nbg_color:#E2E0DB"
+gtk-color-scheme = "fg_color:#3d372f\nbg_color:#d6d2cb"
 # Selected foreground/background
-gtk-color-scheme = "selected_fg_color:#ffffff\nselected_bg_color:#3f6b75"
+gtk-color-scheme = "selected_fg_color:#e2e0db\nselected_bg_color:#3a6570"
 # Insensitive foreground/background
-gtk-color-scheme = "insensitive_fg_color:#898989\ninsensitive_bg_color:#d2d0cb"
-gtk-color-scheme = "button_disabled_color:#605d58"
+gtk-color-scheme = "insensitive_fg_color:#777166\ninsensitive_bg_color:#d2d0cb"
+gtk-color-scheme = "button_disabled_color:#57534c"
 # Fields and the Qt GTK 2 palette
-gtk-color-scheme = "field_disabled_color:#696863\nfield_palette_ink:#211d19"
+gtk-color-scheme = "field_disabled_color:#57534c\nfield_palette_ink:#080603"
 # Menus
-gtk-color-scheme = "menu_color:#EDECE8"
-gtk-color-scheme = "menu_disabled_color:#696863"
+gtk-color-scheme = "menu_color:#e2e0db"
+gtk-color-scheme = "menu_disabled_color:#57534c"
 # Links
 gtk-color-scheme = "link_color:#2a76c6\nvisited_link_color:#215d9c"
 # Treeview headers
 gtk-color-scheme = "column_header_color:#979a9b\nhover_column_header_color:#636769"
 # Window decoration
-gtk-color-scheme = "window_color:#f4f4f4"
+gtk-color-scheme = "window_color:#d6d2cb"
 # Tooltips
 gtk-color-scheme = "tooltip_fg_color:#ffffff\ntooltip_bg_color:#343434"
 

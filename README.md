@@ -112,7 +112,7 @@ These are the backgrounds shown in the Xfce screenshots above.
 ## Compatibility
 
 - GTK 2 applications need the Pixmap and Adwaita engines.
-- Dark also uses Murrine for GTK 2 button labels, menu labels and combo box text.
+- Both variants use Murrine for GTK 2 button labels. Dark also uses it for menu labels and combo box text.
 - GTK 3 and GTK 4 packages keep the chosen palette even when an application requests the dark stylesheet. Applications with their own styling, including some libadwaita apps, may look different.
 - Frame shadows require compositing and frame shadows to be enabled in **Window Manager Tweaks**.
 
@@ -135,7 +135,7 @@ Open Whisker Menu settings and choose a symbolic icon that follows the panel tex
 <details>
 <summary>GTK 2 applications show theme engine warnings</summary>
 
-Check which engine the warning names. Install the missing Pixmap, Adwaita or Murrine engine from your distribution’s repositories, then reopen the application. A missing Murrine engine can also leave a white shadow behind disabled text in Dark.
+Check which engine the warning names. Install the missing Pixmap, Adwaita or Murrine engine from your distribution’s repositories, then reopen the application. A missing Murrine engine can also leave a white shadow behind disabled text.
 
 </details>
 

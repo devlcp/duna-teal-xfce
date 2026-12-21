@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from package import files_for
-from test_contrast import ratio
+from test_contrast import palette, ratio
 
 
 class GtkStyle(unittest.TestCase):
@@ -38,6 +38,10 @@ class GtkStyle(unittest.TestCase):
         button = QPushButton("OK", dialog)
         button.resize(85, 32)
         accent = "#8fb3bc" if name.endswith("Dark") else "#3a6570"
+        mode = "dark" if name.endswith("Dark") else "light"
+        gtk3 = palette(f"gtk-3.0/theme-colors/colors-{mode}.css")
+        faces = {"normal": gtk3("button_color"), "hover": gtk3("button_hover"),
+                 "disabled": gtk3("insensitive_bg_color")}
         for default in (False, True):
             button.setAutoDefault(default)
             button.setDefault(default)
@@ -53,18 +57,22 @@ class GtkStyle(unittest.TestCase):
                         self.assertLessEqual(max(abs(a - b) for a, b in zip(left, right)), 5)
                     if state == "normal":
                         self.assertEqual(image.pixelColor(42, 0).name() == accent, default)
-                    if state in ("normal", "disabled"):
-                        # The GTK 2 style can paint a different color than QPalette.
-                        background = image.pixelColor(12, 16).name()
-                        ink = max((image.pixelColor(x, y).name()
-                                   for x in range(24, 61) for y in range(6, 26)),
-                                  key=lambda color: ratio(color, background))
-                        contrast = ratio(ink, background)
-                        if state == "normal":
-                            enabled_contrast = contrast
-                        else:
-                            self.assertGreaterEqual(contrast, 4.5)
-                            self.assertLess(contrast, enabled_contrast)
+                    face = image.pixelColor(12, 16).name()
+                    self.assertEqual(face, image.pixelColor(12, 6).name())
+                    if state == "pressed":
+                        self.assertNotIn(face, faces.values())
+                    else:
+                        self.assertEqual(face, faces[state])
+                    # The GTK 2 style can paint a different color than QPalette.
+                    ink = max((image.pixelColor(x, y).name()
+                               for x in range(24, 61) for y in range(6, 26)),
+                              key=lambda color: ratio(color, face))
+                    contrast = ratio(ink, face)
+                    self.assertGreaterEqual(contrast, 4.5)
+                    if state == "normal":
+                        enabled_contrast = contrast
+                    elif state == "disabled":
+                        self.assertLess(contrast, enabled_contrast)
 
     def test_disabled_choices(self):
         from PyQt6.QtCore import Qt
@@ -92,6 +100,31 @@ class GtkStyle(unittest.TestCase):
                             for y in range(6, 26) for x in range(24, 100))
                     self.assertGreaterEqual(max(ratio(c, bg) for c in text), 4.5)
             self.assertEqual(len(renders), 3 if cls is QCheckBox else 2)
+
+    def test_entry_tiles(self):
+        from PyQt6.QtGui import QImage
+
+        mode = "dark" if self.name.endswith("Dark") else "light"
+        color = palette(f"gtk-3.0/theme-colors/colors-{mode}.css")
+        assets = Path.home() / ".themes" / self.name / "gtk-2.0" / "assets"
+        for prefix in ("", "notebook-"):
+            for part in ("", "combo-entry-ltr-", "combo-entry-rtl-"):
+                for suffix in ("", "-active", "-insensitive"):
+                    path = assets / f"{prefix}{part}entry{suffix}.png"
+                    with self.subTest(tile=path.name):
+                        image = QImage(str(path))
+                        self.assertFalse(image.isNull())
+                        x, y = image.width() // 2, image.height() // 2
+                        background = "entry-background"
+                        if suffix == "-insensitive":
+                            background += suffix
+                        fill = QImage(str(assets / f"{background}.png"))
+                        self.assertFalse(fill.isNull())
+                        self.assertEqual(image.pixelColor(x, y), fill.pixelColor(0, 0))
+                        if suffix != "-insensitive":
+                            self.assertEqual(image.pixelColor(x, y).name(), color("theme_base_color"))
+                        if suffix == "-active":
+                            self.assertEqual(image.pixelColor(x, 0).name(), color("control_focus"))
 
     def test_field_contrast(self):
         from PyQt6.QtWidgets import QComboBox, QLineEdit, QSpinBox

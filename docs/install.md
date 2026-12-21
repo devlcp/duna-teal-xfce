@@ -54,9 +54,9 @@ disable that override to follow the selected palette. Icons, fonts, panel layout
 and compositor settings remain under your control. Frame shadows require the
 XFWM compositor and frame shadows to be enabled in Window Manager Tweaks.
 
-Legacy GTK 2 applications need the Pixmap and Adwaita engines. Dark also uses
-Murrine for button labels, menu labels and combo box text. Without Murrine,
-GTK 2 may warn and draw a white shadow behind disabled text.
+Legacy GTK 2 applications need the Pixmap and Adwaita engines. Both variants use
+Murrine for button labels. Dark also uses it for menus and combo boxes.
+Without Murrine, GTK 2 may warn and draw a white shadow behind disabled text.
 
 Qt 6 applications using qt6gtk2 can show a short filled segment at 0%.
 The style draws the same minimum width for several low values.

@@ -216,6 +216,13 @@ action, a destructive action and a suggested action.
 
 ## GTK 2 and Qt 6 dialog buttons
 
+Run `python3 -B tools/gtk2_controls.py` with Pycairo to regenerate the
+flat button, entry, combo and spin control PNGs in both asset directories.
+The package builder uses the checked-in PNGs. Keep the fixed borders in
+`main.rc` in sync with the tiles. Joined fields have square inner edges
+and mirrored corners in right-to-left layouts. Light uses a slightly
+lighter disabled edit background than disabled buttons to keep Qt text legible.
+
 The GTK 2 pixmap engine draws the default button underlay before the
 normal button face. Keep the `buttondefault` rule above the general box
 rules in `gtk-2.0/main.rc`. The 14 × 14 px underlay has a 3.25 px corner
@@ -225,10 +232,10 @@ Run `python3 -B tools/check_qt6.py` in an X11 session with PyQt6, the
 Qt 6 GTK 2 style and the GTK 2 Pixmap engine. It renders the source
 variants in temporary home directories. It checks default and ordinary
 buttons in normal, hovered, pressed and disabled states.
-The Dark check measures rendered text against the button face, with a target
-of at least 4.5:1 for disabled text and higher contrast for enabled text.
-Dark uses Murrine for button labels, menu labels and combo box text to
-avoid the white shadow behind disabled text.
+The checks compare flat button fills with GTK 3 and require at least 4.5:1
+for the rendered label in every state. Both variants use Murrine for
+button labels to avoid a white shadow behind disabled text. Dark also
+uses it for menu labels and combo box text.
 
 ### Disabled buttons, checkboxes and radio buttons
 
