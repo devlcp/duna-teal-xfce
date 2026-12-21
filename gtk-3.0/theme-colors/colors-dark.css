@@ -1,50 +1,49 @@
-/*((((((((( defining text-colors in all states )))))))))))))*/
-
+/* Actions, input and calendar hints */
 @define-color flat_suggested #a6d1da;
 @define-color flat_destructive #ffb5ad;
 @define-color placeholder_text_color #aea89e;
 @define-color calendar_other #a59e93;
 @define-color field_error #ffaca1;
 @define-color field_warning #ffce83;
+
+/* Text and selection */
 @define-color text_color #e2e0db;
 @define-color text_shadow_color #272523;
-/**/
 @define-color selected_text_color #e2e0db;
 @define-color selected_text_shadow_color #272523;
-/**/
 @define-color disabled_control_text #b5afa5;
-@define-color disabled_text_color #948c80;/*#8b8b8b;*/
+@define-color disabled_text_color #948c80;
 @define-color disabled_text_shadow_color #292825;
-/**/
+
+/* Sidebar and on-screen display */
 @define-color sidebar_text_color #c8c8c8;
 @define-color sidebar_text_shadow_color #272523;
-/**/
 @define-color sidebar_selected_text_color #e2e0db;
 @define-color sidebar_selected_text_shadow_color #272523;
-/**/
 @define-color osd_button_text_color #e2e0db;
-/**/
+
+/* Header bars and model buttons */
 @define-color headerbar_text_color #e2e0db;
 @define-color headerbar_text_shadow_color #272523;
 @define-color headerbar_selected_text_color #e2e0db;
 @define-color headerbar_selected_text_shadow_color #272523;
-/**/
 @define-color hb_button_text_color #e2e0db;
 @define-color hb_button_text_shadow_color #272523;
-/**/
 @define-color hb_pathbar_button_text_color #e2e0db;
 @define-color hb_pathbar_button_text_color_shadow_color #272523;
 @define-color hb_pathbar_button_selected_text_color #e2e0db;
 @define-color hb_pathbar_button_selected_text_color_shadow_color #272523;
 @define-color modelbutton_selected_text_color #e2e0db;
 @define-color modelbutton_selected_text_color_shadow_color #272523;
-/*colors on buttons*/
+
+/* Button surfaces */
 @define-color button_color #524e46;
 @define-color hd_pathbar_bg #45423e;
 @define-color hd_pathbar_selected_bg transparent;
 @define-color headerbar_button_color #45423e;
 @define-color osd_button_color #524e46;
-/*color-accents*/
+
+/* Accents and indicators */
 @define-color color_accent #4e646a;
 @define-color color_accent_2 #534f48;
 @define-color color_accent_3 #4e646a;
@@ -54,87 +53,66 @@
 @define-color rad_chk_unchecked_bg_bottom #4a4a4a;
 @define-color rad_chk_bg #4e646a;
 @define-color modelbutton_bg #4e646a;
-/**/
+
+/* Header surfaces and shadows */
 @define-color headerbar_color #45423e;
 @define-color headerbar_selected_accent_color #48443e;
-/**/
 @define-color shadows_light #ffffff;
 @define-color shadows_dark #000000;
-/**/
+
+/* Menus and sidebar */
 @define-color menu_disabled_fg #aaa49a;
 @define-color menu_bg_solid_color #33302b;
 @define-color menu_bg_color rgba(51,48,43,0.99);
 @define-color sidebar_bg_color rgba(60,56,50,0.985);
-/*text color for entries, views and content in general*/ 
+
+/* Application text */
 @define-color theme_text_color #e2e0db;
 @define-color theme_fg_color #e2e0db;
+
+/* Xfce panel */
 @define-color xfce_panel_bg_color #312E2B;
 @define-color panel_active #41585e;
 @define-color panel_indicator #91c9ce;
 @define-color panel_launcher transparent;
 @define-color panel_launcher_hover @panel_active;
-/*
-widget base background color */
-@define-color base_bg_color rgba(64,60,54,0.99);/*474541*/
+
+/* Window and content surfaces */
+@define-color base_bg_color rgba(64,60,54,0.99);
 @define-color theme_bg_color #403e3a;
 @define-color osd_bg_color #312e2b;
- /*
-text widgets and the like base background color */
-@define-color theme_base_color #37342e;/*#35312e;*//*#ffffff;*/
-/*
-base background color of selections @color_600 */
-@define-color theme_selected_bg_color @color_600;
+@define-color theme_base_color #37342e;
 
-/*text/foreground color of selections */
+/* Selection and disabled controls */
+@define-color theme_selected_bg_color @color_600;
 @define-color theme_selected_fg_color #e2e0db;
-/*
-base background color of insensitive widgets */
 @define-color insensitive_bg_color #33312d;
-/*
-text foreground color of insensitive widgets */
 @define-color insensitive_fg_color @disabled_text_color;
-/*
-insensitive text widgets and the like base background color */
 @define-color insensitive_base_color #45423e;
-/*
-widget text/foreground color on backdrop windows */
+
+/* Inactive windows */
 @define-color theme_unfocused_fg_color @disabled_text_color;
-/*
-text color for entries, views and content in general on backdrop windows */
 @define-color theme_unfocused_text_color #bcbcbc;
-/*
-widget base background color on backdrop windows */
 @define-color theme_unfocused_bg_color #403e3a;
-/*
-text widgets and the like base background color on backdrop windows */
 @define-color theme_unfocused_base_color #312e2b;
-/*
-base background color of selections on backdrop windows */
 @define-color theme_unfocused_selected_bg_color @color_600;
-/*
-text/foreground color of selections on backdrop windows */
 @define-color theme_unfocused_selected_fg_color #e2e0db;
-/*
-insensitive color on backdrop windows*/
 @define-color unfocused_insensitive_color #625e58;
-/*
-widgets main borders color */
+
+/* Borders */
 @define-color borders #33312c;
 @define-color borders_light #33312c;
 @define-color borders_dark #1d1c1a;
-/*
-widgets main borders color on backdrop windows */
 @define-color unfocused_borders #1d1c1a;
-/*
-these are pretty self explicative */
+
+/* Status and feedback */
 @define-color drop_color #4e9a06;
 @define-color color_destructive #e54939;
 @define-color warning_color #f57900;
 @define-color error_color @color_destructive;
 @define-color success_color #26ab62;
-/*
-these colors are exported for the window manager and shouldn't be used in applications,
-read if you used those and something break with a version upgrade you're on your own... */
+
+/* Window manager exports */
 @define-color wm_title #ffffff;
 @define-color wm_unfocused_title @disabled_text_color;
 @define-color wm_highlight rgba(0,0,0,0);
@@ -148,6 +126,8 @@ read if you used those and something break with a version upgrade you're on your
 @define-color wm_button_active_color_a #363431;
 @define-color wm_button_active_color_b #393732;
 @define-color wm_button_active_color_c #3a3835;
+
+/* Content and control states */
 @define-color content_view_bg #45423e;
 @define-color control_focus #8fb3bc;
 @define-color progress_track #56524c;
