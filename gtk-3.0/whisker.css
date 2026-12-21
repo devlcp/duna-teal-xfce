@@ -60,9 +60,9 @@ window#whiskermenu-window decoration,
 }
 
 #whiskermenu-window button:hover {
-  background-color: alpha(@color_accent, 0.16);
+  background-color: @panel_active;
   background-image: none;
-  border-color: transparent;
+  border-color: alpha(@control_focus, 0.65);
   color: @text_color;
   box-shadow: none;
 }

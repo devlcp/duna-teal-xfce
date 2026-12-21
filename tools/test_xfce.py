@@ -176,6 +176,17 @@ class Desktop(unittest.TestCase):
         self.window.show_all()
         return view
 
+    def test_whisker_category_hover(self):
+        self.window.set_name("whiskermenu-window")
+        category = Gtk.ToggleButton(label="Accessories")
+        self.window.add(category)
+        hover = Gtk.StateFlags.PRELIGHT
+        self.check_color(category, "color_600", state=hover | Gtk.StateFlags.CHECKED)
+        self.check_color(category, "color_600", state=hover | Gtk.StateFlags.ACTIVE)
+        ctx = category.get_style_context()
+        self.check_color(category, "panel_active", state=hover)
+        self.assertGreater(ctx.get_property("border-color", hover).alpha, 0.5)
+
     def test_thunar_icon_hover(self):
         view = self.thunar_icon_view()
         ctx = view.get_style_context()
