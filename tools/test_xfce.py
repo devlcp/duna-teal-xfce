@@ -187,6 +187,27 @@ class Desktop(unittest.TestCase):
         self.check_color(category, "panel_active", state=hover)
         self.assertGreater(ctx.get_property("border-color", hover).alpha, 0.5)
 
+    def test_whisker_application_list(self):
+        self.window.set_name("whiskermenu-window")
+        box = Gtk.Box()
+        self.window.add(box)
+        hover = Gtk.StateFlags.PRELIGHT
+        selected = Gtk.StateFlags.SELECTED
+        for view in (Gtk.TreeView(), Gtk.IconView()):
+            box.add(view)
+            with self.subTest(view=type(view).__name__):
+                self.check_color(view, "panel_active", state=hover)
+                for state in (selected, selected | hover):
+                    self.check_color(view, "color_600", state=state)
+                    self.check_color(view, "selected_text_color", "color", state)
+
+    def test_whisker_search(self):
+        self.window.set_name("whiskermenu-window")
+        search = Gtk.SearchEntry()
+        self.window.add(search)
+        self.check_color(search, "control_focus", "border-color", Gtk.StateFlags.FOCUSED)
+        self.check_color(search, "theme_base_color", state=Gtk.StateFlags.FOCUSED)
+
     def test_thunar_icon_hover(self):
         view = self.thunar_icon_view()
         ctx = view.get_style_context()
