@@ -153,6 +153,10 @@ class Controls(unittest.TestCase):
                 self.assertIn("popover > contents {", css)
                 # GTK propagates focus-visible to the focused widget's ancestors.
                 self.assertNotRegex(css, r"(?m)^:focus-visible\s*[,\{]")
+                # The notebook must override the generic ring while keeping tab focus.
+                self.assertIn("notebook:focus:focus-visible { outline: none; }", css)
+                self.assertIn("notebook:focus > header > tabs > tab:checked {\n"
+                              "  outline: 1px solid @theme_selected_fg_color;", css)
                 for selector in (":focus:focus-visible", "entry:focus-within",
                                  "tab:checked", "modelbutton:hover"):
                     self.assertIn(selector, css)

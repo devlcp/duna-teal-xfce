@@ -271,7 +271,7 @@ notebook > header > tabs > tab:hover:not(:checked):not(:disabled) {
   background-image: image(#3a657038);
   box-shadow: inset 0 0 0 1px #3a65708c;
 }
-notebook:focus { outline: none; }
+notebook:focus:focus-visible { outline: none; }
 notebook:focus > header > tabs > tab:checked {
   outline: 1px solid @theme_selected_fg_color;
   outline-offset: -3px;

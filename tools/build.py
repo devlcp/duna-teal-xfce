@@ -491,7 +491,7 @@ def build_css(tokens, mode):
         f"  background-image: image({focus}38);",
         f"  box-shadow: inset 0 0 0 1px {focus}8c;",
         "}",
-        "notebook:focus { outline: none; }",
+        "notebook:focus:focus-visible { outline: none; }",
         "notebook:focus > header > tabs > tab:checked {",
         "  outline: 1px solid @theme_selected_fg_color;",
         "  outline-offset: -3px;",
