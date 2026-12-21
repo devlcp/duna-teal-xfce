@@ -146,6 +146,14 @@ button.image-button:not(.up):not(.down):not(.titlebutton):not(.flat):not(.sugges
 .inline-toolbar.horizontal > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):last-child {
   border-radius: 0 6px 6px 0;
 }
+.linked.horizontal > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):first-child:dir(rtl),
+.inline-toolbar.horizontal > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):first-child:dir(rtl) {
+  border-radius: 0 6px 6px 0;
+}
+.linked.horizontal > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):last-child:dir(rtl),
+.inline-toolbar.horizontal > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):last-child:dir(rtl) {
+  border-radius: 6px 0 0 6px;
+}
 .linked.vertical > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):first-child,
 .inline-toolbar.vertical > button:not(:only-child):not(.flat):not(.suggested-action):not(.destructive-action):first-child {
   border-radius: 6px 6px 0 0;

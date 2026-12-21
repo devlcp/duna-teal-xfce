@@ -120,6 +120,8 @@ class Controls(unittest.TestCase):
                 for role in ("suggested-action", "destructive-action"):
                     self.assertIn(f"button.text-button:not(.flat).{role}:focus-visible", css)
                 for group in (".linked", ".inline-toolbar"):
+                    for end in ("first", "last"):
+                        self.assertRegex(css, rf"(?m)^{group}[.]horizontal > button.*:{end}-child:dir[(]rtl[)]")
                     for orientation in (".horizontal", ".vertical"):
                         self.assertIn(group + orientation + " > button:not(:only-child)", css)
                     self.assertRegex(css, rf"(?m)^{group} > button[^\n]*:hover:not\(:disabled\)")
