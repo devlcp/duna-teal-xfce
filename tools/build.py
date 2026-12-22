@@ -335,6 +335,14 @@ def build_css(tokens, mode):
         if mode == "light" else
         "0 4px 10px rgba(0,0,0,0.38), 0 1px 3px rgba(0,0,0,0.25)"
     )
+    # Match GTK 3's frame extents in both focus states.
+    dialog_shadow, dialog_backdrop = (
+        ("0 5px 14px rgba(25,22,19,0.22), 0 2px 4px rgba(25,22,19,0.10)",
+         "0 5px 14px rgba(25,22,19,0.07)")
+        if mode == "light" else
+        ("0 5px 14px rgba(0,0,0,0.36), 0 2px 4px rgba(0,0,0,0.20)",
+         "0 5px 14px rgba(0,0,0,0.13)")
+    )
     popup_border = "@borders" if mode == "light" else f"{text}42"
 
     sm = dimension(radius["sm"]["$value"])
@@ -575,6 +583,20 @@ def build_css(tokens, mode):
         "  color: @theme_selected_fg_color;",
         "}",
         "",
+        # Xfwm does not always expose the tiled state for ordinary windows.
+        "window.dialog.csd {",
+        "  border-radius: 9px;",
+        f"  box-shadow: {dialog_shadow}, 0 0 0 1px {focus}7a;",
+        "}",
+        "window.dialog.csd:backdrop {",
+        f"  box-shadow: {dialog_backdrop}, 0 0 0 1px {text}2b;",
+        "}",
+        "window.dialog.csd.maximized, window.dialog.csd.fullscreen,",
+        "window.dialog.csd.tiled, window.dialog.csd.tiled-left, window.dialog.csd.tiled-right,",
+        "window.dialog.csd.tiled-top, window.dialog.csd.tiled-bottom {",
+        "  border-radius: 0;",
+        "  box-shadow: none;",
+        "}",
         "window.dialog > headerbar { padding: 5px 8px; }",
         "window.dialog.message .dialog-vbox > box:first-child { padding: 14px 12px 18px; }",
         "window.dialog.message label.title { font-size: 1.15em; font-weight: bold; }",

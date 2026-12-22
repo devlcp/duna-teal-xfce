@@ -390,6 +390,19 @@ popover.menu modelbutton:hover:not(:disabled) {
   color: @theme_selected_fg_color;
 }
 
+window.dialog.csd {
+  border-radius: 9px;
+  box-shadow: 0 5px 14px rgba(0,0,0,0.36), 0 2px 4px rgba(0,0,0,0.20), 0 0 0 1px #8fb3bc7a;
+}
+window.dialog.csd:backdrop {
+  box-shadow: 0 5px 14px rgba(0,0,0,0.13), 0 0 0 1px #e2e0db2b;
+}
+window.dialog.csd.maximized, window.dialog.csd.fullscreen,
+window.dialog.csd.tiled, window.dialog.csd.tiled-left, window.dialog.csd.tiled-right,
+window.dialog.csd.tiled-top, window.dialog.csd.tiled-bottom {
+  border-radius: 0;
+  box-shadow: none;
+}
 window.dialog > headerbar { padding: 5px 8px; }
 window.dialog.message .dialog-vbox > box:first-child { padding: 14px 12px 18px; }
 window.dialog.message label.title { font-size: 1.15em; font-weight: bold; }

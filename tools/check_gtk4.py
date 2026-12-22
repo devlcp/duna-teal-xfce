@@ -1,4 +1,5 @@
 """Check generated GTK 4 control rules and parser diagnostics."""
+import re
 import unittest
 from contextlib import contextmanager
 from pathlib import Path
@@ -98,6 +99,23 @@ class Controls(unittest.TestCase):
                     count += 1
                     button = button.get_next_sibling()
                 self.assertEqual(count, 3)
+
+    def test_dialog_frames(self):
+        for name in ("gtk.css", "gtk-dark.css"):
+            css = (Path(__file__).resolve().parents[1] / "gtk-4.0" / name).read_text()
+            with self.subTest(name=name):
+                self.assertNotIn("window.csd {", css)
+                for state in ("", ":backdrop"):
+                    selector = "window.dialog.csd" + state + " {"
+                    self.assertIn(selector, css)
+                    rule = css.split(selector, 1)[1].split("}", 1)[0]
+                    self.assertIn("box-shadow: 0 5px 14px", rule)
+                    self.assertIn("0 0 0 1px", rule)
+                for state in ("maximized", "fullscreen", "tiled", "tiled-left",
+                              "tiled-right", "tiled-top", "tiled-bottom"):
+                    selector = "window.dialog.csd." + state
+                    self.assertRegex(css, r"(?m)^.*" + re.escape(selector) +
+                                     r"(?:,| )[^{}]*\{\s*border-radius: 0;\s*box-shadow: none;")
 
     def test_variants(self):
         for name in ("gtk.css", "gtk-dark.css"):

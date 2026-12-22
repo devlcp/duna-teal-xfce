@@ -131,6 +131,12 @@ directories together. Compare normal and maximized windows at 1× and 2×.
 Check symbols on hover, press and keyboard focus. In right-to-left layouts,
 verify the outer corners of linked buttons and the position of window controls.
 
+GTK 4 draws a shadow and a thin outline on client-decorated dialogs.
+Keep the outer blur and offset identical on focus changes. The frame
+disappears when GTK reports maximized, fullscreen or tiled states.
+Xfwm4 can snap windows without setting a GTK tiled class. Keep the rule
+scoped to `window.dialog.csd` so adjacent regular windows meet cleanly.
+
 ### GTK 4 lists and text selection
 
 Use a list, a column view, a multiline editor and an entry in the same window.
