@@ -31,9 +31,9 @@ The previews use Papirus icons, Noto Sans and [optional wallpapers](#wallpapers)
 
 </details>
 
-## What's new in 1.2.4
+## What's new in 1.2.5
 
-In Light and Dark, Whisker Menu now makes it easier to see when the search field has focus and which application is selected. Thunar highlights the destination as you drag files, and GTK 4 shows keyboard focus on the active tab without outlining the entire page.
+In Light and Dark, GTK 2 fields and buttons now match the GTK 3 palettes, unselected tree rows highlight softly on hover, and floating GTK 4 dialogs stand apart from their parent windows. Switches keep their proportions as text grows larger.
 
 [View full changelog](CHANGELOG.md)
 

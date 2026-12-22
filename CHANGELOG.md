@@ -2,6 +2,16 @@
 
 Each version links to its GitHub release and downloads. Dates use Mexico City time.
 
+## [1.2.5](https://github.com/devlcp/duna-teal-xfce/releases/tag/v1.2.5) - 2026-12-22
+
+### Light and Dark
+
+- GTK 2 uses warmer window and field colors, flat buttons and teal focus, with mirrored combo and spin controls. Light drops the disabled text shadow through Murrine.
+- GTK 3 highlights unselected tree rows softly on hover in file choosers and system tools.
+- Floating GTK 4 dialogs have rounded corners, an outline and shadows that follow keyboard focus, while ordinary modal windows stay unchanged.
+- GTK 3 and GTK 4 switches scale with the root font while preserving the minimum track size.
+- The five gallery previews now show the current Light and Dark styles.
+
 ## [1.2.4](https://github.com/devlcp/duna-teal-xfce/releases/tag/v1.2.4) - 2026-12-21
 
 ### Light and Dark

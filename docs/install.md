@@ -1,6 +1,6 @@
 # THEME_NAME
 
-Duna Teal for Xfce 1.2.4 · Maintained by devlcp
+Duna Teal for Xfce 1.2.5 · Maintained by devlcp
 
 An independent adaptation of [Desert-XFCE-4.16 Edition](https://www.xfce-look.org/p/1482698/)
 by [PaulXFCE](https://www.xfce-look.org/member/455718), creator of
@@ -10,8 +10,9 @@ This standalone theme includes GTK 2, GTK 3, GTK 4, XFWM4 and XFCE notifications
 It does not require the source theme or another variant. Its GTK dark entry
 uses the same palette so applications requesting it keep this variant.
 
-Version 1.2.4 clarifies search focus and selection in Whisker Menu, drop
-targets in Thunar and keyboard focus on GTK 4 tabs.
+Version 1.2.5 aligns GTK 2 fields and buttons with the GTK 3 palettes,
+adds soft hover to GTK 3 tree rows and separates floating GTK 4 dialogs
+from their parent windows.
 
 If a two-line clock overlaps at larger text sizes, increase the row size in
 Panel Preferences.
@@ -29,7 +30,7 @@ old window decorations in place.
 ## Install for your account
 
 Run these commands from the download directory. For Xfce-Look or OpenDesktop,
-replace `THEME_NAME.tar.xz` with `THEME_NAME-v1.2.4.tar.xz` in the command below.
+replace `THEME_NAME.tar.xz` with `THEME_NAME-v1.2.5.tar.xz` in the command below.
 If the destination exists, move it aside first to preserve local edits.
 
 ```sh
