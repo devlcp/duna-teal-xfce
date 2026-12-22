@@ -347,6 +347,11 @@ GTK 3 imports `gtk-3.0/indicators.css` directly. The GTK 4 generator embeds
 the same rules and adds symbolic icons. Rebuild with `python3 tools/build.py`
 after editing the shared stylesheet or GTK 4 palette tokens.
 
+Switch sliders use the root font size because GTK 3 suppresses the local
+switch font. The fixed track minimum protects small fonts. Compare active
+and inactive switches beside large labels with both fill and center alignment.
+The slider should stay round, with room for both positions.
+
 The GTK 3 rendering tests cover horizontal and vertical controls, empty
 and full progress bars, and the three checkbox states at normal scale.
 

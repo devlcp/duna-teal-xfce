@@ -38,6 +38,26 @@ class Controls(unittest.TestCase):
                             bar.set_value(3)
                             self.assertEqual(bar.measure(cross, -1).minimum, 6)
 
+    def test_switch_text_scaling(self):
+        settings = Gtk.Settings.get_default()
+        self.addCleanup(settings.set_property, "gtk-font-name",
+                        settings.get_property("gtk-font-name"))
+
+        def measure(points):
+            settings.set_property("gtk-font-name", f"Sans {points}")
+            switch = Gtk.Switch()
+            return tuple(switch.measure(axis, -1).minimum
+                         for axis in (Gtk.Orientation.HORIZONTAL, Gtk.Orientation.VERTICAL))
+
+        for name in ("gtk.css", "gtk-dark.css"):
+            with self.theme(name), self.subTest(name=name):
+                small = measure(9)
+                large = measure(21)
+                self.assertGreaterEqual(small[0], 46)
+                self.assertGreaterEqual(small[1], 28)
+                self.assertGreater(large[1], small[1])
+                self.assertGreaterEqual(large[0] - small[0], 2 * (large[1] - small[1]) - 2)
+
     def test_control_states(self):
         def size(widget):
             return tuple(widget.measure(axis, -1).minimum

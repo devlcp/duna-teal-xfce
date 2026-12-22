@@ -6,19 +6,19 @@
       "sha256": "556c34050c62e2e75d146b0fd6b7854e04c9ddc59e2763a7e847cd2a3298eb16"
     },
     {
-      "bytes": 6309,
+      "bytes": 6483,
       "path": "gtk-3.0/indicators.css",
-      "sha256": "a53c0de1c8cb3841e725195a592cf2e874649459d4fa4b100e32e6abdf1c8b74"
+      "sha256": "2469e05a3b249b96acdae54f064d34bcb266a169f89ba40c9a05699b7a3e7fdb"
     },
     {
-      "bytes": 35090,
+      "bytes": 35264,
       "path": "gtk-4.0/gtk-dark.css",
-      "sha256": "5f0883b5f7ec2a88aa2617a8138976f3611867771eca54b8cc59c3d7cbc357e5"
+      "sha256": "3b4fd128a038644910f92207bb783e52358419cdd41a7ed0b61b5283dbbb8109"
     },
     {
-      "bytes": 34945,
+      "bytes": 35119,
       "path": "gtk-4.0/gtk.css",
-      "sha256": "41f0ad65c1d88a2005a7b7751e511c742a51f83de1b1c74bf3ff61852577b72f"
+      "sha256": "c57f1a9a04dc9f737d6fc6051c7b5f58f529d352d427528509963750d88c34b4"
     },
     {
       "bytes": 6295,

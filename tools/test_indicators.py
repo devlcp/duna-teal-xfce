@@ -114,6 +114,25 @@ class Indicators(unittest.TestCase):
                     self.assertEqual(len(samples[0]), len(samples[1]))
                     self.assertEqual(samples[0] != samples[1], enabled)
 
+    def test_switch_text_scaling(self):
+        settings = Gtk.Settings.get_default()
+        self.addCleanup(settings.set_property, "gtk-font-name",
+                        settings.get_property("gtk-font-name"))
+
+        def measure(points):
+            settings.set_property("gtk-font-name", f"Sans {points}")
+            switch = Gtk.Switch()
+            switch.show()
+            size = switch.get_preferred_size()[0]
+            return size.width, size.height
+
+        small = measure(9)
+        large = measure(21)
+        self.assertGreaterEqual(small[0], 46)
+        self.assertGreaterEqual(small[1], 28)
+        self.assertGreater(large[1], small[1])
+        self.assertGreaterEqual(large[0] - small[0], 2 * (large[1] - small[1]) - 2)
+
     def test_switch(self):
         switch = Gtk.Switch(active=True)
         pixels = self.render(switch)
