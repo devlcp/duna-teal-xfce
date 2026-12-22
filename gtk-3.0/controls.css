@@ -541,6 +541,16 @@ headerbar label.title:backdrop,
   opacity: 0.96;
 }
 
+@define-color tree_row_hover mix(@theme_base_color, @panel_active, 0.73);
+
+/* GtkTreeView paints the row under the pointer with PRELIGHT.
+   Keep selection, insensitive items and drag rectangles independent. */
+treeview.view:hover:not(:selected):not(:disabled):not(.rubberband) {
+  background-image: none;
+  background-color: @tree_row_hover;
+  color: @text_color;
+}
+
 /* Column headings in Catfish, Task Manager and Thunar's detailed list. */
 treeview.view header button:hover:not(:active):not(:disabled) {
   background-image: none;

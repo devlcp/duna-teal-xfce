@@ -144,6 +144,25 @@ class Controls(unittest.TestCase):
             button.unset_state_flags(Gtk.StateFlags.PRELIGHT)
             self.assertEqual(ctx.get_property(edge, state), original)
 
+    def test_tree_row_hover(self):
+        view = Gtk.TreeView()
+        self.box.add(view)
+        self.window.show_all()
+        ctx = view.get_style_context()
+        flags = Gtk.StateFlags
+        hover = flags.PRELIGHT
+        fill = ctx.lookup_color("tree_row_hover")[1]
+        self.assertEqual(ctx.get_property("background-color", hover), fill)
+        self.assertEqual(ctx.get_color(hover), ctx.lookup_color("text_color")[1])
+        self.assertNotEqual(ctx.get_property("background-color", flags.NORMAL), fill)
+        for state in (flags.SELECTED, flags.SELECTED | flags.FOCUSED, flags.INSENSITIVE):
+            with self.subTest(state=state):
+                for prop in ("background-color", "color"):
+                    self.assertEqual(ctx.get_property(prop, state | hover),
+                                     ctx.get_property(prop, state))
+        ctx.add_class("rubberband")
+        self.assertNotEqual(ctx.get_property("background-color", hover), fill)
+
     def test_sortable_column_heading(self):
         view = Gtk.TreeView()
         column = Gtk.TreeViewColumn(title="Name")
