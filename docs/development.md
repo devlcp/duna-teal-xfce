@@ -47,25 +47,28 @@ package with different contents under the same version.
   Update the latest highlights in the README, the installation guide and
   the [changelog](../CHANGELOG.md). Use the Mexico City release date.
 - Follow [Build and verify](#build-and-verify). Compare two clean builds
-  byte for byte. Extract both packages into an isolated home and test each
+  byte for byte. Extract all four packages into an isolated home and test each
   variant at 1× and 2×. Run the GTK 4 and Qt 6 checks separately. Verify
-  the generated manifests, both archives and their checksums. Keep the
+  the generated manifests, all four archives and their checksums. Keep the
   published archives and their checksum file intact between releases.
 - Group the release notes, version references and distribution files in
   `chore(release): prepare vX.Y.Z`. Rebuild from that commit and compare
   the results before tagging. Keep preparation, pushing and publishing
   separate so each can be reviewed.
 - At publication, point the annotated tag at the verified release commit.
-  Confirm the remote target, publish both archives and `SHA256SUMS`, then
+  Confirm the remote target, publish all four archives and `SHA256SUMS`, then
   download the public assets and compare them with the verified files.
-  For store uploads, append `-vX.Y.Z` before `.tar.xz` and match both file
-  versions to the listing. Verify the active downloads on each storefront.
+  For store uploads, append `-vX.Y.Z` before `.tar.xz` and match each file
+  version to the listing. Verify the active downloads on each storefront.
 
 ## Build and verify
 
-Run the commands from the repository root. Use Python 3 with LZMA support. The packaging
-command refreshes the GTK 4 builds, then writes both archives and their
+Run the commands from the repository root. Use Python 3.9+ with LZMA support and `rsvg-convert` (Debian package `librsvg2-bin`). The packaging
+command refreshes the GTK 4 builds, then writes all four archives and their
 checksums to `dist/`. It leaves the active desktop settings unchanged.
+Classic and Hybrid share the same source files for each palette.
+`tools/hybrid.py` generates the Hybrid SVGs and Xfwm button tiles in memory.
+Classic keeps the original folder names. Hybrid adds `Hybrid-` before the palette.
 See [tokens.json](../tokens.json) for the design token version. Use a temporary checkout
 or source copy when testing changes to preserve the published archives.
 
@@ -75,7 +78,7 @@ python3 -B -m unittest discover -s tools -p test_packages.py
 (cd dist && sha256sum -c SHA256SUMS)
 ```
 
-Publish the two archives and their matching `SHA256SUMS` together.
+Publish the four archives and their matching `SHA256SUMS` together.
 The source manifest records GTK 4 inputs and outputs. The archive checksums
 cover the complete packages, including GTK 2 assets and installation notes.
 
@@ -115,6 +118,10 @@ with keyboard focus and while disabled. Their dimensions should stay fixed.
 With a display and PyGObject bindings for GTK 3 and GTK 4, run
 `python3 tools/test_controls.py` for both GTK 3 variants and
 `python3 tools/check_gtk4.py` for the generated GTK 4 stylesheets.
+When testing in a virtual display, set `GTK_THEME` to the extracted edition
+for GTK 4 too. The default GTK theme can add padding to level bars.
+For Qt 6, use an Xfce session with Noto Sans 10.5 at 96 DPI. With no XSettings
+provider, the vertical progress label can measure below 4.5 in Light.
 These checks use separate processes because the GTK versions cannot
 share a PyGObject interpreter.
 
@@ -206,7 +213,7 @@ The overlay renders Papirus foreground masks for seven 16 px icons at 1× and
 Trash, Create Archive and Properties. Other sizes link to the original files.
 The icon setting applies across applications. Check the same Thunar image menu
 at rest and on hover, including the application and wallpaper artwork.
-These optional files are generated locally and are outside both theme archives.
+These optional files are generated locally and are outside the theme archives.
 
 ## GTK 3 dialog buttons
 

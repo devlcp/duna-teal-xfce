@@ -1,6 +1,6 @@
 # THEME_NAME
 
-Duna Teal for Xfce 1.2.5 · Maintained by devlcp
+Duna Teal for Xfce 1.3.0 · Maintained by devlcp
 
 An independent adaptation of [Desert-XFCE-4.16 Edition](https://www.xfce-look.org/p/1482698/)
 by [PaulXFCE](https://www.xfce-look.org/member/455718), creator of
@@ -10,9 +10,11 @@ This standalone theme includes GTK 2, GTK 3, GTK 4, XFWM4 and XFCE notifications
 It does not require the source theme or another variant. Its GTK dark entry
 uses the same palette so applications requesting it keep this variant.
 
-Version 1.2.5 aligns GTK 2 fields and buttons with the GTK 3 palettes,
-adds soft hover to GTK 3 tree rows and separates floating GTK 4 dialogs
-from their parent windows.
+Classic keeps the original circular controls. Hybrid uses curved symbols
+with teal, ochre, sage and terracotta feedback on hover and press.
+Both styles preserve your Xfwm button layout. To match the Hybrid previews,
+place Menu, Stick and Shade on the left and Minimize, Maximize and Close
+on the right under Window Manager → Style.
 
 If a two-line clock overlaps at larger text sizes, increase the row size in
 Panel Preferences.
@@ -30,7 +32,7 @@ old window decorations in place.
 ## Install for your account
 
 Run these commands from the download directory. For Xfce-Look or OpenDesktop,
-replace `THEME_NAME.tar.xz` with `THEME_NAME-v1.2.5.tar.xz` in the command below.
+replace `THEME_NAME.tar.xz` with `THEME_NAME-v1.3.0.tar.xz` in the command below.
 If the destination exists, move it aside first to preserve local edits.
 
 ```sh
@@ -55,7 +57,7 @@ disable that override to follow the selected palette. Icons, fonts, panel layout
 and compositor settings remain under your control. Frame shadows require the
 XFWM compositor and frame shadows to be enabled in Window Manager Tweaks.
 
-Legacy GTK 2 applications need the Pixmap and Adwaita engines. Both variants use
+Legacy GTK 2 applications need the Pixmap and Adwaita engines. All editions use
 Murrine for button labels. Dark also uses it for menus and combo boxes.
 Without Murrine, GTK 2 may warn and draw a white shadow behind disabled text.
 

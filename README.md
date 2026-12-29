@@ -6,7 +6,7 @@
 ![Xfce 4.20](https://img.shields.io/badge/Xfce-4.20-396572?style=flat-square)
 ![GTK 2, 3 and 4](https://img.shields.io/badge/GTK-2%20%7C%203%20%7C%204-396572?style=flat-square)
 
-Choose warm sand or charcoal for your Xfce desktop. Both variants use teal
+Choose warm sand or charcoal for your Xfce desktop. Both palettes use teal
 for selections and keyboard focus, with matching styles for Thunar, the
 panel, window frames and notifications.
 
@@ -14,12 +14,26 @@ panel, window frames and notifications.
 
 ## Download
 
+Choose **Classic** for the original circular controls or **Hybrid** for curved
+symbols with color feedback. Each edition is a standalone theme. All four
+can be installed together.
+
+### Classic
+
 | Light | Dark |
 | :---: | :---: |
 | [![Thunar context menu, Xfce panel, Appearance and progress notification in Light](docs/xfce-look/02-light.png)](docs/xfce-look/02-light.png) | [![Thunar context menu, Xfce panel, Appearance and progress notification in Dark](docs/xfce-look/03-dark.png)](docs/xfce-look/03-dark.png) |
 | [Download Light · tar.xz](https://github.com/devlcp/duna-teal-xfce/releases/latest/download/Duna-Teal-Light.tar.xz) | [Download Dark · tar.xz](https://github.com/devlcp/duna-teal-xfce/releases/latest/download/Duna-Teal-Dark.tar.xz) |
 
-Install either variant on its own or keep both and switch between them.
+### Hybrid
+
+| Light | Dark |
+| :---: | :---: |
+| [![Hybrid Light with the minimize button highlighted](Variants/Hybrid/Previews/Light-minimize-hover.png)](Variants/Hybrid/Previews/Light-minimize-hover.png) | [![Hybrid Dark with the maximize button highlighted](Variants/Hybrid/Previews/Dark-maximize-hover.png)](Variants/Hybrid/Previews/Dark-maximize-hover.png) |
+| [Download Hybrid Light · tar.xz](https://github.com/devlcp/duna-teal-xfce/releases/latest/download/Duna-Teal-Hybrid-Light.tar.xz) | [Download Hybrid Dark · tar.xz](https://github.com/devlcp/duna-teal-xfce/releases/latest/download/Duna-Teal-Hybrid-Dark.tar.xz) |
+
+[Compare the Hybrid controls in Thunar](Variants/Hybrid/README.md#thunar-previews).
+
 The previews use Papirus icons, Noto Sans and [optional wallpapers](#wallpapers). These are separate from the theme packages.
 
 <details>
@@ -31,9 +45,12 @@ The previews use Papirus icons, Noto Sans and [optional wallpapers](#wallpapers)
 
 </details>
 
-## What's new in 1.2.5
+## What's new in 1.3.0
 
-In Light and Dark, GTK 2 fields and buttons now match the GTK 3 palettes, unselected tree rows highlight softly on hover, and floating GTK 4 dialogs stand apart from their parent windows. Switches keep their proportions as text grows larger.
+Hybrid adds six Xfwm controls. Hover over minimize for ochre, maximize for
+sage or close for terracotta. GTK 3 and GTK 4 use matching window buttons.
+Classic keeps the original installation names and appearance. Switching
+editions preserves your button layout.
 
 [View full changelog](CHANGELOG.md)
 
@@ -48,7 +65,7 @@ In Light and Dark, GTK 2 fields and buttons now match the GTK 3 palettes, unsele
 
 ## Install
 
-1. Choose [Light or Dark](#download) and save the `.tar.xz` file. GitHub’s **Download ZIP** contains the source files for both themes.
+1. Choose [Light or Dark](#download) and save the `.tar.xz` file. GitHub’s **Download ZIP** contains the source files for all four editions.
 2. If you’re upgrading, switch to another theme first. Move the existing variant folder outside `~/.themes/` to preserve local edits and avoid mixing old and new files.
 3. Extract the archive into `~/.themes/`. Create the directory if needed. In Thunar, press **Ctrl+H** to show hidden folders.
 4. Check that `index.theme` sits directly inside the theme folder, for example `~/.themes/Duna-Teal-Light/index.theme`.
@@ -59,7 +76,7 @@ The packages leave your icons, fonts, panel layout and compositor settings alone
 <summary>Verify the download and install from a terminal</summary>
 
 Save [SHA256SUMS](https://github.com/devlcp/duna-teal-xfce/releases/latest/download/SHA256SUMS) next to the downloaded archive.
-Run these commands in that directory. For Dark, change `Light` to `Dark` in the first line.
+Run these commands in that directory. Set `name` to the downloaded filename without `.tar.xz`.
 
 ```sh
 name=Duna-Teal-Light
