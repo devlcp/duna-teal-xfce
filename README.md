@@ -1,4 +1,4 @@
-![Duna Teal for Xfce with Thunar in Light and Dark side by side](docs/xfce-look/01-duna-teal.png)
+![Duna Teal for Xfce with Classic and Hybrid in Light and Dark](docs/xfce-look/01-duna-teal.png)
 
 # Duna Teal for Xfce
 
@@ -29,7 +29,7 @@ can be installed together.
 
 | Light | Dark |
 | :---: | :---: |
-| [![Hybrid Light with the minimize button highlighted](Variants/Hybrid/Previews/Light-minimize-hover.png)](Variants/Hybrid/Previews/Light-minimize-hover.png) | [![Hybrid Dark with the maximize button highlighted](Variants/Hybrid/Previews/Dark-maximize-hover.png)](Variants/Hybrid/Previews/Dark-maximize-hover.png) |
+| [![Hybrid Light desktop with Thunar and Appearance settings](docs/xfce-look/04-hybrid-light.png)](docs/xfce-look/04-hybrid-light.png) | [![Hybrid Dark desktop with Thunar and Appearance settings](docs/xfce-look/05-hybrid-dark.png)](docs/xfce-look/05-hybrid-dark.png) |
 | [Download Hybrid Light · tar.xz](https://github.com/devlcp/duna-teal-xfce/releases/latest/download/Duna-Teal-Hybrid-Light.tar.xz) | [Download Hybrid Dark · tar.xz](https://github.com/devlcp/duna-teal-xfce/releases/latest/download/Duna-Teal-Hybrid-Dark.tar.xz) |
 
 [Compare the Hybrid controls in Thunar](Variants/Hybrid/README.md#thunar-previews).
@@ -37,11 +37,12 @@ can be installed together.
 The previews use Papirus icons, Noto Sans and [optional wallpapers](#wallpapers). These are separate from the theme packages.
 
 <details>
-<summary>Compare GTK 3 and GTK 4 controls in Light and Dark</summary>
+<summary>Compare GTK 3 and GTK 4 controls across all four editions</summary>
 
-| Light | Dark |
-| :---: | :---: |
-| [![GTK 3 and GTK 4 controls, calendar and confirmation dialog in Light](docs/xfce-look/04-light-controls.png)](docs/xfce-look/04-light-controls.png) | [![GTK 3 and GTK 4 controls, calendar and confirmation dialog in Dark](docs/xfce-look/05-dark-controls.png)](docs/xfce-look/05-dark-controls.png) |
+| Edition | Light | Dark |
+| --- | :---: | :---: |
+| Classic | [![Classic Light GTK 3 and GTK 4 sample windows](docs/xfce-look/06-light-controls.png)](docs/xfce-look/06-light-controls.png) | [![Classic Dark GTK 3 and GTK 4 sample windows](docs/xfce-look/07-dark-controls.png)](docs/xfce-look/07-dark-controls.png) |
+| Hybrid | [![Hybrid Light GTK 3 and GTK 4 sample windows](docs/xfce-look/08-hybrid-light-controls.png)](docs/xfce-look/08-hybrid-light-controls.png) | [![Hybrid Dark GTK 3 and GTK 4 sample windows](docs/xfce-look/09-hybrid-dark-controls.png)](docs/xfce-look/09-hybrid-dark-controls.png) |
 
 </details>
 

@@ -1,20 +1,28 @@
 # Duna Teal · Xfce-Look gallery
 
-![Duna Teal for Xfce with Thunar in Light and Dark side by side](01-duna-teal.png)
-
-| Light | Dark |
-| --- | --- |
-| [![Thunar context menu, Xfce panel, Appearance and progress notification in Light](02-light.png)](02-light.png) | [![Thunar context menu, Xfce panel, Appearance and progress notification in Dark](03-dark.png)](03-dark.png) |
-| [![GTK 3 and GTK 4 controls, calendar and confirmation dialog in Light](04-light-controls.png)](04-light-controls.png) | [![GTK 3 and GTK 4 controls, calendar and confirmation dialog in Dark](05-dark-controls.png)](05-dark-controls.png) |
+![Classic and Hybrid in Light and Dark with enlarged Xfwm controls](01-duna-teal.png)
 
 [Download the themes](../../README.md#download) · [Get the wallpapers](../../README.md#wallpapers)
 
-All five images are 1920 × 1200 px. Open either desktop or controls preview to see it at full size.
+Open any image to see it at 1920 × 1200. The cover pairs Thunar captures
+with enlarged Xfwm buttons from each archive. Hybrid shows the ochre
+minimize hover state in the enlarged strip.
 
-The first row shows Thunar, its context menu, the Xfce panel and a progress
-notification. The second row shows native GTK 3 and GTK 4 controls in sample
-windows, including validation messages, a calendar and a confirmation dialog.
-Both variants use the same layout for comparison.
+## Xfce desktops
+
+| Edition | Light | Dark |
+| --- | :---: | :---: |
+| Classic | [![Classic Light desktop with Thunar, Appearance and a progress notification](02-light.png)](02-light.png) | [![Classic Dark desktop with Thunar, Appearance and a progress notification](03-dark.png)](03-dark.png) |
+| Hybrid | [![Hybrid Light desktop with Thunar, Appearance and a progress notification](04-hybrid-light.png)](04-hybrid-light.png) | [![Hybrid Dark desktop with Thunar, Appearance and a progress notification](05-hybrid-dark.png)](05-hybrid-dark.png) |
+
+## GTK controls
+
+Native GTK 3 and GTK 4 sample windows show validation, a calendar, progress bars and a confirmation dialog.
+
+| Edition | Light | Dark |
+| --- | :---: | :---: |
+| Classic | [![Classic Light GTK 3 and GTK 4 sample windows](06-light-controls.png)](06-light-controls.png) | [![Classic Dark GTK 3 and GTK 4 sample windows](07-dark-controls.png)](07-dark-controls.png) |
+| Hybrid | [![Hybrid Light GTK 3 and GTK 4 sample windows](08-hybrid-light-controls.png)](08-hybrid-light-controls.png) | [![Hybrid Dark GTK 3 and GTK 4 sample windows](09-hybrid-dark-controls.png)](09-hybrid-dark-controls.png) |
 
 ## Artwork and desktop setup
 
