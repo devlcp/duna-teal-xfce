@@ -6,17 +6,20 @@
 ![Xfce 4.20](https://img.shields.io/badge/Xfce-4.20-396572?style=flat-square)
 ![GTK 2, 3 and 4](https://img.shields.io/badge/GTK-2%20%7C%203%20%7C%204-396572?style=flat-square)
 
-Choose warm sand or charcoal for your Xfce desktop. Both palettes use teal
-for selections and keyboard focus, with matching styles for Thunar, the
-panel, window frames and notifications.
+Duna Teal brings the colors of the desert to Xfce. Choose warm sand in
+**Light** or charcoal in **Dark**, then pick **Classic** circular window
+buttons or **Hybrid** curved symbols. All four editions use teal to mark
+selections and keyboard focus across GTK applications.
+
+[View Duna Teal on OpenDesktop](https://www.opendesktop.org/p/2384681/)
 
 [Download](#download) · [Gallery](docs/xfce-look/README.md) · [Installation](#install) · [Activate](#activate-in-xfce) · [Wallpapers](#wallpapers) · [Changelog](CHANGELOG.md) · [Xfce-Look](https://www.xfce-look.org/p/2384681/)
 
 ## Download
 
-Choose **Classic** for the original circular controls or **Hybrid** for curved
-symbols with color feedback. Each edition is a standalone theme. All four
-can be installed together.
+Each download includes a complete theme for GTK 2, 3 and 4, Xfwm4 and
+Xfce notifications. Install one edition or keep all four side by side.
+Classic keeps the original `Duna-Teal-Light` and `Duna-Teal-Dark` names.
 
 ### Classic
 
@@ -48,10 +51,10 @@ The previews use Papirus icons, Noto Sans and [optional wallpapers](#wallpapers)
 
 ## What's new in 1.3.0
 
-Hybrid adds six Xfwm controls. Hover over minimize for ochre, maximize for
-sage or close for terracotta. GTK 3 and GTK 4 use matching window buttons.
-Classic keeps the original installation names and appearance. Switching
-editions preserves your button layout.
+Hybrid gives all six Xfwm buttons distinct symbols. Hover over minimize
+to see an ochre circle, maximize for sage, or close for terracotta.
+GTK 3 and GTK 4 use matching window buttons. Switching editions preserves
+your button layout.
 
 [View full changelog](CHANGELOG.md)
 
