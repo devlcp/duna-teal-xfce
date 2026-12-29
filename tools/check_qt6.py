@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from package import files_for
+from package import VARIANTS, files_for
 from test_contrast import palette, ratio
 
 
@@ -332,7 +332,7 @@ if __name__ == "__main__":
     if "TEST_THEME" in os.environ:
         unittest.main()
     else:
-        for variant in ("Light", "Dark"):
+        for variant in VARIANTS:
             name, files = files_for(variant)
             with tempfile.TemporaryDirectory() as home:
                 for path, data in files.items():

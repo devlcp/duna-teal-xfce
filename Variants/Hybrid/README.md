@@ -1,12 +1,9 @@
 # Duna Teal Hybrid
 
-Independent Light and Dark builds based on the Duna Teal v1.2.5 releases
-in ../../dist. Both original archives are checked by SHA-256 before use.
-
-Run `python3 build.py` with Python 3.9+ and rsvg-convert. The build writes
-two standalone archives and SHA256SUMS here. It never installs or activates
-a theme. Run `python3 verify.py` with Pillow to check file scope and render
-the GTK assets. Add `--installed` to compare both local installs.
+Run `python3 -B tools/package.py` from the repository root to build all
+four editions in `dist/`. See [development](../../docs/development.md).
+The shared packager uses [hybrid.py](../../tools/hybrid.py) for Hybrid
+window decorations. Classic keeps the original theme names.
 
 Each archive contains installation instructions, licensing and attribution.
 Xfwm uses 16 px opaque tiles. GTK 3 and GTK 4 share transparent 14 px

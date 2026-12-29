@@ -6,17 +6,22 @@ from pathlib import Path
 import tarfile
 
 import build
+from hybrid import apply_controls
 from dark_frame import tile
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 BASE = "Duna-Teal"
+VARIANTS = ("Light", "Dark", "Hybrid-Light", "Hybrid-Dark")
 
 
 def files_for(variant):
-    dark = variant == "Dark"
+    if variant not in VARIANTS:
+        raise ValueError(f"Unknown theme: {variant}")
+    palette = variant.removeprefix("Hybrid-")
+    dark = palette == "Dark"
     name = f"{BASE}-{variant}"
-    mode = variant.lower()
+    mode = palette.lower()
     sources = {"COPYING": "COPYING", "xfce-notify-4.0/gtk.css": "xfce-notify-4.0/gtk.css"}
     sources["gtk-2.0/gtkrc"] = "gtk-2.0/gtkrc-dark" if dark else "gtk-2.0/gtkrc"
     for rc in ["main.rc", "apps.rc", "hacks.rc"] + (["hacks-dark.rc"] if dark else []):
@@ -48,6 +53,8 @@ def files_for(variant):
     files["xfwm4/themerc"] = frame.encode()
     for src in (ROOT / "xfwm4").glob("*.png"):
         files["xfwm4/" + src.name] = tile(src.stem) if dark else src.read_bytes()
+    if variant.startswith("Hybrid-"):
+        apply_controls(files, "gtk-3.0/theme-graphics/" + buttons, dark)
     return name, files
 
 
@@ -66,7 +73,8 @@ def pack(variant):
 
 if __name__ == "__main__":
     build.main()
-    archives = dict(pack(v) for v in ("Light", "Dark"))
+    DIST.mkdir(exist_ok=True)
+    archives = dict(pack(v) for v in VARIANTS)
     sums = []
     for filename, content in archives.items():
         (DIST / filename).write_bytes(content)

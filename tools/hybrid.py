@@ -1,15 +1,6 @@
-"""Build both standalone Hybrid themes from the unchanged Duna Teal 1.2.5 release."""
-from hashlib import sha256
-from pathlib import Path
-import io
+"""Render Hybrid GTK and Xfwm controls for the shared theme packager."""
 import subprocess
-import tarfile
 
-ROOT = Path(__file__).resolve().parent
-BASE = {
-    "Light": "49d122c6e89808618437e260a2b10b56e870fc1ddccf3720db0049e01ae8b804",
-    "Dark": "03242fba4415c7bde0d500d294e886021c25b6613351492c38b7139d6399acab",
-}
 # Light hover, Dark hover, Light press, Dark press
 FACES = {
     "default": ("#32616b", "#a6d1da", "#214852", "#86b9c5"),
@@ -60,20 +51,7 @@ def icon(action, state, dark, scale=1, frame=False):
             f'viewBox="0 0 {size} {size}">{shape}</svg>\n').encode()
 
 
-def build(mode):
-    dark = mode == "Dark"
-    old, name = f"Duna-Teal-{mode}", f"Duna-Teal-Hybrid-{mode}"
-    base = ROOT.parents[1] / "dist" / f"{old}.tar.xz"
-    if sha256(base.read_bytes()).hexdigest() != BASE[mode]:
-        raise ValueError(f"Unexpected base package: {base}")
-    with tarfile.open(base) as source:
-        files = {m.name.removeprefix(old + "/"): source.extractfile(m).read()
-                 for m in source if m.isfile()}
-    files["index.theme"] = files["index.theme"].replace(old.encode(), name.encode())
-    readme = files["README.md"].decode().replace(old, name)
-    files["README.md"] = (readme.split("Version 1.2.5")[0] +
-                          (ROOT / "install.md").read_text().replace("THEME_NAME", name)).encode()
-    folder = "gtk-3.0/theme-graphics/title-buttons" + ("-dark" if dark else "")
+def apply_controls(files, folder, dark):
     for action in ("close", "maximize", "minimize", "restore"):
         for suffix, state in STATES.items():
             for scale in (1, 2):
@@ -85,14 +63,3 @@ def build(mode):
         for state in STATES.values():
             files[f"xfwm4/{key}-{state}.png"] = subprocess.check_output(
                 ["rsvg-convert"], input=icon(action, state, dark, frame=True))
-    with tarfile.open(ROOT / f"{name}.tar.xz", "w:xz") as archive:
-        for path, data in sorted(files.items()):
-            entry = tarfile.TarInfo(f"{name}/{path}")
-            entry.size = len(data)
-            archive.addfile(entry, io.BytesIO(data))
-    package = ROOT / f"{name}.tar.xz"
-    return f"{sha256(package.read_bytes()).hexdigest()}  {package.name}\n"
-
-
-if __name__ == "__main__":
-    (ROOT / "SHA256SUMS").write_text("".join(build(mode) for mode in BASE))

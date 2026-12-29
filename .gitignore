@@ -17,5 +17,7 @@ __pycache__/
 /dist/*
 !/dist/Duna-Teal-Light.tar.xz
 !/dist/Duna-Teal-Dark.tar.xz
+!/dist/Duna-Teal-Hybrid-Light.tar.xz
+!/dist/Duna-Teal-Hybrid-Dark.tar.xz
 !/dist/SHA256SUMS
 !/dist/manifest.json
