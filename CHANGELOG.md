@@ -2,11 +2,12 @@
 
 Published versions link to GitHub releases. Dates use Mexico City time.
 
-## 1.3.0 — Unreleased
+## [1.3.0](https://github.com/devlcp/duna-teal-xfce/releases/tag/v1.3.0) - 2026-12-28
 
 - Add Hybrid Light and Hybrid Dark alongside Classic Light and Classic Dark. Classic retains the existing theme names and visual assets.
 - Add curved symbols for Menu, Stick, Shade, Minimize, Maximize and Close in Hybrid. Minimize turns ochre on hover, maximize turns sage and close stays terracotta.
 - Match GTK 3 and GTK 4 window buttons at 1× and 2×. All four standalone packages share one build and the same palette sources.
+- Compare all four editions in the [nine-image gallery](docs/xfce-look/README.md).
 
 ## [1.2.5](https://github.com/devlcp/duna-teal-xfce/releases/tag/v1.2.5) - 2026-12-22
 
